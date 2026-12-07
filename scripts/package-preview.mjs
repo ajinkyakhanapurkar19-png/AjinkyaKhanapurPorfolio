@@ -69,4 +69,6 @@ await mkdir('bundles',{recursive:true});
 await cp('dist/bundles','bundles',{recursive:true});
 // Path-based screenshot slots remain editable without adding JS imports.
 await cp('public/assets','assets',{recursive:true});
+// Seven runnable product websites linked from office-os-websites.html.
+await cp('public/office-os-websites','office-os-websites',{recursive:true});
 console.log(`Packaged ${pages.join(', ')} with inline CSS and local JS/asset bundles.`);

@@ -1,0 +1,88 @@
+{
+  "fileKey": "Laprr6ftiO67InVfi01KZY",
+  "duration": 40,
+  "scenes": [
+    [
+      0,
+      4.6,
+      "OPENING",
+      "Work moves forward when",
+      "conversations connect."
+    ],
+    [
+      4,
+      6.6,
+      "CONVERSATIONS",
+      "Conversations, connected.",
+      ""
+    ],
+    [
+      10,
+      6.6,
+      "AI MEETING ASSISTANCE",
+      "Clarity, with the source.",
+      ""
+    ],
+    [
+      16,
+      6.6,
+      "SHARED CANVAS",
+      "A shared space to build.",
+      ""
+    ],
+    [
+      22,
+      6.6,
+      "FOCUS MODE",
+      "Make room for focused work.",
+      ""
+    ],
+    [
+      28,
+      7.6,
+      "CONNECTED OFFICE OS",
+      "The conversation keeps moving.",
+      ""
+    ],
+    [
+      35,
+      5,
+      "PF CHAT",
+      "From conversations",
+      "to connected work."
+    ]
+  ],
+  "assets": {
+    "conversations.png": "743:17585",
+    "dm.png": "1:83473",
+    "meeting.png": "350:15080",
+    "answer.png": "469:12905",
+    "editor.png": "1:83932",
+    "canvas.png": "1:111492",
+    "canvas-preview.png": "1:113308",
+    "focus.png": "604:13336",
+    "notifications.png": "687:14272",
+    "focus-active.png": "604:13841",
+    "pf-logo.svg": "743:17588",
+    "crm.jpeg": "existing approved CRM walkthrough dashboard",
+    "bots-home.png": "2308:79274",
+    "bot-erp.png": "2308:86696",
+    "bot-hiring.png": "2308:83067",
+    "bot-crm.png": "2308:91550",
+    "bot-content-hub.png": "2308:81353",
+    "bot-meeting.png": "2308:131543",
+    "bot-calendar.png": "2308:119300",
+    "daily-brief.png": "2308:79914",
+    "voice-notes.png": "2308:31274",
+    "urgent-message.png": "2308:30877",
+    "survey.png": "2308:67866",
+    "survey-results.png": "2308:68667",
+    "phone-messages.png": "1806:57544",
+    "phone-bots.png": "1806:60972",
+    "phone-voice.png": "1806:45952",
+    "phone-calendar.png": "1806:69477",
+    "phone-tasks.png": "1806:76372",
+    "phone-focus.png": "1807:58805"
+  },
+  "note": "CRM is ecosystem context, not an invented PF Chat integration."
+}

@@ -1,0 +1,123 @@
+{
+  "sourceFile": "K1RkmpHShAre2LMb3QTF6S",
+  "sourcePage": "222:11361",
+  "palette": {
+    "accent": "#0171E3",
+    "background": "#FFFFFF",
+    "surface": "#F5F5F7",
+    "text": "#1D1D1F",
+    "muted": "#6E6E73"
+  },
+  "screens": [
+    {
+      "file": "ad-library.svg",
+      "nodeId": "222:20845",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 53,
+      "charts": {}
+    },
+    {
+      "file": "analytics.svg",
+      "nodeId": "222:15950",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 126,
+      "charts": {
+        "Throughput": 8,
+        "Bottlenecks": 4,
+        "Workspace comparison": 4,
+        "Pipeline funnel": 4,
+        "Content-type distribution": 4
+      }
+    },
+    {
+      "file": "assistant.svg",
+      "nodeId": "222:17600",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 80,
+      "charts": {}
+    },
+    {
+      "file": "calendar-month.svg",
+      "nodeId": "222:32365",
+      "width": 1440,
+      "height": 1460,
+      "textElements": 319,
+      "charts": {}
+    },
+    {
+      "file": "campaign-overview.svg",
+      "nodeId": "222:12694",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 127,
+      "charts": {}
+    },
+    {
+      "file": "campaign-workspace.svg",
+      "nodeId": "222:12492",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 122,
+      "charts": {}
+    },
+    {
+      "file": "canvas.svg",
+      "nodeId": "222:14630",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 93,
+      "charts": {}
+    },
+    {
+      "file": "command-center.svg",
+      "nodeId": "222:22987",
+      "width": 1440,
+      "height": 1391,
+      "textElements": 132,
+      "charts": {}
+    },
+    {
+      "file": "content-board.svg",
+      "nodeId": "222:29654",
+      "width": 1440,
+      "height": 1034,
+      "textElements": 159,
+      "charts": {}
+    },
+    {
+      "file": "document-editor.svg",
+      "nodeId": "222:24618",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 66,
+      "charts": {}
+    },
+    {
+      "file": "review-inbox.svg",
+      "nodeId": "222:12125",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 155,
+      "charts": {}
+    },
+    {
+      "file": "social.svg",
+      "nodeId": "222:19360",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 108,
+      "charts": {}
+    },
+    {
+      "file": "verticals.svg",
+      "nodeId": "222:26378",
+      "width": 1440,
+      "height": 1024,
+      "textElements": 125,
+      "charts": {}
+    }
+  ]
+}

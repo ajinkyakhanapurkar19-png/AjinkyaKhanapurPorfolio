@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="300" height="140" viewBox="0 0 300 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="art" clip-path="url(#clip0_0_37)">
+<ellipse id="Ellipse" cx="150" cy="114.8" rx="90" ry="5.6" fill="black" fill-opacity="0.08"/>
+<rect id="Rectangle" x="140" y="29" width="22" height="11" rx="4" fill="#C25A44"/>
+<g id="Rectangle_2" filter="url(#filter0_d_0_37)">
+<rect x="129" y="37" width="43" height="78" rx="9" fill="#F0A08A"/>
+</g>
+<rect id="Rectangle_3" x="134" y="46" width="5" height="55" rx="2.5" fill="white" fill-opacity="0.28"/>
+<rect id="Rectangle_4" x="134" y="65" width="33" height="28" rx="4" fill="#FFF5F1"/>
+</g>
+<defs>
+<filter id="filter0_d_0_37" x="111" y="29" width="79" height="114" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10"/>
+<feGaussianBlur stdDeviation="9"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_37"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_37" result="shape"/>
+</filter>
+<clipPath id="clip0_0_37">
+<rect width="300" height="140" fill="white"/>
+</clipPath>
+</defs>
+</svg>

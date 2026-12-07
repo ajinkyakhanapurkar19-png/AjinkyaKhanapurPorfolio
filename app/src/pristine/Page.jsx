@@ -52,7 +52,7 @@ function Device({name, kind = 'browser', label, className = '', full = false, sc
   <div className="pf-device-shell">
   {kind === 'browser' && <div className="pf-browser-bar"><span className="pf-browser-dots" aria-hidden="true"><i/><i/><i/></span><span>{label || images[name].label}</span><span aria-hidden="true">↗</span></div>}
   {kind === 'phone' && <div className="pf-phone-top" aria-hidden="true"><span className="pf-phone-speaker"/></div>}
-  {available ? <div key={name} className="pf-device-viewport" style={{'--screen-ratio':screenRatio || (kind==='phone'?'390 / 820':full?'4 / 5':'16 / 10')}} tabIndex={0} role="region" aria-label={`${images[name].label} — scroll to view the full design`}><Media name={name}/></div> : <Media name={name}/>}
+  {available ? <div key={name} className="pf-device-viewport" style={{'--screen-ratio':screenRatio || (kind==='phone'?'390 / 820':full?'4 / 5':'16 / 10')}} tabIndex={0} role="region" aria-label={`${images[name].label}, scroll to view the full design`}><Media name={name}/></div> : <Media name={name}/>}
   {kind === 'laptop' && <div className="pf-laptop-base" aria-hidden="true"/>}
   </div>
  </div>;
@@ -121,7 +121,7 @@ function ProductCarousel({id, compact = false}) {
     <p>For warm, comforting sweetness</p><p className="pf-product-price">Rs. 1299.00</p>
    </article>)}
   </div>
-  <div className="pf-product-footer"><span>Explore the range</span><span aria-live="polite" aria-atomic="true">{range.start}–{range.end} / {products.length}</span></div>
+  <div className="pf-product-footer"><span>Explore the range</span><span aria-live="polite" aria-atomic="true">{range.start} to {range.end} / {products.length}</span></div>
  </div>;
 }
 const pageViews = [
@@ -188,7 +188,7 @@ export default function Page() {
   </Chapter>
   <Chapter id="challenge" label="The challenge" source="metropolitan-editorial" className="pf-section pf-container">
    <Header number="01" title="The challenge" next="audit"/>
-   <div className="pf-challenge-grid"><div><p className="pf-label">Bringing the brand experience online</p><h3>How can a shopping experience feel as considered as the products?</h3></div><div className="pf-copy"><p>The opportunity was to create a more coherent digital expression of Pristine Forests: communicate the nature-inspired identity while helping visitors understand and explore the range.</p><p>The design questions focus on the relationship between brand, content and shopping—not on unverified claims about user behaviour.</p><ol className="pf-question-list"><li>Communicate the brand’s premium, nature-inspired positioning.</li><li>Make product discovery and content hierarchy easier to follow.</li><li>Adapt the experience thoughtfully across desktop and mobile.</li><li>Let imagery and typography support the products.</li></ol></div></div>
+   <div className="pf-challenge-grid"><div><p className="pf-label">Bringing the brand experience online</p><h3>How can a shopping experience feel as considered as the products?</h3></div><div className="pf-copy"><p>The opportunity was to create a more coherent digital expression of Pristine Forests: communicate the nature-inspired identity while helping visitors understand and explore the range.</p><p>The design questions focus on the relationship between brand, content and shopping, not on unverified claims about user behaviour.</p><ol className="pf-question-list"><li>Communicate the brand’s premium, nature-inspired positioning.</li><li>Make product discovery and content hierarchy easier to follow.</li><li>Adapt the experience thoughtfully across desktop and mobile.</li><li>Let imagery and typography support the products.</li></ol></div></div>
    <figure className="pf-visual pf-existing-website"><p className="pf-label">Existing website / Before the redesign</p><Device name="PF_EXISTING_WEBSITE_AUDIT" label="Existing UI · Essential Oils" screenRatio="1515 / 620"/><figcaption>Scroll inside the frame to explore the original Essential Oils page, from navigation to products and footer.</figcaption></figure>
   </Chapter>
   <Chapter id="audit" label="The website audit" source="metropolitan-editorial" className="pf-section pf-container">

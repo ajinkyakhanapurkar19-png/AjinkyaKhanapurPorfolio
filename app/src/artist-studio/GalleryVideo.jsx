@@ -31,7 +31,7 @@ export default function GalleryVideo() {
    <a href={recording}>Watch the Artist Studio gallery walkthrough</a>
   </video>
   <figcaption id="gallery-film-caption">
-   <span>A walk through Artist Studio — from the gallery to the artist and their work.</span>
+   <span>A walk through Artist Studio, from the gallery to the artist and their work.</span>
    <a href={recording} target="_blank" rel="noopener noreferrer">Open video <span aria-hidden="true">↗</span></a>
   </figcaption>
  </figure>;

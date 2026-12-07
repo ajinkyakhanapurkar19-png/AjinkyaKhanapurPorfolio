@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Ellipse" d="M4.7 5.25C4.7 6.05081 4.05081 6.7 3.25 6.7C2.44919 6.7 1.8 6.05081 1.8 5.25C1.8 4.44919 2.44919 3.8 3.25 3.8C4.05081 3.8 4.7 4.44919 4.7 5.25Z" stroke-width="1.6" stroke="#171717"/>
+<path id="Ellipse_2" d="M4.7 14.75C4.7 15.5508 4.05081 16.2 3.25 16.2C2.44919 16.2 1.8 15.5508 1.8 14.75C1.8 13.9492 2.44919 13.3 3.25 13.3C4.05081 13.3 4.7 13.9492 4.7 14.75Z" stroke-width="1.6" stroke="#171717"/>
+<path id="Ellipse_3" d="M18.2 9.95C18.2 10.7508 17.5508 11.4 16.75 11.4C15.9492 11.4 15.3 10.7508 15.3 9.95C15.3 9.14919 15.9492 8.5 16.75 8.5C17.5508 8.5 18.2 9.14919 18.2 9.95Z" stroke-width="1.6" stroke="#171717"/>
+<path id="Vector" d="M5.5 5.2L14.5 9M5.5 14.7L14.5 10.6" stroke-width="1.6" stroke-linejoin="round" stroke="#171717"/>
+</g>
+</svg>

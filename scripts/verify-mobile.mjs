@@ -37,7 +37,7 @@ for(const width of [320,360,390,430,600,768,820,1024,1180]){
 }
 console.log('PASS: actual hero-font metrics fit at 9 phone/tablet widths.');
 
-const pages=['index.html','pristine-forests-case-study.html','gsc-case-study.html','artist-studio-case-study.html'];
+const pages=['index.html','pristine-forests-case-study.html','gsc-case-study.html','artist-studio-case-study.html','office-os-websites.html'];
 for(const page of pages){
  const html=fs.readFileSync(page,'utf8');
  assert.match(html,/<meta name="viewport"[^>]*viewport-fit=cover/);
@@ -52,7 +52,7 @@ for(const page of pages){
  }
  if(page!=='index.html'){
   assert.match(html,/data-portfolio-home="true" href="\.\/index.html"/,'Portfolio back link must resolve');
-  assert.match(html,/data-next-project="true" href="\.\/(?:gsc|artist-studio|pristine-forests)-case-study.html"/,'Next case study must resolve');
+  assert.match(html,/data-next-project="true" href="\.\/(?:(?:gsc|artist-studio|pristine-forests)-case-study|office-os-websites)\.html"/,'Next case study must resolve');
  }
  console.log(`PASS ${page}: safe viewport, zoom enabled, ${checked.size} local media/bundle/link paths resolve.`);
 }

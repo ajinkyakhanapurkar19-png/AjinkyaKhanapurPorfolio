@@ -5,6 +5,8 @@ import {galleryFrames} from './work-gallery-data.js';
 
 const practices=['Website design','UI & UX design','Interaction design','Service design','Design systems','3D generation & AI'];
 const galleryPixelsPerSecond=40;
+// Share of the pinned range (40svh) used by the arrival: 24svh.
+export const galleryEntrance=.6;
 const clamp=n=>Math.max(0,Math.min(1,n));
 function GalleryMedia({media}) {
  const [failed,setFailed]=useState(false);
@@ -36,8 +38,8 @@ export default function WorkGallery({onContinue}) {
    trigger.current=ScrollTrigger.create({
     trigger:section.current,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
     onUpdate:self=>{
-     const entrance=clamp(self.progress/.13),e=1-Math.pow(1-entrance,3);
-     const exit=clamp((self.progress-.94)/.06);
+     const entrance=clamp(self.progress/galleryEntrance),e=1-Math.pow(1-entrance,3);
+     const exit=clamp((self.progress-.85)/.15);
      gsap.set(shell.current,{opacity:clamp(entrance*3),z:-150*(1-e)-exit*24,rotationX:3*(1-e),y:22*(1-e)});
      gsap.set(left,{x:-32*(1-e)});gsap.set(right,{x:32*(1-e)});
      lines.forEach((line,i)=>{const reveal=clamp((entrance-.05-i*.08)/.55);gsap.set(line,{opacity:reveal,y:12*(1-reveal)});});
@@ -96,7 +98,7 @@ export default function WorkGallery({onContinue}) {
     return;
    }
    const t=trigger.current;
-   const top=t?t.start+(t.end-t.start)*.13:section.current.getBoundingClientRect().top+window.scrollY;
+   const top=t?t.start+(t.end-t.start)*galleryEntrance:section.current.getBoundingClientRect().top+window.scrollY;
    window.scrollTo({top,behavior:'instant'});ScrollTrigger.update();
   };
   const pending=requestAnimationFrame(restoreHash);
@@ -130,7 +132,7 @@ export default function WorkGallery({onContinue}) {
     <div className="wg-topline"><span>04 / THE ROLL</span></div>
     <div className="wg-story"><div className="wg-intro wg-copy is-active">
      <h2 id="roll-title">My work,<br/>in focus.</h2>
-     <p className="wg-description">I design websites, interfaces and experiences — connecting how something looks with how it works.</p>
+     <p className="wg-description">I design websites, interfaces and experiences that connect how something looks with how it works.</p>
      <p className="wg-practice-label">ACROSS MY PRACTICE</p>
      <ul className="wg-practices">{practices.map(item=><li key={item}>{item}</li>)}</ul>
     </div></div>

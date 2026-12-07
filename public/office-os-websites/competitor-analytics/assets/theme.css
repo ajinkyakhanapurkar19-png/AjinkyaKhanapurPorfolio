@@ -1,0 +1,21 @@
+/* White foundation with Burgundy accents — canonical marketing and product tokens. */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/archivo-400.ttf) format("truetype")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/archivo-600.ttf) format("truetype")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains.woff2) format("woff2")}
+:root{
+ --primary:#542B38;--rose:#A65D70;--soft-rose:#EADDE0;--stone:#FFFFFF;--ink:#30272A;
+ --bg:#FFFFFF;--surface:#FFFFFF;
+ --fg:var(--ink);--muted:#696367;
+ --border:#E5E3E4;--accent:var(--primary);--deep:var(--primary);
+ --paper:#FFFFFF;--on-primary:#FFFFFF;
+ /* Shared by the dark hero and signals carousel; full product screens stay light. */
+ --hero-bg:#1C171A;--hero-fg:#F4EEF0;--hero-muted:#C5B9BE;
+ --hero-accent:color-mix(in srgb,var(--rose) 65%,var(--paper));
+ --hero-glow:color-mix(in srgb,var(--rose) 60%,var(--primary));
+ --scroll-thumb:#BDB9BB;--scroll-track:transparent;
+}
+html{scrollbar-color:var(--scroll-thumb) var(--scroll-track);scrollbar-width:thin}
+*::-webkit-scrollbar{width:9px;height:9px}*::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid var(--stone);border-radius:10px}*::-webkit-scrollbar-track{background:var(--scroll-track)}
+*::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+@media(forced-colors:active){html{scrollbar-color:auto}*::-webkit-scrollbar-thumb{background:ButtonText}}

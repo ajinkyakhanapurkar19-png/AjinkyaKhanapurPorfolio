@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/package-preview.mjs",
-    "build:artist-studio": "vite build && node scripts/package-preview.mjs --page=artist-studio-case-study.html",
-    "build:gsc": "vite build && node scripts/package-preview.mjs --page=gsc-case-study.html",
+    "build": "cp -R public/assets/. assets/ && vite build && node scripts/package-preview.mjs",
+    "build:artist-studio": "cp -R public/assets/. assets/ && vite build && node scripts/package-preview.mjs --page=artist-studio-case-study.html",
+    "build:gsc": "cp -R public/assets/. assets/ && vite build && node scripts/package-preview.mjs --page=gsc-case-study.html",
     "preview": "vite preview --host 0.0.0.0",
-    "build:portfolio": "vite build && node scripts/package-preview.mjs --page=index.html"
+    "build:portfolio": "cp -R public/assets/. assets/ && vite build && node scripts/package-preview.mjs --page=index.html"
   },
   "dependencies": {
     "react": "18.3.1",

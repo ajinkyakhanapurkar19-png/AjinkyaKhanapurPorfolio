@@ -14,18 +14,27 @@ const projectCards = [
  {id:'pristine', title:'Pristine Forests website redesign', href:'./pristine-forests-case-study.html', brand:true},
  {id:'gsc', title:'GSC website system', href:'./gsc-case-study.html', brand:true},
  {id:'artist', title:'3D Artist Studio', href:'./artist-studio-case-study.html', image:artistHero, width:2000, height:1432, alt:'Artist Studio curved gallery wall and paintings'},
- {id:'office', title:'Chat PF · Office OS', href:'./chat-pf-case-study.html', brand:true}
+ {id:'office', title:'Chat PF · Office OS', href:'./chat-pf-case-study.html', brand:true},
+ {id:'suite', title:'Office OS product websites', href:'./office-os-websites.html', brand:true}
 ];
 export const selectedWork = projectCards.map(project => project.title);
 
 function BrandCover({brand}) {
+ // The seven website colours, seen through a stack of frosted browser windows.
+ if(brand==='suite')return <div className="project-suite-cover" role="img" aria-label="Office OS, seven product websites">
+  <span className="project-suite-colours" aria-hidden="true"/>
+  <div className="project-suite-windows" aria-hidden="true">
+   <span className="project-suite-glass"/><span className="project-suite-glass"/>
+   <span className="project-suite-glass"><span className="project-suite-dots"><i/><i/><i/></span><strong>Office{' '}<br/>OS</strong><small>Seven websites</small></span>
+  </div>
+ </div>;
  return <div className={`project-brand-cover project-brand-cover--${brand}`}>
   {brand==='pristine' ?
    <svg className="project-pristine-logo" viewBox="1053 358 1352 1510" role="img" aria-label="Pristine Forests" focusable="false">
     {/* The viewBox removes only the transparent export margins. */}
     <image href={pristineLogo} width="3508" height="2481"/>
    </svg> : brand==='office' ?
-   <div className="project-chat-pf-logo" role="img" aria-label="Chat PF — Office OS">
+   <div className="project-chat-pf-logo" role="img" aria-label="Chat PF, Office OS">
     <div className="project-chat-pf-symbol" aria-hidden="true"><img src={chatPfSymbol} width="240" height="240" alt="" decoding="async"/></div>
     <div className="project-chat-pf-wordmark" aria-hidden="true"><img src={chatPfWordmark} width="292" height="105" alt="" decoding="async"/></div>
    </div> :

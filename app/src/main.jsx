@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { profile, projects } from './content';
 import SocialLink from './social-link.jsx';
 import { rollPhotos } from './roll-photos.js';
-import WorkGallery from './work-gallery.jsx';
+import WorkGallery, { galleryEntrance } from './work-gallery.jsx';
 import ProjectStack from './project-stack.jsx';
 import { createAboutReveal } from './about-reveal.js';
 import { mobileCameraStage, cameraFootprint, DESKTOP_CAMERA_QUERY } from './mobile-camera.js';
@@ -28,7 +28,7 @@ function Icon({kind='arrow',...props}) {
 }
 function Picture({name,alt,...props}) {
  const [broken,setBroken]=useState(false);
- return broken?<div className="ph-img" role="img" aria-label={`${alt} — image unavailable`}>Image unavailable</div>:<img src={asset(name)} alt={alt} onError={()=>setBroken(true)} {...props}/>;
+ return broken?<div className="ph-img" role="img" aria-label={`${alt}, image unavailable`}>Image unavailable</div>:<img src={asset(name)} alt={alt} onError={()=>setBroken(true)} {...props}/>;
 }
 class SceneBoundary extends React.Component {
  state={failed:false};
@@ -128,7 +128,7 @@ function App(){
     // at this same work boundary, then resumes at the unchanged About section.
     const gallery=document.getElementById('work');
     const staticGallery=reduce||gallery.dataset.static==='true';
-    modelState.current.rollArrivalEnd=layout.work+(staticGallery?0:(gallery.offsetHeight-h)*.13);
+    modelState.current.rollArrivalEnd=layout.work+(staticGallery?0:(gallery.offsetHeight-h)*galleryEntrance);
     aboutReveal.measure();
     const arrival=document.querySelector('.about-arrival');
     layout.aboutStart=layout.about-(desktop&&!short?0:h*.45);

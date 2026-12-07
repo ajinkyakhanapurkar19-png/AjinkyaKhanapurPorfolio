@@ -1,0 +1,78 @@
+/* Palette from the supplied reference. Colour-only overrides; geometry and motion
+   remain owned by the existing page, carousel and operational story styles. */
+:root {
+  --erp-primary: #242725;
+  --erp-brand: #B8D94E;
+  --erp-brand-soft: #E8EDDA;
+  --erp-on-brand: #242725;
+  --erp-link: #627329;
+  --bg: #F7F8F3;
+  --surface: #FFFFFF;
+  --fg: #303531;
+  --muted: #626A61;
+  --border: #D8DDD2;
+  --accent: var(--erp-link);
+  --accent-soft: var(--erp-brand-soft);
+}
+.erp-story {
+  --bg: #F7F8F3;
+  --surface: #FFFFFF;
+  --fg: #303531;
+  --muted: #626A61;
+  --border: #D8DDD2;
+  --accent: var(--erp-link);
+}
+/* Raw lime is a fill, never small text on a light surface. */
+.topnav .btn-dark,
+.topnav .btn-primary,
+.demo-dialog .btn-primary,
+#demo-dialog .btn-primary,
+.erp-story .es-button-primary {
+  background: var(--erp-brand);
+  border-color: var(--erp-brand);
+  color: var(--erp-on-brand);
+}
+.topnav .btn-dark:hover,
+.topnav .btn-primary:hover,
+#demo-dialog .btn-primary:hover,
+.erp-story .es-button-primary:hover {
+  background: var(--erp-brand);
+  border-color: var(--erp-on-brand);
+  color: var(--erp-on-brand);
+}
+/* The hero's existing transparent glass buttons keep their established treatment. */
+.erp-story .es-node-hub {
+  background: var(--erp-primary);
+  color: var(--erp-brand);
+  box-shadow: none;
+}
+.erp-story .es-node-hub small { color: #E8EDDA; }
+.erp-story .es-comparison-side:nth-child(2) { background: var(--erp-brand-soft); }
+.erp-story .es-tabs button[aria-selected=true] {
+  background: var(--erp-brand);
+  border-color: var(--erp-brand);
+  color: var(--erp-on-brand);
+  box-shadow: none;
+}
+.erp-story .es-config-list details[open] .es-config-dot {
+  background: var(--erp-brand);
+  border-color: var(--erp-link);
+}
+.erp-story .es-principles > div:nth-child(2),
+.erp-story .es-ai-grid > div:first-child,
+.erp-story .es-closing-copy { background: var(--erp-primary); }
+.erp-story .es-closing-action { background: var(--erp-brand-soft); }
+.erp-colour-swatch svg { color: var(--erp-on-brand); }
+.erp-story .section.es-stack-story {
+  --bg: #242725;
+  --surface: #303531;
+  --fg: #F7F8F3;
+  --muted: #BCC5B5;
+  --border: #5D675B;
+  --accent: var(--erp-brand);
+}
+.erp-story .es-stack-story .es-stack-card.is-active { border-color: var(--erp-brand); }
+.erp-story .es-stack-story .es-stack-tabs button[aria-selected=true] {
+  border-color: var(--erp-brand);
+  color: var(--erp-brand);
+}

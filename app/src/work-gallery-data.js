@@ -10,7 +10,7 @@ const tablet = (src, alt) => ({src, alt, kind:'tablet'});
 export const workProjects = [
  {id:'pristine', title:'Pristine Forests', subtitle:'Website redesign',
   description:'An editorial shopping experience, from discovering a daily ritual to finding the right product.',
-  disciplines:'Website design / UI & UX', year:'—', href:'./pristine-forests-case-study.html',
+  disciplines:'Website design / UI & UX', href:'./pristine-forests-case-study.html',
   frames:[
    {label:'The storefront', layout:'tablet', media:[tablet(local('pristine-home'),'Pristine Forests redesigned desktop homepage')]},
    {label:'Product discovery', layout:'desktop', media:[browser(local('pristine-oils'),'Pristine Forests After-Shower Body Oils product listing')]},
@@ -18,7 +18,7 @@ export const workProjects = [
   ]},
  {id:'gsc', title:'Growth Supercharge', subtitle:'Website system',
   description:'A connected website system that brings clarity to growth strategy, services and business intelligence.',
-  disciplines:'Information architecture / Website design', year:'—', href:'./gsc-case-study.html',
+  disciplines:'Information architecture / Website design', href:'./gsc-case-study.html',
   frames:[
    {label:'The bigger picture', layout:'tablet', media:[tablet(local('gsc-solutions'),'GSC Growth Solutions website hero')]},
    {label:'Connected growth systems', layout:'desktop', media:[browser(local('gsc-systems'),'GSC cohesive structures and operational architecture website section')]},
@@ -26,7 +26,7 @@ export const workProjects = [
   ]},
  {id:'artist', title:'3D Artist Studio', subtitle:'An immersive gallery',
   description:'An artist’s portfolio becomes a place to explore. Architecture, artwork and movement shape the experience.',
-  disciplines:'Interaction design / 3D / Web experience', year:'—', href:'./artist-studio-case-study.html',
+  disciplines:'Interaction design / 3D / Web experience', href:'./artist-studio-case-study.html',
   frames:[
    {label:'Inside the studio', layout:'tablet', media:[tablet(local('artist-hero'),'Artist Studio curved gallery, paintings and reflective floor')]},
    {label:'A sense of place', layout:'art', media:[art(local('artist-entrance'),'Artist Studio entrance and story walls')]},
@@ -34,11 +34,17 @@ export const workProjects = [
   ]},
  {id:'office', title:'Office OS / Chat PF', subtitle:'A connected mobile workspace',
   description:'Bringing conversations, focused work and internal tools into one considered mobile experience.',
-  disciplines:'Mobile UI / UX / Interaction design', year:'—', href:'./chat-pf-case-study.html',
+  disciplines:'Mobile UI / UX / Interaction design', href:'./chat-pf-case-study.html',
   frames:[
    {label:'Conversations in context', layout:'phones', media:[phone(chat('home'),'Original Chat PF conversation list from Figma'),phone(chat('channel'),'Original Chat PF Design channel from Figma')]},
    {label:'Making room for focus', layout:'phones', media:[phone(chat('focus-setup'),'Chat PF Focus Mode setup'),phone(chat('focus-active'),'Chat PF active focus session')]},
    {label:'Beyond the conversation', layout:'phones', media:[phone(chat('content-hub'),'Chat PF Content Hub integration'),phone(chat('erp'),'Chat PF ERP integration')]}
+  ]},
+ {id:'suite', title:'Office OS product websites', subtitle:'Seven standalone websites',
+  description:'One website for each Office OS tool, each with its own colour, story and real product screens.',
+  disciplines:'Website design / UI & UX', href:'./office-os-websites.html',
+  frames:[
+   {label:'GSC CRM', layout:'tablet', media:[tablet('./assets/office-os/crm-hero.webp','GSC CRM product website hero')]}
   ]}
 ];
 

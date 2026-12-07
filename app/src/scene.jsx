@@ -10,7 +10,9 @@ import {mobileCameraPose,DESKTOP_CAMERA_QUERY} from './mobile-camera.js';
 
 // The supplied GLB is centered, +Y up, with its lens pointing along +Z.
 // Normalize by its longest dimension so the existing journey uses scene units.
-const MODEL_URL=new URL('../../assets/sony-a7s-iii.glb',import.meta.url).href;
+// Web copy of assets/sony-a7s-iii.glb: WebP textures and meshopt geometry
+// (12.6 MB to about 2 MB). drei supplies the meshopt decoder locally.
+const MODEL_URL=new URL('../../assets/sony-a7s-iii-web.glb',import.meta.url).href;
 function CameraModel({journey,onReady}){
  const {scene}=useGLTF(MODEL_URL);
  const {invalidate}=useThree();

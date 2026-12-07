@@ -72,7 +72,7 @@ const figmaEvidence = {
   "PF_EXISTING_WEBSITE_AUDIT": {
     "src": existingDesktopUi,
     "loading": "eager",
-    "label": "Existing website — Essential Oils desktop page",
+    "label": "Existing website: Essential Oils desktop page",
     "width": 1515,
     "height": 4096,
     "sourceNode": "3496:1877",
@@ -83,7 +83,7 @@ const figmaEvidence = {
   "PF_MOBILE_AUDIT_BEFORE": {
     "src": existingMobileUi,
     "loading": "eager",
-    "label": "Existing website — Essential Oils mobile page",
+    "label": "Existing website: Essential Oils mobile page",
     "width": 590,
     "height": 4096,
     "sourceNode": "3496:2356",
@@ -103,7 +103,7 @@ const figmaEvidence = {
   },
   "PF_DESKTOP_PRODUCT_LISTING": {
     "src": "./assets/pristine-forests/figma/desktop-body-oils.webp",
-    "label": "After-Shower Body Oils — desktop listing",
+    "label": "After-Shower Body Oils, desktop listing",
     "width": 1512,
     "height": 3508,
     "sourceNode": "3019:2868",
@@ -113,7 +113,7 @@ const figmaEvidence = {
   },
   "PF_MOBILE_PRODUCT_LISTING": {
     "src": "./assets/pristine-forests/figma/mobile-body-oils.webp",
-    "label": "After-Shower Body Oils — mobile listing",
+    "label": "After-Shower Body Oils, mobile listing",
     "width": 390,
     "height": 2127,
     "sourceNode": "1115:2778",
@@ -123,7 +123,7 @@ const figmaEvidence = {
   },
   "PF_PRODUCT_DETAIL_DESKTOP": {
     "src": "./assets/pristine-forests/figma/desktop-candy-glaze-v2.webp",
-    "label": "Candy Glaze — desktop product page",
+    "label": "Candy Glaze, desktop product page",
     "width": 1066,
     "height": 4096,
     "sourceNode": "1115:5586",
@@ -133,7 +133,7 @@ const figmaEvidence = {
   },
   "PF_PRODUCT_DETAIL_MOBILE": {
     "src": "./assets/pristine-forests/figma/mobile-candy-glaze-v2.webp",
-    "label": "Candy Glaze — mobile product page",
+    "label": "Candy Glaze, mobile product page",
     "width": 317,
     "height": 4096,
     "sourceNode": "1115:7050",
@@ -143,7 +143,7 @@ const figmaEvidence = {
   },
   "PF_PRODUCT_CARD_DETAIL": {
     "src": "./assets/pristine-forests/figma/desktop-product-cards.webp",
-    "label": "Product cards — name, scent description and price",
+    "label": "Product cards: name, scent description and price",
     "width": 1464,
     "height": 568,
     "sourceNode": "1115:4447",
@@ -153,7 +153,7 @@ const figmaEvidence = {
   },
   "PF_PRODUCT_INFORMATION_DETAIL": {
     "src": "./assets/pristine-forests/figma/product-information.webp",
-    "label": "Candy Glaze — product information and purchase controls",
+    "label": "Candy Glaze, product information and purchase controls",
     "width": 625,
     "height": 935,
     "sourceNode": "1115:5618",
@@ -183,7 +183,7 @@ const figmaEvidence = {
   },
   "PF_ADDITIONAL_REDESIGNED_PAGES": {
     "src": "./assets/pristine-forests/figma/desktop-right-by-you.webp",
-    "label": "Right by You — desktop page",
+    "label": "Right by You, desktop page",
     "width": 1512,
     "height": 3532,
     "sourceNode": "1115:6237",

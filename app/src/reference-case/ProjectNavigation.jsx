@@ -4,7 +4,7 @@ import './project-navigation.css';
 const nextProjects = {
  pristine: {href:'./gsc-case-study.html', name:'Growth Supercharge'},
  gsc: {href:'./artist-studio-case-study.html', name:'Artist Studio'},
- 'artist-studio': {href:'./pristine-forests-case-study.html', name:'Pristine Forests'},
+ 'artist-studio': {href:'./office-os-websites.html', name:'Office OS websites'},
 };
 
 function Arrow({back = false}) {

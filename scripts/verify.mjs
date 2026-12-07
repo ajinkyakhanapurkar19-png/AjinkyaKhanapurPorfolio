@@ -27,15 +27,15 @@ assert.equal((chapterSource.match(/\sid="projects"/g)||[]).length,1,'Selected pr
 assert.ok(source.indexOf('<ProjectStack ')>source.indexOf('<WorkGallery '),'Project tiles are mounted after the moving gallery');
 assert.ok(source.indexOf('<ProjectStack ')<source.indexOf('<section id="about"'),'Project tiles precede About');
 // A hidden anchor alone previously passed verification after the tiles vanished.
-// Render the real component and require four named, working case-study links.
+// Render the real component and require five named, working case-study links.
 const renderer=await createServer({server:{middlewareMode:true},appType:'custom'});
 try{
  const {default:ProjectStack}=await renderer.ssrLoadModule('/src/project-stack.jsx');
  const tiles=renderToStaticMarkup(React.createElement(ProjectStack));
  assert.match(tiles,/<section id="projects"/);
  const links=[...tiles.matchAll(/<a[^>]*class="[^"]*project-card-link[^"]*"[^>]*href="([^"]+)"[^>]*aria-label="View ([^"]+) case study"/g)];
- assert.equal(links.length,4,'All four visible project tiles must open a case study');
- assert.equal(new Set(links.map(link=>link[1])).size,4,'Each tile opens its own case study');
+ assert.equal(links.length,5,'All five visible project tiles must open a case study');
+ assert.equal(new Set(links.map(link=>link[1])).size,5,'Each tile opens its own case study');
  for(const [,href] of links)await access(href);
  for(const [,url] of tiles.matchAll(/(?:src|href)="(\/@fs\/[^"?]+)[^"]*"/g))await access(decodeURIComponent(url.slice('/@fs'.length)));
 }finally{await renderer.close();}
@@ -46,11 +46,11 @@ assert.match(html,/^<!doctype html>/i);
 for(const [,src] of html.matchAll(/(?:src|href)="(\.\/bundles\/[^\"]+)"/g))await access(src.slice(2));
 const withoutComments=(base+css).replace(/\/\*[\s\S]*?\*\//g,'');
 assert.ok(!/#[0-9a-f]{3,8}\b/i.test(withoutComments),'UI colors must be tokenized');
-console.log('PASS: 8 audited records, 7 labelled sections, 4 rendered project tiles and destinations, local images/bundles, dialog/focus/clipboard paths, responsive/reduced-motion styles.');
+console.log('PASS: 8 audited records, 7 labelled sections, 5 rendered project tiles and destinations, local images/bundles, dialog/focus/clipboard paths, responsive/reduced-motion styles.');
 // Packaged CSS is inline; its font URLs must still resolve from index.html.
 for(const [,url] of html.matchAll(/url\(['"]?(\.\/bundles\/[^)'"\s]+)['"]?\)/g))await access(url.slice(2));
 const scene=await readFile('app/src/scene.jsx','utf8');
-assert.match(scene,/sony-a7s-iii\.glb/);
+assert.match(scene,/sony-a7s-iii-web\.glb/);
 assert.ok(!source.includes('className="film-track"'),'The scroll gallery must be removed');
 assert.ok(!source.includes('pinTrigger'),'No obsolete project pin may remain');
 assert.ok(source.includes('id="screen"'));

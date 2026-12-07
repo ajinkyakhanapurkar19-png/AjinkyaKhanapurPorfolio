@@ -1,0 +1,120 @@
+/* Each crop window reserves its own height, even before its source image loads. */
+#problem .bento-grid{align-items:stretch;grid-auto-rows:auto}
+#problem .bento-card{display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
+#problem .bento-card .bento-card-copy{display:block;padding:22px 24px}
+#problem .bento-card .bento-card-top{margin:0 0 14px}
+#problem .bento-card h3{font-size:clamp(24px,2.2vw,32px);line-height:1.12}
+#problem .bento-connected h3{font-size:clamp(32px,3.2vw,44px)}
+#problem .bento-card p{font-size:14px;line-height:1.55;margin-top:12px}
+#problem .bento-context{margin-top:18px}
+#problem .bento-card .bento-preview-window{
+  position:relative;inset:auto;display:block;flex:none;align-self:center;
+  width:calc(100% - 40px);height:auto;min-height:0;aspect-ratio:1440 / 1024;
+  margin:auto 20px 20px;padding:0;border:0;border-radius:10px;overflow:hidden;isolation:isolate;
+  appearance:none;background:transparent;color:inherit;font:inherit;text-align:center;
+  pointer-events:auto;cursor:zoom-in;
+}
+#problem :is(.bento-accountable,.bento-continuous) .bento-preview-window{width:min(calc(100% - 40px),330px)}
+#problem .bento-card .bento-preview-window .bento-screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;float:none;
+  width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;
+  aspect-ratio:auto;margin:0;padding:0;border:0;
+  border-radius:10px;overflow:hidden;background:transparent;box-shadow:none;transform:none;
+}
+#problem .bento-card .bento-screen img{
+  position:static;display:block;flex:0 1 auto;width:100%;height:auto;min-height:0;max-width:100%;
+  max-height:calc(100% - 32px);aspect-ratio:1440 / 1024;
+  margin:0;border-radius:8px;object-fit:contain;object-position:top center;opacity:1;visibility:visible;
+}
+#problem .bento-preview-hint{display:flex;flex:none;align-items:center;justify-content:center;gap:6px;height:28px;margin-top:4px;font-size:12px;font-weight:550;line-height:1.5;letter-spacing:.02em;color:inherit;opacity:1;transition:opacity 160ms ease}
+#problem .bento-hint-touch{display:none}
+#problem .bento-preview-window:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  #problem .bento-preview-hint{opacity:0}
+  #problem .bento-card:is(:hover,:focus-within) .bento-preview-hint{opacity:1}
+}
+@media(hover:none),(pointer:coarse){
+  #problem .bento-hint-pointer{display:none}
+  #problem .bento-hint-touch{display:inline}
+}
+#problem .bento-card:has(:focus-visible) .bento-preview-hint{transition:none}
+#problem .bento-card .bento-card-footer{position:static;min-height:60px;flex:none;margin:0;padding:8px 24px}
+#problem .bento-card-details,#problem .bento-connected .bento-card-copy>p,#problem .bento-context{opacity:1;transition:none}
+/* One large card beside two compact cards. The grid owns the media geometry. */
+@media(min-width:1001px){
+  .story-page.bento-page #problem{padding-block:28px}
+  #problem .bento-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(520px,calc(100svh - 260px),640px);gap:16px;margin-top:24px}
+  #problem .bento-connected{grid-column:1;grid-row:1 / 3}
+  #problem .bento-accountable{grid-column:2;grid-row:1}
+  #problem .bento-continuous{grid-column:2;grid-row:2}
+  #problem .bento-card{height:100%;border-radius:22px}
+  #problem .bento-card .bento-card-copy{padding:18px 24px 14px}
+  #problem .bento-card .bento-card-top{margin-bottom:12px;min-height:20px}
+  #content #problem .bento-card h3{font-size:26px;line-height:1.12}
+  #content #problem .bento-connected h3{font-size:clamp(32px,2.8vw,40px)}
+  #content #problem .bento-card p{margin-top:10px;font-size:14px;line-height:1.5;max-width:44ch}
+  #problem .bento-context{display:none}
+  #problem .bento-card .bento-preview-window{flex:1 1 0;width:calc(100% - 32px);height:auto;aspect-ratio:auto;min-height:64px;max-width:none;margin:0 16px 12px}
+  #problem .bento-card .bento-preview-window .bento-screen{display:grid;grid-template-rows:minmax(0,1fr) 28px;gap:4px}
+  #problem .bento-card .bento-screen img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:top left}
+  #problem .bento-preview-hint{margin:0}
+  #problem .bento-card .bento-card-footer{min-height:44px;padding:8px 24px;font-size:12px}
+}
+/* A visible crop at rest; only the screen moves. Click opens the full workspace. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #problem .bento-card .bento-preview-window{
+    position:absolute;inset:62px auto auto 16px;align-self:stretch;
+    width:calc(100% - 32px);height:calc(100% - 74px);
+    min-width:0;min-height:0;max-width:none;aspect-ratio:auto;margin:0;z-index:2;
+  }
+  #problem .bento-connected .bento-preview-window{inset-block-start:64px;height:calc(100% - 120px)}
+  #problem .bento-connected .bento-card-footer{position:absolute;inset:auto 0 0;width:100%;z-index:3}
+  #problem .bento-card .bento-preview-window .bento-screen{border:0;border-radius:8px;background:transparent;transform:translateY(54%);transition:transform 240ms cubic-bezier(.23,1,.32,1)}
+  #problem .bento-card :is(h3,.bento-card-copy>p,.bento-card-details){transition:opacity 150ms ease}
+  #problem .bento-card:is(:hover,:focus-within) .bento-preview-window .bento-screen{transform:translateY(0)}
+  #problem .bento-card:is(:hover,:focus-within) :is(h3,.bento-card-copy>p,.bento-card-details){opacity:0}
+  #problem .bento-card:has(:focus-visible) :is(.bento-screen,h3,.bento-card-copy>p,.bento-card-details){transition:none}
+}
+@media(max-width:1000px){
+  #problem .bento-connected .bento-preview-window{width:min(calc(100% - 40px),680px)}
+}
+@media(max-width:820px){
+  #problem .bento-grid{grid-template-columns:minmax(0,1fr)}
+  #problem .bento-connected{grid-column:auto;grid-row:auto}
+  #problem .bento-card .bento-card-copy{padding:18px}
+  #problem .bento-card .bento-preview-window{width:calc(100% - 32px);margin:0 16px 16px}
+  #problem .bento-card .bento-card-footer{padding:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  #problem .bento-card .bento-preview-window .bento-screen{transform:none;transition:none}
+  #problem .bento-preview-hint{transition:none}
+}
+
+/* Keep the tall Command Center export undistorted inside the existing crop. */
+#problem .bento-connected .bento-screen img{aspect-ratio:1440 / 1391}
+@media(min-width:1001px){#problem .bento-connected .bento-screen img{aspect-ratio:auto}}
+/* Expanded native UI occupies the whole viewport below a compact toolbar. */
+#bento-preview.is-live{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+#bento-preview.is-live[open]{display:flex;flex-direction:column}
+#bento-preview.is-live .bento-preview-head{flex:none;min-height:56px;gap:12px;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+#bento-preview.is-live .bento-preview-head h2{min-width:0;font-size:16px}
+#bento-preview.is-live .bento-preview-scroll{flex:1 1 0;min-height:0;max-height:none;padding:0;overflow:hidden}
+#bento-preview.is-live .bento-preview-media{height:100%;min-height:0;width:100%;overflow:hidden;background:var(--surface)}
+#bento-preview.is-live #bento-preview-image{width:100%;height:100%;object-fit:cover;object-position:top left}
+#bento-preview.is-live:has(.bento-live-frame[data-ready=true]:not([hidden])) #bento-preview-image{visibility:hidden}
+#bento-preview .bento-live-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:var(--surface);visibility:hidden}
+#bento-preview .bento-live-frame[data-ready=true]{visibility:visible}
+#bento-preview .bento-live-frame[hidden],#bento-preview [hidden]{display:none!important}
+#bento-preview-loading{position:absolute;inset:12px 12px auto;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--fg);font-size:13px;line-height:1.5}
+#bento-preview-loading button{min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:inherit}
+/* If a frame fails, retain a complete, vertically scrollable source image. */
+#bento-preview.is-live.has-preview-error .bento-preview-scroll{overflow:auto}
+#bento-preview.is-live.has-preview-error .bento-preview-media{height:auto;min-height:100%}
+#bento-preview.is-live.has-preview-error #bento-preview-image{height:auto;visibility:visible}
+@media(max-width:600px){
+  #bento-preview.is-live .bento-preview-head{padding:calc(6px + env(safe-area-inset-top)) 12px 6px;flex-wrap:nowrap}
+  #bento-preview.is-live .bento-preview-head h2{font-size:14px;line-height:1.3}
+  #bento-preview.is-live .bento-preview-actions{gap:4px}
+  #bento-preview.is-live .bento-preview-actions button{min-height:44px;padding:6px 9px}
+  #bento-preview.is-live .bento-preview-actions button:last-child{width:44px}
+}

@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><script data-od-sandbox-shim>(function(){
+  function makeStore(){
+    var data = {};
+    var api = {
+      getItem: function(k){ return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+      setItem: function(k, v){ data[k] = String(v); },
+      removeItem: function(k){ delete data[k]; },
+      clear: function(){ data = {}; },
+      key: function(i){ return Object.keys(data)[i] || null; }
+    };
+    Object.defineProperty(api, 'length', { get: function(){ return Object.keys(data).length; } });
+    return api;
+  }
+  function tryShim(name){
+    var works = false;
+    try { works = !!window[name] && typeof window[name].getItem === 'function'; void window[name].length; }
+    catch (_) { works = false; }
+    if (works) return;
+    try { Object.defineProperty(window, name, { configurable: true, value: makeStore() }); }
+    catch (_) { try { window[name] = makeStore(); } catch (__) {} }
+  }
+  tryShim('localStorage');
+  tryShim('sessionStorage');
+  document.addEventListener('click', (e) => {
+    if (!e.target || !(e.target instanceof Element)) return;
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (href === null) return;
+    var isAnchor = href.startsWith('#') || href === '';
+    if (isAnchor) {
+      e.preventDefault();
+      if (href === '' || href === '#') {
+        window.scrollTo({ top: 0 });
+        history.replaceState(null, '', ' ');
+      } else {
+        var targetId = href.slice(1);
+        var target = targetId ? document.getElementById(targetId) : null;
+        if (target) {
+          target.scrollIntoView();
+          location.hash === href && history.replaceState(null, '', ' ');
+          location.hash = href;
+        }
+      }
+    } else if (link.getAttribute('target') === '_blank') {
+      e.preventDefault();
+      let safe = false;
+      try {
+        var url = new URL(href, location.href);
+        safe =
+          url.protocol === 'http:' ||
+          url.protocol === 'https:' ||
+          url.protocol === 'mailto:';
+      } catch (_) {}
+      safe && window.open(href, '_blank', 'noopener,noreferrer');
+    }
+  });
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GSC ERP connects employee records, everyday requests, approvals and people operations in one workspace. Explore the product and plan your demo.">
+  <title>GSC ERP: A clear next step for every operation</title>
+  <style>
+    :root {
+      --bg: oklch(98.7% 0.003 250);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(22% 0.018 255);
+      --muted: oklch(48% 0.018 255);
+      --border: oklch(88% 0.012 255);
+      --accent: oklch(48% 0.19 260);
+      --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
+      --fg-soft: color-mix(in oklch, var(--fg) 6%, transparent);
+      --font-display: 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --fs-h1: clamp(44px, 6vw, 76px);
+      --fs-h2: clamp(32px, 4vw, 48px);
+      --fs-h3: 22px;
+      --fs-lead: 19px;
+      --fs-body: 16px;
+      --fs-meta: 13px;
+      --gap-xs: 8px;
+      --gap-sm: 12px;
+      --gap-md: 20px;
+      --gap-lg: 32px;
+      --gap-xl: 56px;
+      --gap-2xl: 96px;
+      --container: 1360px;
+      --gutter: clamp(22px, 4.6vw, 72px);
+      --radius: 6px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(48px, 8vw, var(--gap-2xl)); }
+    .section + .section { border-top: 1px solid var(--border); }
+    .stack { display: flex; flex-direction: column; }
+    .stack > * + * { margin-top: var(--gap-md); }
+    .row { display: flex; align-items: center; gap: var(--gap-md); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-md); }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap-xl); align-items: start; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-xl); align-items: start; }
+    @media (max-width: 920px) {
+      .grid-2, .grid-3, .grid-4, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+    }
+
+    .h1, h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+    .h2, h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+    .h3, h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; margin: 0; }
+    .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 60ch; margin: 0; }
+    .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--gap-md); }
+    .meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topnav { position: sticky; top: 0; z-index: 10; background: color-mix(in oklch, var(--bg) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
+    .topnav .logo { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .topnav nav { display: flex; gap: var(--gap-lg); }
+    .topnav nav a { font-size: 14px; color: var(--muted); }
+    .topnav nav a:hover { color: var(--fg); }
+    .pagefoot { padding-block: var(--gap-xl); color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+    .pagefoot .row-between { flex-wrap: wrap; gap: var(--gap-md); }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: var(--radius); border: 1px solid transparent; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
+    .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .btn-ghost { background: transparent; color: var(--fg); border-color: transparent; padding-inline: 8px; }
+    .btn-ghost:hover { color: var(--accent); }
+    .btn-arrow::after { content: '→'; transition: transform 0.15s ease; }
+    .btn-arrow:hover::after { transform: translateX(2px); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .card-flat { background: transparent; border: 0; padding: 0; }
+    .card-rule { background: transparent; border: 0; border-top: 1px solid var(--fg); padding: 24px 0 0; border-radius: 0; }
+    .feature .feature-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 10px; color: var(--accent); margin-bottom: var(--gap-md); }
+    .feature .feature-mark svg { width: 18px; height: 18px; }
+    .feature h3 { margin-bottom: 6px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+    .stat .stat-num { font-family: var(--font-display); font-size: clamp(56px, 8vw, 96px); line-height: 0.95; letter-spacing: -0.04em; color: var(--accent); font-weight: 600; }
+    .stat .stat-label { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 24ch; }
+    .stat .stat-unit { font-size: 0.5em; opacity: 0.7; margin-left: 2px; }
+    .quote { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.32; letter-spacing: -0.01em; max-width: 28ch; }
+    .quote-author { color: var(--muted); font-size: 14px; margin-top: var(--gap-md); }
+    .quote-mark { font-family: var(--font-display); font-size: 140px; line-height: 0.7; color: var(--accent); opacity: 0.18; margin-bottom: -28px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag { display: inline-flex; align-items: center; padding: 4px 10px; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; font-size: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .input, .textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--fg); font: inherit; font-size: 15px; }
+    .input:focus, .textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    .textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+    .ds-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .ds-table th, .ds-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ds-table th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ds-table tbody tr:hover { background: var(--fg-soft); }
+    .ds-table .num-col { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+    .ph-img { background: linear-gradient(135deg, var(--accent-soft), var(--fg-soft)), var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); aspect-ratio: 16 / 10; display: grid; place-items: center; color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+    .ph-img.square { aspect-ratio: 1 / 1; }
+    .ph-img.portrait { aspect-ratio: 3 / 4; }
+    .ph-img.wide { aspect-ratio: 16 / 9; }
+    .rule { border: 0; border-top: 1px solid var(--border); margin: 0; }
+    .rule-strong { border: 0; border-top: 1px solid var(--fg); margin: 0; }
+    .hero { padding-block: clamp(80px, 12vw, 160px); }
+    .hero-center { text-align: center; max-width: 32ch; margin-inline: auto; }
+    .hero h1 { margin-bottom: var(--gap-md); }
+    .hero .lead { margin-bottom: var(--gap-lg); }
+    .hero-cta { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; }
+    .hero-center .hero-cta { justify-content: center; }
+    .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-2xl); align-items: center; }
+    @media (max-width: 920px) { .hero-split { grid-template-columns: 1fr; } }
+    .log-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: var(--gap-lg); padding: 22px 0; border-top: 1px solid var(--border); align-items: baseline; }
+    .log-row .meta { color: var(--muted); }
+    .log-row h3 { font-size: 19px; }
+    .log-row .pull { text-align: right; }
+
+    /* GSC ERP: editorial composition built on the prototype seed. */
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{overflow-wrap:break-word}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    button{background:none}
+    figure{margin:0}
+    p{margin:0}
+    h1,h2,h3,h4{font-family:var(--font-display);font-weight:400}
+    h2{font-size:clamp(36px,4.4vw,61px);line-height:1.06;letter-spacing:-.035em}
+    h3{font-size:28px}
+    em{font-weight:400}
+    *{min-width:0}
+    [hidden]{display:none!important}
+    a,button,summary{outline-offset:5px}
+    :focus-visible{outline:2px solid var(--accent)}
+    a:hover{color:var(--accent)}
+    button:disabled{cursor:default;opacity:.4}
+    .section{padding-block:clamp(70px,9vw,126px)}
+    .eyebrow{color:var(--muted);font-size:10px;letter-spacing:.14em;margin-bottom:24px}
+    .lead{font-size:17px;line-height:1.7}
+    .btn{min-height:48px;justify-content:center;font-size:13px;gap:14px;padding:12px 22px}
+    .btn-primary{color:var(--surface)}
+    .btn-dark{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    .btn-dark:hover{background:var(--muted);color:var(--surface)}
+    .btn-secondary{background:var(--surface)}
+    .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .skip{position:fixed;z-index:60;left:20px;top:-100px;background:var(--fg);color:var(--surface);padding:14px}
+    .skip:focus{top:12px}
+    .topnav{background:var(--surface);backdrop-filter:none}
+    .topnav-inner{min-height:84px;padding-block:14px;gap:30px}
+    .brand{display:inline-flex;align-items:center;gap:13px;white-space:nowrap;font-size:24px;font-weight:750;letter-spacing:-.08em}
+    .brand span{font-weight:450;letter-spacing:-.04em;border-left:1px solid var(--border);padding-left:13px}
+    .brand:hover{color:var(--fg)}
+    .topnav nav{gap:30px}
+    .topnav nav a{font-size:12px;color:var(--fg);padding-block:12px}
+    .topnav nav a:hover{color:var(--accent)}
+    .nav-actions{display:flex;align-items:center;gap:20px}
+    .sign-in{font-size:12px}
+    .menu-toggle{display:none;border:1px solid var(--border);width:44px;height:44px;border-radius:6px;place-items:center}
+    .mobile-nav{display:none}
+
+    /* Centered hero with an unmodified source image. */
+    .hero{padding-top:67px;padding-bottom:0}
+    .hero-center{max-width:1050px}
+    .hero .eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:24px}
+    .eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--fg)}
+    .hero h1{font-size:clamp(49px,6.6vw,94px);line-height:1.01;letter-spacing:-.048em;margin-bottom:23px}
+    .hero h1 em{color:var(--accent)}
+    .hero .lead{max-width:570px;margin:0 auto 26px;font-size:16px}
+    .hero-cta{gap:12px}
+    .hero .hero-note{font-size:11px;color:var(--muted);margin-top:16px}
+    .hero-product{margin-top:53px}
+    .product-frame{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+    .frame-top{min-height:50px;padding:10px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);font-size:11px}
+    .frame-label{display:flex;align-items:center;gap:10px}
+    .frame-label b{font-weight:600}
+    .frame-label span{color:var(--muted)}
+    .frame-link{display:inline-flex;align-items:center;gap:8px;border:0;min-height:30px;font-size:11px;padding:0}
+    .frame-link:hover{color:var(--accent)}
+    .screen-button{display:block;border:0;padding:0;width:100%;text-align:left;overflow:hidden;position:relative;background:var(--border);cursor:zoom-in}
+    .screen-button img{width:100%;height:auto;max-width:none;display:block}
+    .hero-screen{max-height:570px}
+    .product-caption{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted);padding:15px 0 24px;letter-spacing:.02em}
+    .product-caption span:last-child{font-family:var(--font-mono)}
+    .scope-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:12px}
+    .scope-strip span+span:before{content:'·';margin-right:26px;color:var(--muted)}
+
+    /* Explanatory relationship diagram. */
+    .split-story{align-items:center;gap:clamp(40px,6vw,88px)}
+    .split-story .lead{margin-top:24px;max-width:440px}
+    .diagram{padding:34px;background:var(--surface);border:1px solid var(--border);border-radius:12px;container-type:inline-size}
+    .diagram-label{display:flex;justify-content:space-between;align-items:center;padding-bottom:34px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .diagram-chain{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:center}
+    .diagram-person{text-align:center}
+    .diagram-avatar{display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--border);border-radius:50%;margin:0 auto 12px;font:14px var(--font-mono);background:var(--bg)}
+    .diagram-person strong{font-size:12px;font-weight:500}
+    .connector{border-top:1px dashed var(--muted);position:relative;transform:translateY(-14px)}
+    .connector:after{content:'?';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:0 4px;background:var(--surface);font:13px var(--font-mono)}
+    .handoff-questions{margin:30px 0 25px;border-block:1px solid var(--border);padding:20px 0;display:flex;flex-direction:column;gap:13px;color:var(--muted);font-size:13px}
+    .handoff-questions p{display:flex;justify-content:space-between;gap:14px}
+    .handoff-questions span{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+    .diagram.connected .connector{border-top:1px solid var(--accent)}
+    .diagram.connected .connector:after{content:'→';color:var(--accent)}
+    .diagram.connected .diagram-avatar{border-color:var(--accent);color:var(--accent)}
+    .connect-toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;border:0;font-size:12px;padding:4px 0;min-height:44px}
+    .toggle-track{width:38px;height:22px;background:var(--border);border-radius:30px;padding:3px;flex-shrink:0}
+    .toggle-track:before{content:'';display:block;width:16px;height:16px;background:var(--surface);border-radius:50%;transition:transform .18s ease-out}
+    .connected .toggle-track{background:var(--fg)}
+    .connected .toggle-track:before{transform:translateX(16px)}
+    .connected-summary{margin-top:25px;font-size:12px;color:var(--muted);min-height:40px}
+
+    /* Product chapters and authentic screen previews. */
+    .product-section{background:var(--surface)}
+    .section-heading{display:flex;justify-content:space-between;gap:50px;align-items:end;margin-bottom:43px}
+    .section-heading h2{max-width:720px}
+    .section-heading .lead{max-width:330px;font-size:15px}
+    .chapter-tabs{display:flex;border-bottom:1px solid var(--border);gap:28px;margin-bottom:34px}
+    .chapter-tabs button{display:flex;align-items:center;gap:10px;min-height:57px;font-size:12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;text-align:left;color:var(--muted)}
+    .chapter-tabs button span{font:10px var(--font-mono)}
+    .chapter-tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+    .chapter-tabs button:hover{color:var(--fg)}
+    .chapter-panel{display:grid;grid-template-columns:280px minmax(0,1fr);gap:44px;align-items:start}
+    .chapter-copy{padding-top:14px}
+    .chapter-copy h3{font-size:32px;line-height:1.12;margin-bottom:18px}
+    .chapter-copy>p{font-size:14px;line-height:1.7;color:var(--muted)}
+    .screen-options{display:flex;flex-direction:column;gap:5px;margin-top:26px}
+    .screen-options button{display:flex;align-items:center;justify-content:space-between;min-height:44px;border:0;border-bottom:1px solid var(--border);font-size:12px;text-align:left;padding:12px 0;color:var(--muted)}
+    .screen-options button:after{content:'↗';font-size:17px}
+    .screen-options button[aria-pressed=true]{color:var(--fg);font-weight:650}
+    .screen-options button:hover{color:var(--accent)}
+    .showcase-screen{height:470px}
+    .showcase-screen img{transform-origin:top left}
+    .screen-foot{padding:14px 19px;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:10px;color:var(--muted);border-top:1px solid var(--border)}
+    .small-link{font-size:12px;display:inline-flex;gap:10px;align-items:center}
+    .small-link:hover{color:var(--accent)}
+    .chapter-detail{border-top:1px solid var(--border);margin-top:24px;padding-top:18px;font-size:11px!important;color:var(--muted)}
+
+    /* User-controlled workflow. */
+    .workflow{background:var(--fg);color:var(--surface)}
+    .workflow .eyebrow,.workflow .lead{color:color-mix(in oklch,var(--surface) 68%,var(--fg))}
+    .workflow .section-heading{align-items:start}
+    .workflow .section-heading .lead{margin-top:7px}
+    .workflow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:46px 0 30px}
+    .workflow-steps button{border:0;border-top:1px solid color-mix(in oklch,var(--surface) 25%,var(--fg));text-align:left;padding:20px 0;color:color-mix(in oklch,var(--surface) 60%,var(--fg));display:grid;grid-template-columns:28px 1fr;gap:4px 12px;align-items:baseline}
+    .workflow-steps button[aria-selected=true]{color:var(--surface);border-top:2px solid var(--surface);padding-top:19px}
+    .workflow-steps button:hover{color:var(--surface)}
+    .step-number{font:11px var(--font-mono)}
+    .workflow-steps strong{font-size:16px;font-weight:500}
+    .workflow-steps small{grid-column:2;font-size:12px;line-height:1.6}
+    .workflow-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:50px;align-items:center}
+    .workflow .product-frame{color:var(--fg);border-color:transparent}
+    .workflow .screen-button{height:435px}
+    .workflow-aside h3{font-size:32px;line-height:1.12;margin-bottom:17px}
+    .workflow-aside p{font-size:14px;color:color-mix(in oklch,var(--surface) 68%,var(--fg));line-height:1.7}
+    .workflow-aside .meta{display:block;color:color-mix(in oklch,var(--surface) 55%,var(--fg));font-size:10px;letter-spacing:.06em;margin-bottom:18px}
+    .step-controls{display:flex;align-items:center;gap:12px;margin-top:27px}
+    .step-controls button{border:1px solid color-mix(in oklch,var(--surface) 30%,var(--fg));border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:var(--surface)}
+    .step-controls button:hover:not(:disabled){background:color-mix(in oklch,var(--surface) 14%,var(--fg))}
+    .step-controls .num{font-size:10px;margin-inline:9px;color:color-mix(in oklch,var(--surface) 60%,var(--fg))}
+
+    /* Role comparison. */
+    .perspectives .grid-2{gap:0;border-top:1px solid var(--border);margin-top:44px}
+    .perspective{padding:34px 38px 5px 0}
+    .perspective+.perspective{padding:34px 0 5px 38px;border-left:1px solid var(--border)}
+    .perspective-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px}
+    .perspective-head h3{font-size:38px}
+    .perspective-head .meta{font-size:10px}
+    .perspective p{font-size:15px;color:var(--muted);max-width:410px;line-height:1.7}
+    .perspective ul{list-style:none;padding:0;margin:27px 0}
+    .perspective li{font-size:13px;border-top:1px solid var(--border);padding:14px 0;display:flex;gap:12px}
+    .perspective li:before{content:'↳';color:var(--muted)}
+    .perspective .small-link{border:0;padding:0;min-height:44px;color:var(--fg)}
+
+    /* Configuration and closing. */
+    .configuration{background:var(--surface)}
+    .configuration .grid-1-2{grid-template-columns:.85fr 1.15fr;gap:100px}
+    .configuration h2{max-width:380px}
+    .configuration .lead{font-size:15px;margin-top:24px;max-width:340px}
+    .config-list{border-top:1px solid var(--border)}
+    .config-list details{border-bottom:1px solid var(--border)}
+    .config-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:26px 1fr 20px;align-items:center;gap:18px;min-height:80px;padding-block:20px;font-size:17px}
+    .config-list summary::-webkit-details-marker{display:none}
+    .config-list summary .num{font-size:10px;color:var(--muted)}
+    .config-list summary:after{content:'+';font-size:23px;font-weight:300;text-align:center}
+    .config-list details[open] summary:after{content:'−'}
+    .config-list summary:hover{color:var(--accent)}
+    .config-list details p{padding:0 32px 25px 44px;color:var(--muted);font-size:14px;line-height:1.7}
+    .closing{text-align:center;position:relative}
+    .closing .container{max-width:850px}
+    .closing h2{font-size:clamp(44px,5.9vw,80px)}
+    .closing .lead{max-width:470px;margin:24px auto 30px;font-size:16px}
+    .closing .eyebrow{margin-bottom:25px}
+    .pagefoot{padding-block:30px;background:var(--surface)}
+    .pagefoot .brand{font-size:22px;color:var(--fg)}
+    .footer-links{display:flex;gap:26px;font-size:11px}
+    .footer-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:30px;font-size:10px;color:var(--muted)}
+
+    /* Native dialogs. */
+    dialog{border:1px solid var(--border);border-radius:14px;color:var(--fg);background:var(--surface);padding:0;max-height:90dvh;max-width:calc(100vw - 32px)}
+    dialog::backdrop{background:color-mix(in oklch,var(--fg) 65%,transparent)}
+    body.modal-open{overflow:hidden}
+    .demo-dialog{width:540px}
+    .dialog-content{padding:36px}
+    .dialog-heading{display:flex;align-items:start;justify-content:space-between;gap:18px;margin-bottom:17px}
+    .dialog-heading h2{font-size:40px}
+    .close-dialog{border:1px solid var(--border);border-radius:50%;width:36px;min-width:36px;height:36px;display:grid;place-items:center;font-size:22px;line-height:1}
+    .close-dialog:hover{background:var(--bg)}
+    .dialog-intro{font-size:14px;line-height:1.6;color:var(--muted);margin-bottom:25px}
+    .demo-form{display:flex;flex-direction:column;gap:18px}
+    .demo-form .grid-2{gap:16px}
+    .input,.textarea{font-size:16px}
+    .demo-form select{appearance:auto}
+    .demo-form .btn{width:100%;margin-top:2px}
+    .form-note{font-size:11px;color:var(--muted);line-height:1.6}
+    .form-status{border-top:1px solid var(--border);padding-top:16px;font-size:12px;line-height:1.6}
+    .copy-fallback{padding:0;border:0;text-decoration:underline;min-height:44px;font-size:12px}
+    .viewer{width:min(1360px,96vw);max-width:96vw;height:94dvh;max-height:94dvh;border-radius:10px}
+    .viewer-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+    .viewer-bar strong{font-size:13px;font-weight:500}
+    .viewer-actions{display:flex;align-items:center;gap:15px}
+    .zoom-toggle{font-size:11px;min-height:36px;border:1px solid var(--border);border-radius:4px;padding:6px 12px}
+    .viewer-scroll{overflow:auto;height:calc(100% - 61px);background:var(--border);overscroll-behavior:contain}
+    .viewer-scroll img{width:100%;max-width:none;height:auto;display:block}
+    .viewer-scroll.actual-size img{width:1440px}
+
+    @media(hover:hover){
+      .screen-button:after{content:'View full screen ↗';position:absolute;right:20px;bottom:18px;background:var(--surface);color:var(--fg);padding:10px 14px;border:1px solid var(--border);border-radius:5px;opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease;font-size:11px;pointer-events:none}
+      .screen-button:hover:after,.screen-button:focus-visible:after{opacity:1;transform:translateY(0)}
+    }
+    @media(min-width:1600px){
+      .hero-screen{max-height:620px}
+      .hero h1{font-size:100px}
+    }
+    @media(max-width:1100px){
+      .topnav nav{gap:18px}
+      .topnav nav a{font-size:11px}
+      .nav-actions{gap:14px}
+      .chapter-panel{grid-template-columns:230px 1fr;gap:30px}
+      .workflow-layout{grid-template-columns:1fr 210px;gap:30px}
+      .configuration .grid-1-2{gap:50px}
+      .showcase-screen{height:410px}
+    }
+    @media(max-width:920px){
+      .topnav nav,.sign-in{display:none}
+      .topnav-inner{min-height:74px}
+      .menu-toggle{display:grid}
+      .nav-actions{margin-left:auto}
+      .mobile-nav:not([hidden]){display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);padding:10px var(--gutter) 20px;border-bottom:1px solid var(--border)}
+      .mobile-nav a{padding:14px 0;font-size:14px}
+      .hero{padding-top:55px}
+      .hero-product{margin-top:40px}
+      .hero-screen{max-height:430px}
+      .section-heading{align-items:start;flex-direction:column;gap:22px}
+      .section-heading .lead{max-width:510px}
+      .chapter-panel{grid-template-columns:1fr;gap:22px}
+      .chapter-copy{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;padding:0}
+      .chapter-copy h3{margin:0}
+      .chapter-copy>p{grid-row:2}
+      .screen-options{grid-column:2;grid-row:1/4;margin:0}
+      .chapter-detail{grid-column:1/3;grid-row:4;margin:8px 0 0}
+      .showcase-screen{height:440px}
+      .workflow-layout{grid-template-columns:1fr}
+      .workflow-aside{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+      .workflow-aside .meta{grid-column:1/3}
+      .workflow-aside p{grid-column:2;grid-row:2/4}
+      .workflow-aside .step-controls{margin-top:10px}
+      .workflow .screen-button{height:430px}
+      .perspectives .grid-2{grid-template-columns:1fr 1fr}
+      .configuration .grid-1-2{grid-template-columns:1fr;gap:35px}
+      .configuration h2,.configuration .lead{max-width:600px}
+      .config-list summary{min-height:72px}
+      .diagram{max-width:620px;width:100%;justify-self:center}
+    }
+    @media(max-width:600px){
+      :root{--gutter:22px}
+      .section{padding-block:64px}
+      .hero{padding-top:44px;padding-bottom:0}
+      .hero h1{font-size:clamp(43px,10.7vw,63px);letter-spacing:-.05em}
+      .hero .eyebrow{font-size:9px;letter-spacing:.1em}
+      .hero .lead{font-size:14px;line-height:1.7;max-width:360px}
+      .hero-cta{display:flex;justify-content:center}
+      .hero-cta .btn{padding:12px 16px;font-size:12px}
+      .hero .hero-note{font-size:10px}
+      .brand{font-size:22px;gap:10px}
+      .brand span{padding-left:10px}
+      .nav-actions{gap:10px}
+      .topnav .btn{padding:10px 12px;font-size:11px;min-height:42px}
+      .topnav-inner{gap:10px;min-height:70px}
+      .hero-product{margin-top:35px}
+      .hero-screen{max-height:270px}
+      .frame-top{padding:8px 12px;min-height:42px;font-size:9px}
+      .frame-label{gap:6px}
+      .frame-link{font-size:9px}
+      .frame-link .icon{width:14px;height:14px}
+      .product-caption{font-size:9px;gap:10px;padding-bottom:20px}
+      .product-caption span:last-child{display:none}
+      .scope-strip{gap:10px 20px;padding-block:18px;font-size:10px}
+      .scope-strip span+span:before{display:none}
+      .split-story{gap:30px}
+      .diagram{padding:24px}
+      .diagram-label{padding-bottom:26px;font-size:9px}
+      .diagram-avatar{width:44px;height:44px}
+      .diagram-person strong{font-size:11px}
+      .handoff-questions{font-size:12px}
+      .handoff-questions span{font-size:9px}
+      .section-heading{margin-bottom:26px}
+      .chapter-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-bottom:25px}
+      .chapter-tabs button{min-height:49px;font-size:11px}
+      .chapter-copy{display:block}
+      .chapter-copy h3{font-size:31px;margin-bottom:13px}
+      .chapter-copy>p{font-size:13px}
+      .screen-options{margin-top:17px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+      .screen-options button{border:1px solid var(--border);border-radius:4px;padding:8px 11px;min-height:40px;font-size:11px;gap:10px}
+      .screen-options button[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+      .screen-options button:after{display:none}
+      .chapter-detail{margin-top:18px;padding-top:14px}
+      .showcase-screen{height:280px}
+      .screen-foot{padding:12px;font-size:9px}
+      .screen-foot .small-link{font-size:10px}
+      .workflow-steps{gap:12px;margin-top:29px}
+      .workflow-steps button{display:flex;flex-direction:column;gap:9px;padding-top:15px}
+      .workflow-steps button[aria-selected=true]{padding-top:14px}
+      .workflow-steps strong{font-size:13px}
+      .workflow-steps small{font-size:10px;line-height:1.6}
+      .workflow .screen-button{height:275px}
+      .workflow-aside{display:block}
+      .workflow-aside h3{font-size:30px}
+      .workflow-aside .meta{margin-bottom:12px}
+      .workflow-aside p{font-size:13px}
+      .workflow-aside .step-controls{margin-top:20px}
+      .perspectives .grid-2{grid-template-columns:1fr;margin-top:30px}
+      .perspective{padding:25px 0}
+      .perspective+.perspective{padding:28px 0 0;border-left:0;border-top:1px solid var(--border)}
+      .perspective-head h3{font-size:33px}
+      .perspective p{font-size:14px}
+      .perspective li{font-size:12px}
+      .configuration .lead{font-size:14px}
+      .config-list summary{font-size:15px;gap:12px;min-height:74px}
+      .config-list details p{font-size:13px;padding-left:38px;padding-right:15px}
+      .closing h2{font-size:46px}
+      .closing .lead{font-size:14px}
+      .pagefoot .row-between{align-items:start;gap:25px}
+      .footer-links{gap:18px;font-size:10px}
+      .footer-bottom{flex-direction:column;font-size:9px;margin-top:25px}
+      .dialog-content{padding:26px}
+      .dialog-heading h2{font-size:34px}
+      .demo-form .grid-2{grid-template-columns:1fr}
+      .viewer-bar{padding:10px 12px}
+      .viewer-bar strong{font-size:11px}
+      .viewer-actions{gap:9px}
+      .zoom-toggle{font-size:10px}
+      .viewer-scroll{height:calc(100% - 57px)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
+  </style>
+  <link rel="stylesheet" href="assets/erp/floating-carousel.css">
+  <link rel="stylesheet" href="assets/erp/operational-story.css">
+  <link rel="stylesheet" href="assets/erp/erp-lime-theme.css">
+  <link rel="stylesheet" href="assets/erp/gradient-bento.css">
+<style data-od-tweaks-bridge-style>
+[data-od-tweaks-hidden] .tw-panel {
+  transform: translateX(calc(100% + 32px)) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.tw-restore { display: none !important; }
+</style><script data-od-tweaks-bridge>(function(){
+  // Synchronously hide BEFORE the artifact body parses so the panel never
+  // flashes on initial paint. The host removes the attribute via postMessage
+  // once it knows the desired state.
+  document.documentElement.setAttribute('data-od-tweaks-hidden', '');
+
+  var suppressEcho = false;
+  var observer = null;
+
+  function panelEl(){ return document.querySelector('.tw-panel'); }
+
+  function applyClassesToPanel(visible){
+    var panel = panelEl();
+    if (panel) panel.classList.toggle('tw-hidden', !visible);
+  }
+
+  function setPanelVisible(visible){
+    suppressEcho = true;
+    document.documentElement.toggleAttribute('data-od-tweaks-hidden', !visible);
+    applyClassesToPanel(visible);
+    // Clear flag after the MutationObserver has had a chance to fire for this
+    // change so we don't echo our own host-driven toggles back to the host.
+    Promise.resolve().then(function(){ suppressEcho = false; });
+  }
+
+  function postState(){
+    var panel = panelEl();
+    if (!panel) return;
+    try {
+      parent.postMessage({
+        type: 'od:tweaks-panel-state',
+        visible: !panel.classList.contains('tw-hidden'),
+      }, '*');
+    } catch (e) {}
+  }
+
+  function postAvailability(){
+    try {
+      parent.postMessage({
+        type: 'od:tweaks-available',
+        available: !!panelEl(),
+      }, '*');
+    } catch (e) {}
+  }
+
+  function attachObserver(){
+    var panel = panelEl();
+    if (!panel || observer) return;
+    observer = new MutationObserver(function(){
+      if (suppressEcho) return;
+      postState();
+    });
+    observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function onReady(){
+    // Capture the panel authored visibility BEFORE we apply the host hidden
+    // attribute. The bridge sets data-od-tweaks-hidden synchronously in head
+    // (before the body parses), so on entry to onReady the attribute is
+    // always present even though the artifact may have authored the panel
+    // as default-visible. Reading the panel class first is the only place
+    // we can still observe the author intent. Then drive the attribute,
+    // classes, and posted state from that captured value so a default
+    // visible tw-panel reports visible:true and the toolbar toggle starts
+    // ON. Issue surfaced in PR #1643 review.
+    var panel = panelEl();
+    var initialVisible = !!panel && !panel.classList.contains('tw-hidden');
+    document.documentElement.toggleAttribute('data-od-tweaks-hidden', !initialVisible);
+    applyClassesToPanel(initialVisible);
+    attachObserver();
+    postAvailability();
+    // Post the captured initial visibility so the toolbar toggle reflects
+    // the default state on mount. Without this the toggle reads OFF while
+    // a default-visible tw-panel artifact clearly shows its panel and the
+    // user would have to click toggle-on then toggle-off to actually hide.
+    postState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onReady);
+  } else {
+    onReady();
+  }
+
+  window.addEventListener('message', function(ev){
+    if (!ev.data || ev.data.type !== 'od:tweaks-panel-visible') return;
+    setPanelVisible(!!ev.data.visible);
+  });
+})();</script></head>
+<body>
+<!-- Portfolio copy only: return to the project page. -->
+<style>a.portfolio-return{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.2);font:500 13px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0;text-decoration:none}a.portfolio-return:hover{background:#2b2b2b}a.portfolio-return:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(max-width:600px){a.portfolio-return{left:14px;width:44px;padding:0;justify-content:center}a.portfolio-return span{display:none}}@media print{a.portfolio-return{display:none}}</style>
+<a class="portfolio-return" aria-label="Back to project" href="../../office-os-websites.html#erp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Back to project</span></a>
+
+  <a class="skip" href="#content" data-od-id="path-0">Skip to content</a>
+  <header class="topnav" data-od-id="navigation">
+    <div class="container topnav-inner" data-od-id="path-1-0">
+      <a class="brand" href="#home" aria-label="GSC ERP home" data-od-id="path-1-0-0">GSC<span>ERP</span></a>
+      <nav aria-label="Main navigation" data-od-id="path-1-0-1">
+        <a href="#product" data-od-id="path-1-0-1-0">The product</a>
+        <a href="#workflow" data-od-id="path-1-0-1-1">How it connects</a>
+        <a href="#teams" data-od-id="path-1-0-1-2">For your team</a>
+        <a href="#configuration" data-od-id="path-1-0-1-3">Your organisation</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="sign-in" href="https://beta-erp.growthsupercharged.com" target="_blank" rel="noopener" data-od-id="path-1-0-2-0">Sign in ↗</a>
+        <button class="btn btn-dark" data-demo="" data-od-id="path-1-0-2-1">Request a demo <span aria-hidden="true">↗</span></button>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation" data-od-id="path-1-0-2-2">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden="" data-od-id="path-1-1">
+      <a href="#product" data-od-id="path-1-1-0">The product</a>
+      <a href="#workflow" data-od-id="path-1-1-1">How it connects</a>
+      <a href="#teams" data-od-id="path-1-1-2">For your team</a>
+      <a href="#configuration" data-od-id="path-1-1-3">Your organisation</a>
+      <a href="https://beta-erp.growthsupercharged.com" target="_blank" rel="noopener" data-od-id="path-1-1-4">Sign in to GSC ERP ↗</a>
+    </div>
+  </header>
+
+  <main id="content" data-od-id="path-2">
+    <!-- Layout 1: centered promise with an authentic dashboard centerpiece. -->
+    <section class="section hero floating-hero" id="home" data-od-id="hero">
+      <div class="container hero-center" data-od-id="path-2-0-0">
+        <h1 id="hero-heading" data-od-id="path-2-0-0-0">Give every operation<br><em>a clear next step.</em></h1>
+        <p class="lead">Bring your people, requests and decisions together in one operational workspace.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#product" data-od-id="path-2-0-0-2-0">Explore the product <span aria-hidden="true">↓</span></a>
+          <button class="btn btn-secondary" data-demo="" data-od-id="path-2-0-0-2-1">Request a demo <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="erp-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Explore GSC ERP screens" data-paused="true" data-od-id="path-2-0-1">
+        <div class="erp-stage" id="erp-stage" data-od-id="path-2-0-1-0">
+          <div class="erp-slide-glow erp-orbit" data-glow-screen="dashboard" data-slot="0" aria-hidden="true" data-od-id="path-2-0-1-0-0">
+            <div class="erp-glow">
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+            </div>
+          </div>
+          <div class="erp-slide-glow erp-orbit" data-glow-screen="employees" data-slot="1" aria-hidden="true" data-od-id="path-2-0-1-0-1">
+            <div class="erp-glow">
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+            </div>
+          </div>
+          <div class="erp-slide-glow erp-orbit" data-glow-screen="leave-approvals" data-slot="2" aria-hidden="true" data-od-id="path-2-0-1-0-2">
+            <div class="erp-glow">
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+            </div>
+          </div>
+          <div class="erp-slide-glow erp-orbit" data-glow-screen="payroll-runs" data-slot="-2" aria-hidden="true" data-od-id="path-2-0-1-0-3">
+            <div class="erp-glow">
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+            </div>
+          </div>
+          <div class="erp-slide-glow erp-orbit" data-glow-screen="performance-insights" data-slot="-1" aria-hidden="true" data-od-id="path-2-0-1-0-4">
+            <div class="erp-glow">
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+              <span class="erp-glow-blob"></span>
+            </div>
+          </div>
+          <div class="erp-floor" aria-hidden="true" data-od-id="path-2-0-1-0-5"></div>
+          <div class="erp-slide erp-orbit" data-screen="dashboard" data-slot="0" role="group" aria-roledescription="slide" aria-label="1 of 5: Personal dashboard" data-od-id="path-2-0-1-0-6">
+            <div class="erp-float erp-brand-screen">
+              <span class="erp-window-bar"><span>GSC ERP <span class="erp-window-divider">/</span> Personal dashboard</span><span class="erp-window-hint">Your workspace</span></span>
+              <div class="erp-split-screen">
+                <div class="erp-brand-control" aria-labelledby="erp-brand-title">
+                  <div class="erp-brand-heading"><h2 id="erp-brand-title" data-od-id="path-2-0-1-0-6-0-1-0-0-0">Your brand colour.</h2><p>See GSC ERP in your colour.</p></div>
+                  <form id="erp-brand-form" class="erp-brand-form" novalidate="" data-od-id="path-2-0-1-0-6-0-1-0-1">
+                    <label class="erp-colour-swatch" title="Choose a colour"><span class="erp-sr-only">Choose your brand colour</span><input type="color" id="erp-brand-picker" value="#B8D94E" data-od-id="path-2-0-1-0-6-0-1-0-1-0-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"></path></svg></label>
+                    <label class="erp-hex-field"><span class="erp-sr-only">Hex colour code</span><input id="erp-brand-hex" type="text" value="#B8D94E" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="erp-brand-error" data-od-id="path-2-0-1-0-6-0-1-0-1-1-1"></label>
+                    <button type="button" id="erp-brand-reset" class="erp-brand-reset" data-od-id="path-2-0-1-0-6-0-1-0-1-2">Reset</button>
+                  </form>
+                  <div class="erp-brand-palette" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p id="erp-brand-error" class="erp-brand-error" hidden="" data-od-id="path-2-0-1-0-6-0-1-0-3">Use a hex colour, like #B8D94E.</p>
+                  <p id="erp-brand-status" class="erp-sr-only" role="status" data-od-id="path-2-0-1-0-6-0-1-0-4"></p>
+                </div>
+                <button class="erp-open-screen" type="button" aria-label="Open personal dashboard full screen" data-od-id="path-2-0-1-0-6-0-1-1">
+                  <span class="erp-screen-crop"><img src="assets/erp/dashboard.png" width="1440" height="1724" alt="GSC ERP personal dashboard screen" decoding="async" draggable="false" fetchpriority="high"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="erp-slide erp-orbit" data-screen="employees" data-slot="1" role="group" aria-roledescription="slide" aria-label="2 of 5: Employee directory" aria-hidden="true" inert="" data-od-id="path-2-0-1-0-7">
+            <button class="erp-float" type="button" aria-label="Open employee directory full screen" tabindex="-1" data-od-id="path-2-0-1-0-7-0">
+              <span class="erp-window-bar"><span>GSC ERP <span class="erp-window-divider">/</span> Employee directory</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></span>
+              <span class="erp-screen-crop"><img src="assets/erp/employees.png" width="1440" height="1570" alt="GSC ERP employee directory screen" decoding="async" draggable="false" loading="lazy"></span>
+            </button>
+          </div>
+          <div class="erp-slide erp-orbit" data-screen="leave-approvals" data-slot="2" role="group" aria-roledescription="slide" aria-label="3 of 5: Leave approvals" aria-hidden="true" inert="" data-od-id="path-2-0-1-0-8">
+            <button class="erp-float" type="button" aria-label="Open leave approvals full screen" tabindex="-1" data-od-id="path-2-0-1-0-8-0">
+              <span class="erp-window-bar"><span>GSC ERP <span class="erp-window-divider">/</span> Leave approvals</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></span>
+              <span class="erp-screen-crop"><img src="assets/erp/leave-approvals.png" width="1440" height="1664" alt="GSC ERP leave approvals screen" decoding="async" draggable="false" loading="lazy"></span>
+            </button>
+          </div>
+          <div class="erp-slide erp-orbit" data-screen="payroll-runs" data-slot="-2" role="group" aria-roledescription="slide" aria-label="4 of 5: Payroll runs" aria-hidden="true" inert="" data-od-id="path-2-0-1-0-9">
+            <button class="erp-float" type="button" aria-label="Open payroll runs full screen" tabindex="-1" data-od-id="path-2-0-1-0-9-0">
+              <span class="erp-window-bar"><span>GSC ERP <span class="erp-window-divider">/</span> Payroll runs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></span>
+              <span class="erp-screen-crop"><img src="assets/erp/payroll-runs.png" width="1440" height="1664" alt="GSC ERP payroll runs screen" decoding="async" draggable="false" loading="lazy"></span>
+            </button>
+          </div>
+          <div class="erp-slide erp-orbit" data-screen="performance-insights" data-slot="-1" role="group" aria-roledescription="slide" aria-label="5 of 5: Performance insights" aria-hidden="true" inert="" data-od-id="path-2-0-1-0-10">
+            <button class="erp-float" type="button" aria-label="Open performance insights full screen" tabindex="-1" data-od-id="path-2-0-1-0-10-0">
+              <span class="erp-window-bar"><span>GSC ERP <span class="erp-window-divider">/</span> Performance insights</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></span>
+              <span class="erp-screen-crop"><img src="assets/erp/performance-insights.png" width="1440" height="1664" alt="GSC ERP performance insights screen" decoding="async" draggable="false" loading="lazy"></span>
+            </button>
+          </div>
+        </div>
+        <div class="erp-carousel-footer" data-od-id="path-2-0-1-1">
+          <div class="erp-current"><span class="erp-counter" id="erp-counter" data-od-id="path-2-0-1-1-0-0">01 / 05</span><span id="erp-current-title" data-od-id="path-2-0-1-1-0-1">Personal dashboard</span></div>
+          <div class="erp-controls" aria-label="Product carousel controls">
+            <div class="erp-dots" aria-label="Choose a product screen">
+              <button type="button" class="erp-dot" data-carousel-index="0" aria-label="Show personal dashboard" aria-current="true" aria-controls="erp-stage" data-od-id="path-2-0-1-1-1-0-0"><span></span></button>
+              <button type="button" class="erp-dot" data-carousel-index="1" aria-label="Show employee directory" aria-current="false" aria-controls="erp-stage" data-od-id="path-2-0-1-1-1-0-1"><span></span></button>
+              <button type="button" class="erp-dot" data-carousel-index="2" aria-label="Show leave approvals" aria-current="false" aria-controls="erp-stage" data-od-id="path-2-0-1-1-1-0-2"><span></span></button>
+              <button type="button" class="erp-dot" data-carousel-index="3" aria-label="Show payroll runs" aria-current="false" aria-controls="erp-stage" data-od-id="path-2-0-1-1-1-0-3"><span></span></button>
+              <button type="button" class="erp-dot" data-carousel-index="4" aria-label="Show performance insights" aria-current="false" aria-controls="erp-stage" data-od-id="path-2-0-1-1-1-0-4"><span></span></button>
+            </div>
+
+          </div>
+          <button type="button" class="erp-control erp-playback" id="erp-playback" aria-label="Pause automatic rotation" aria-pressed="false" data-od-id="path-2-0-1-1-2"><svg class="icon erp-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg><svg class="icon erp-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"></path></svg></button>
+          <p class="erp-sr-only" id="erp-announcement" aria-live="polite" aria-atomic="true" data-od-id="path-2-0-1-1-3"></p>
+        </div>
+      </div>
+      <div class="container" data-od-id="path-2-0-2">
+        <div class="scope-strip" aria-label="ERP capabilities">
+          <span>People &amp; records</span><span>Requests &amp; approvals</span><span>Payroll &amp; operations</span><span>Growth &amp; lifecycle</span>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="erp-story" id="erp-story" data-od-id="path-2-1">
+    <!-- Post-hero bento system. All visual rules are scoped to .erp-story. -->
+    <section class="section es-why es-gradient-benefits" id="connection" data-od-id="why-gsc-erp">
+      <div class="container" data-od-id="path-2-1-0-0">
+        <div class="es-heading-grid"><div><p class="eyebrow">Why GSC ERP</p><h2 data-od-id="path-2-1-0-0-0-0-1">The work between teams matters as much as the work they do.</h2></div>
+        <div><p class="lead">As a company grows, everyday operations become harder to coordinate. Employee information lives in different places, requests move between people, and managers need a reliable view of what is waiting, approved, or complete.</p><p class="lead">GSC ERP brings these operational processes into a connected workspace, helping people and managers work from the information relevant to their responsibilities.</p></div></div>
+        <div class="es-benefit-grid">
+          <article class="es-benefit es-benefit-main" data-od-id="path-2-1-0-0-1-0">
+            <div class="es-benefit-top" data-od-id="path-2-1-0-0-1-0-0"><p class="es-benefit-index">01 / CONNECTED</p><button class="es-circle-action" data-view="dashboard" aria-label="Explore the GSC ERP dashboard" data-od-id="path-2-1-0-0-1-0-0-1"><span aria-hidden="true">↗</span></button></div>
+            <div class="es-benefit-copy" data-od-id="path-2-1-0-0-1-0-1"><h3 data-od-id="path-2-1-0-0-1-0-1-0">Connected records.<br>Shared context.</h3><p>Keep employee information and related operational processes connected.</p></div>
+            <div class="es-benefit-flow" aria-label="Employee request workflow" data-od-id="path-2-1-0-0-1-0-2"><span>Employee</span><i aria-hidden="true">→</i><span>Request</span><i aria-hidden="true">→</i><span>Review</span></div>
+            <figure class="es-benefit-preview"><button class="es-image-window" data-view="dashboard" aria-label="Enlarge the GSC ERP personal dashboard" data-od-id="path-2-1-0-0-1-0-3-0"><img src="assets/erp/dashboard.png" width="1440" height="1724" loading="lazy" decoding="async" alt="GSC ERP personal dashboard with employee information, leave balances and recent activity"></button></figure>
+            <div class="es-benefit-footer" data-od-id="path-2-1-0-0-1-0-4"><span>People, requests, responsibilities.</span><button data-view="dashboard" data-od-id="path-2-1-0-0-1-0-4-1">View workspace <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="es-benefit es-benefit-accountability" data-od-id="path-2-1-0-0-1-1">
+            <div class="es-benefit-top" data-od-id="path-2-1-0-0-1-1-0"><p class="es-benefit-index">02 / ACCOUNTABLE</p><button class="es-circle-action" data-view="leave-approvals" aria-label="Explore manager approvals" data-od-id="path-2-1-0-0-1-1-0-1"><span aria-hidden="true">↗</span></button></div>
+            <div class="es-benefit-body" data-od-id="path-2-1-0-0-1-1-1"><div class="es-benefit-copy"><h3 data-od-id="path-2-1-0-0-1-1-1-0-0">Clear accountability.</h3><p>Make requests, approvals, and responsibilities easier to follow.</p></div><figure class="es-benefit-preview"><button class="es-image-window" data-view="leave-approvals" aria-label="Enlarge the leave approvals screen" data-od-id="path-2-1-0-0-1-1-1-1-0"><img src="assets/erp/leave-approvals.png" width="1440" height="1664" loading="lazy" decoding="async" alt="GSC ERP Manage view showing leave requests and approval status"></button></figure></div>
+          </article>
+          <article class="es-benefit es-benefit-context" data-od-id="path-2-1-0-0-1-2">
+            <div class="es-benefit-top" data-od-id="path-2-1-0-0-1-2-0"><p class="es-benefit-index">03 / RELEVANT</p><button class="es-circle-action" data-view="employee-detail" aria-label="Explore an employee record" data-od-id="path-2-1-0-0-1-2-0-1"><span aria-hidden="true">↗</span></button></div>
+            <div class="es-benefit-body" data-od-id="path-2-1-0-0-1-2-1"><div class="es-benefit-copy"><h3 data-od-id="path-2-1-0-0-1-2-1-0-0">Different views.<br>Shared context.</h3><p>Support employees and managers through relevant Personal and Manage experiences.</p></div><figure class="es-benefit-preview"><button class="es-image-window" data-view="employee-detail" aria-label="Enlarge an employee record" data-od-id="path-2-1-0-0-1-2-1-1-0"><img src="assets/erp/employee-detail.png" width="1440" height="3500" loading="lazy" decoding="async" alt="GSC ERP employee record with role, department, employment information and documents"></button></figure></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Seed split layouts, alternating in scale and orientation. -->
+    <section class="section es-platform es-gradient-chapters" id="product" data-od-id="core-features">
+      <div class="container" data-od-id="path-2-1-1-0">
+        <div class="es-intro"><p class="eyebrow">The platform</p><h2 data-od-id="path-2-1-1-0-0-1">Every operational task<br>has a place.</h2><p class="lead">From everyday employee requests to management and administrative workflows, GSC ERP brings essential operational capabilities into one environment.</p></div>
+        <div class="es-platform-bento">
+        <article class="es-chapter" data-es-gallery="people" data-od-id="path-2-1-1-0-1-0">
+          <div class="es-chapter-copy" data-od-id="path-2-1-1-0-1-0-0"><p class="es-chapter-index"><span>01</span> PEOPLE AND RECORDS</p><h3 data-od-id="path-2-1-1-0-1-0-0-1">Start with the person.<br>Keep the context.</h3><p>Give employees and managers a clearer view of the information, documents, and organizational details they need.</p><ul class="es-capabilities"><li>Employee profiles &amp; directory</li><li>Organization structure &amp; reporting lines</li><li>Employee documents &amp; learning</li><li>Calendar &amp; leave information</li></ul></div>
+          <div class="es-visual" data-od-id="path-2-1-1-0-1-0-1"><div class="es-tabs" role="tablist" aria-label="People screens"><button id="es-people-employees" role="tab" aria-selected="true" aria-controls="es-people-panel" tabindex="0" data-es-screen="employees" data-od-id="path-2-1-1-0-1-0-1-0-0">Directory</button><button id="es-people-employee-detail" role="tab" aria-selected="false" aria-controls="es-people-panel" tabindex="-1" data-es-screen="employee-detail" data-od-id="path-2-1-1-0-1-0-1-0-1">Employee record</button><button id="es-people-calendar" role="tab" aria-selected="false" aria-controls="es-people-panel" tabindex="-1" data-es-screen="calendar" data-od-id="path-2-1-1-0-1-0-1-0-2">Calendar</button></div><div id="es-people-panel" role="tabpanel" aria-labelledby="es-people-employees" tabindex="0" data-od-id="path-2-1-1-0-1-0-1-1">
+ <figure class="es-frame"><div class="es-framebar"><span data-es-label="">Employee directory</span><button class="es-expand" data-es-expand="" data-od-id="path-2-1-1-0-1-0-1-1-0-0-1">Full screen ↗</button></div>
+ <button class="es-image-window" data-es-open="" data-crop="" aria-label="Enlarge Employee directory" data-od-id="path-2-1-1-0-1-0-1-1-0-1"><img data-es-image="" src="assets/erp/employees.png" width="1440" height="1570" loading="lazy" decoding="async" alt="GSC ERP Employee directory product screen"></button></figure>
+ <div class="es-caption" data-od-id="path-2-1-1-0-1-0-1-1-1"><span data-es-caption="">Find people by name, department, and employment status.</span><span>Explore the full screen ↗</span></div></div></div>
+        </article>
+        <article class="es-chapter es-reverse" data-es-gallery="requests" data-od-id="path-2-1-1-0-1-1">
+          <div class="es-chapter-copy" data-od-id="path-2-1-1-0-1-1-0"><p class="es-chapter-index"><span>02</span> REQUESTS AND RESOURCES</p><h3 data-od-id="path-2-1-1-0-1-1-0-1">What people need.<br>Who moves it forward.</h3><p>Make everyday requests easier to submit, review, and manage through a clear operational process.</p><ul class="es-capabilities"><li>Leave &amp; expense requests</li><li>Procurement &amp; asset requests</li><li>Relevant management approvals</li></ul><a class="es-text-link" href="#workflow" data-od-id="path-2-1-1-0-1-1-0-4">Follow a leave request <span aria-hidden="true">↓</span></a></div>
+          <div class="es-visual" data-od-id="path-2-1-1-0-1-1-1"><div class="es-tabs" role="tablist" aria-label="Requests screens"><button id="es-requests-my-leave" role="tab" aria-selected="true" aria-controls="es-requests-panel" tabindex="0" data-es-screen="my-leave" data-od-id="path-2-1-1-0-1-1-1-0-0">Employee view</button><button id="es-requests-leave-decisions" role="tab" aria-selected="false" aria-controls="es-requests-panel" tabindex="-1" data-es-screen="leave-decisions" data-od-id="path-2-1-1-0-1-1-1-0-1">Manager view</button></div><div id="es-requests-panel" role="tabpanel" aria-labelledby="es-requests-my-leave" tabindex="0" data-od-id="path-2-1-1-0-1-1-1-1">
+ <figure class="es-frame"><div class="es-framebar"><span data-es-label="">My leave</span><button class="es-expand" data-es-expand="" data-od-id="path-2-1-1-0-1-1-1-1-0-0-1">Full screen ↗</button></div>
+ <button class="es-image-window" data-es-open="" data-crop="request" aria-label="Enlarge My leave" data-od-id="path-2-1-1-0-1-1-1-1-0-1"><img data-es-image="" src="assets/erp/my-leave.png" width="1440" height="1413" loading="lazy" decoding="async" alt="GSC ERP My leave product screen"></button></figure>
+ <div class="es-caption" data-od-id="path-2-1-1-0-1-1-1-1-1"><span data-es-caption="">Personal / Leave balances, request form, and request history.</span><span>Explore the full screen ↗</span></div></div></div>
+        </article>
+        <article class="es-chapter es-wide" data-es-gallery="management" data-od-id="path-2-1-1-0-1-2">
+          <div class="es-wide-head" data-od-id="path-2-1-1-0-1-2-0"><div><p class="es-chapter-index"><span>03</span> MANAGEMENT AND LIFECYCLE</p><h3 data-od-id="path-2-1-1-0-1-2-0-0-1">See today’s work.<br>Support the next chapter.</h3></div><p>Help managers and administrators oversee the operational processes that support the employee journey, from payroll runs and performance to promotions and offboarding.</p></div>
+          <div class="es-visual" data-od-id="path-2-1-1-0-1-2-1"><div class="es-tabs" role="tablist" aria-label="Management screens"><button id="es-management-payroll-runs" role="tab" aria-selected="true" aria-controls="es-management-panel" tabindex="0" data-es-screen="payroll-runs" data-od-id="path-2-1-1-0-1-2-1-0-0">Payroll</button><button id="es-management-performance-insights" role="tab" aria-selected="false" aria-controls="es-management-panel" tabindex="-1" data-es-screen="performance-insights" data-od-id="path-2-1-1-0-1-2-1-0-1">Performance</button><button id="es-management-promotion-pipeline" role="tab" aria-selected="false" aria-controls="es-management-panel" tabindex="-1" data-es-screen="promotion-pipeline" data-od-id="path-2-1-1-0-1-2-1-0-2">Promotions</button><button id="es-management-offboarding-pipeline" role="tab" aria-selected="false" aria-controls="es-management-panel" tabindex="-1" data-es-screen="offboarding-pipeline" data-od-id="path-2-1-1-0-1-2-1-0-3">Offboarding</button></div><div id="es-management-panel" role="tabpanel" aria-labelledby="es-management-payroll-runs" tabindex="0" data-od-id="path-2-1-1-0-1-2-1-1">
+ <figure class="es-frame"><div class="es-framebar"><span data-es-label="">Payroll runs</span><button class="es-expand" data-es-expand="" data-od-id="path-2-1-1-0-1-2-1-1-0-0-1">Full screen ↗</button></div>
+ <button class="es-image-window" data-es-open="" data-crop="" aria-label="Enlarge Payroll runs" data-od-id="path-2-1-1-0-1-2-1-1-0-1"><img data-es-image="" src="assets/erp/payroll-runs.png" width="1440" height="1664" loading="lazy" decoding="async" alt="GSC ERP Payroll runs product screen"></button></figure>
+ <div class="es-caption" data-od-id="path-2-1-1-0-1-2-1-1-1"><span data-es-caption="">Follow a payroll run through Draft, Computed, Approved, and Paid.</span><span>Explore the full screen ↗</span></div></div></div>
+          <div class="es-capability-line" data-od-id="path-2-1-1-0-1-2-2"><span>Payroll runs &amp; payslips</span><span>Performance &amp; feedback</span><span>Promotion cases</span><span>Offboarding &amp; clearance</span><span>Administrative access</span></div>
+        </article>
+        </div>
+      </div>
+    </section>
+    <!-- Seed split layout with an accessible, four-step product walkthrough. -->
+    <section class="section es-workflow es-stack-story is-intro" id="workflow" data-od-id="request-workflow" data-active-step="-1" aria-labelledby="es-stack-heading">
+      <div class="es-stack-pin" data-od-id="path-2-1-2-0">
+        <div class="container es-stack-layout">
+          <div class="es-stack-visual" aria-label="Leave request product screens">
+            <div class="es-stack-stage">
+              <div class="es-stack-foundation" aria-hidden="true"></div>
+              <button type="button" class="es-stack-card" data-es-layer="0" aria-label="Open My leave in full-screen view" aria-hidden="true" tabindex="-1" inert="" data-od-id="path-2-1-2-0-0-0-0-1">
+                <span class="es-stack-cardbar"><span><b>01</b> Personal / My leave</span><span aria-hidden="true">↗</span></span>
+                <span class="es-stack-crop"><img src="assets/erp/my-leave.png" width="1440" height="1413" loading="lazy" decoding="async" alt="My leave screen with balances, leave request form and request history"></span>
+              </button>
+              <button type="button" class="es-stack-card" data-es-layer="1" aria-label="Open Leave approvals in full-screen view" aria-hidden="true" tabindex="-1" inert="" data-od-id="path-2-1-2-0-0-0-0-2">
+                <span class="es-stack-cardbar"><span><b>02</b> Manage / Leave approvals</span><span aria-hidden="true">↗</span></span>
+                <span class="es-stack-crop"><img src="assets/erp/leave-approvals.png" width="1440" height="1664" loading="lazy" decoding="async" alt="Management leave screen showing requests and team availability"></span>
+              </button>
+              <button type="button" class="es-stack-card" data-es-layer="2" aria-label="Open Leave decisions in full-screen view" aria-hidden="true" tabindex="-1" inert="" data-od-id="path-2-1-2-0-0-0-0-3">
+                <span class="es-stack-cardbar"><span><b>03</b> Manage / Leave decision</span><span aria-hidden="true">↗</span></span>
+                <span class="es-stack-crop"><img src="assets/erp/leave-decisions.png" width="1440" height="1664" loading="lazy" decoding="async" alt="Approval queue with approve and reject actions and a rejection reason field"></span>
+              </button>
+              <button type="button" class="es-stack-card" data-es-layer="3" aria-label="Open My leave request history in full-screen view" aria-hidden="true" tabindex="-1" inert="" data-od-id="path-2-1-2-0-0-0-0-4">
+                <span class="es-stack-cardbar"><span><b>04</b> Personal / Request history</span><span aria-hidden="true">↗</span></span>
+                <span class="es-stack-crop es-stack-history"><img src="assets/erp/my-leave.png" width="1440" height="1413" loading="lazy" decoding="async" alt="My leave history with pending, approved and rejected request records"></span>
+              </button>
+            </div>
+            <div class="es-stack-visual-footer" aria-hidden="true" inert=""><span id="es-workflow-label" data-od-id="path-2-1-2-0-0-0-1-0"></span><button type="button" id="es-workflow-expand" disabled="" data-od-id="path-2-1-2-0-0-0-1-1">Inspect screen <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="es-stack-narrative">
+            <header class="es-stack-heading" data-od-id="path-2-1-2-0-0-1-0">
+              <p class="eyebrow">Follow the work</p>
+              <h2 id="es-stack-heading" data-od-id="path-2-1-2-0-0-1-0-1">From request<br>to resolution.</h2>
+            </header>
+            <div class="es-stack-detail" id="es-workflow-panel" role="tabpanel" aria-labelledby="es-stack-heading" aria-hidden="true" tabindex="-1" inert="" data-od-id="path-2-1-2-0-0-1-1">
+              <div class="es-stack-role" data-od-id="path-2-1-2-0-0-1-1-0"><span id="es-workflow-role" data-od-id="path-2-1-2-0-0-1-1-0-0"></span><output id="es-step-count" aria-live="off" data-od-id="path-2-1-2-0-0-1-1-0-1"></output></div>
+              <h3 id="es-workflow-title" data-od-id="path-2-1-2-0-0-1-1-1"></h3>
+              <p id="es-workflow-copy" data-od-id="path-2-1-2-0-0-1-1-2"></p>
+            </div>
+            <div class="es-stack-tabs" role="tablist" aria-label="Leave request walkthrough">
+              <button type="button" id="es-step-0" role="tab" aria-selected="false" aria-controls="es-workflow-panel" tabindex="0" data-es-step="0" data-od-id="path-2-1-2-0-0-1-2-0"><span class="num">01</span><span>Submit</span></button>
+              <button type="button" id="es-step-1" role="tab" aria-selected="false" aria-controls="es-workflow-panel" tabindex="-1" data-es-step="1" data-od-id="path-2-1-2-0-0-1-2-1"><span class="num">02</span><span>Review</span></button>
+              <button type="button" id="es-step-2" role="tab" aria-selected="false" aria-controls="es-workflow-panel" tabindex="-1" data-es-step="2" data-od-id="path-2-1-2-0-0-1-2-2"><span class="num">03</span><span>Decide</span></button>
+              <button type="button" id="es-step-3" role="tab" aria-selected="false" aria-controls="es-workflow-panel" tabindex="-1" data-es-step="3" data-od-id="path-2-1-2-0-0-1-2-3"><span class="num">04</span><span>Record</span></button>
+            </div>
+            <p class="es-stack-hint"><span class="es-stack-scroll-hint">Scroll to open</span><span class="es-stack-touch-hint">Choose a step</span><span aria-hidden="true">↓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Seed split layout, explicitly separating future possibilities from current capability. -->
+    <section class="section es-ai" id="intelligence" data-od-id="proposed-ai-possibilities">
+      <div class="container" data-od-id="path-2-1-3-0"><div class="es-ai-grid">
+        <div><p class="eyebrow">Intelligence, with purpose</p><span class="es-future-label">Proposed possibilities · not available today</span><h2 data-od-id="path-2-1-3-0-0-0-2">Less time finding information. More time acting on it.</h2><p class="lead">AI can make an operational system more useful when it helps people find relevant information, understand what needs attention, and move through repetitive tasks with greater clarity.</p><p class="lead">The aim is not to add AI everywhere. It is to apply it where it genuinely helps people work with the information already available to them.</p><p class="es-ai-boundary">These are ideas for future exploration, not current GSC ERP features or a delivery commitment. Decisions and approvals remain with the responsible people.</p></div>
+        <div class="es-ai-list"><article data-od-id="path-2-1-3-0-0-1-0"><h3 data-od-id="path-2-1-3-0-0-1-0-0">Find the right information</h3><p>A possible natural-language search could help people locate relevant employee records or policy information within the access they already have.</p></article><article data-od-id="path-2-1-3-0-0-1-1"><h3 data-od-id="path-2-1-3-0-0-1-1-0">Understand what needs attention</h3><p>A possible summary could bring together outstanding requests and available operational information, with links back to the original records.</p></article><article data-od-id="path-2-1-3-0-0-1-2"><h3 data-od-id="path-2-1-3-0-0-1-2-0">Assist with repetitive work</h3><p>A possible drafting aid could help prepare routine administrative information for a person to review, edit, and submit.</p></article></div>
+      </div>
+      </div>
+    </section>
+    <!-- Seed split layout with industry scenarios, never industry-specific product claims. -->
+    <section class="section es-industries es-gradient-industries es-industry-refined" id="teams" data-od-id="industry-scenarios">
+      <div class="container" data-od-id="path-2-1-4-0">
+        <div class="es-heading-grid"><div><p class="eyebrow">One platform, different operations</p><h2 data-od-id="path-2-1-4-0-0-0-1">Every industry works differently. Its operations should reflect that.</h2></div><p class="lead">Different organizations have different teams, responsibilities, and approval processes. Start with the employee and operational workflows that matter to your organization.</p></div>
+        <div class="es-industry-shell">
+        <div class="es-tabs es-industry-tabs" role="tablist" aria-label="Explore industry scenarios" aria-orientation="horizontal">
+          <button id="es-industry-services" role="tab" aria-selected="true" aria-controls="es-industry-panel" tabindex="0" data-es-industry="services" data-od-id="path-2-1-4-0-1-0-0">Professional services</button>
+          <button id="es-industry-retail" role="tab" aria-selected="false" aria-controls="es-industry-panel" tabindex="-1" data-es-industry="retail" data-od-id="path-2-1-4-0-1-0-1">Retail &amp; multi-location</button>
+          <button id="es-industry-healthcare" role="tab" aria-selected="false" aria-controls="es-industry-panel" tabindex="-1" data-es-industry="healthcare" data-od-id="path-2-1-4-0-1-0-2">Healthcare</button>
+          <button id="es-industry-manufacturing" role="tab" aria-selected="false" aria-controls="es-industry-panel" tabindex="-1" data-es-industry="manufacturing" data-od-id="path-2-1-4-0-1-0-3">Manufacturing</button>
+        </div>
+        <div class="es-industry-panel" id="es-industry-panel" role="tabpanel" aria-labelledby="es-industry-services" tabindex="0" data-od-id="path-2-1-4-0-1-1">
+          <div class="es-scenario-context" data-od-id="path-2-1-4-0-1-1-0">
+            <h3 id="es-industry-title" data-od-id="path-2-1-4-0-1-1-0-0">Keep people in view across project teams.</h3>
+            <p id="es-industry-copy" data-od-id="path-2-1-4-0-1-1-0-1">Coordinate employee records, leave, documents, and internal requests across teams.</p>
+            <div class="es-scenario-challenge"><p class="es-kicker">The operational challenge</p><p id="es-industry-challenge" data-od-id="path-2-1-4-0-1-1-0-2-1">When employees work across teams, finding the right colleague and understanding their role can turn into another handoff.</p></div>
+            <div class="es-scenario-capabilities"><p class="es-kicker">Relevant capabilities</p><ul class="es-capabilities" id="es-industry-capabilities" data-od-id="path-2-1-4-0-1-1-0-3-1"><li>Employee directory</li><li>Employee records</li><li>Documents</li><li>Leave &amp; calendar</li></ul></div>
+          </div>
+          <div class="es-scenario-preview" data-od-id="path-2-1-4-0-1-1-1"><figure class="es-frame"><div class="es-framebar"><span id="es-industry-label" data-od-id="path-2-1-4-0-1-1-1-0-0-0">Employee directory</span><button class="es-expand" id="es-industry-expand" data-od-id="path-2-1-4-0-1-1-1-0-0-1">Full screen ↗</button></div><button class="es-image-window" id="es-industry-open" aria-label="Enlarge Employee directory" data-od-id="path-2-1-4-0-1-1-1-0-1"><img id="es-industry-image" src="assets/erp/employees.png" width="1440" height="1570" loading="lazy" decoding="async" alt="Employee directory with role and department columns" data-od-id="path-2-1-4-0-1-1-1-0-1-0"></button></figure><div class="es-caption"><p id="es-industry-caption" data-od-id="path-2-1-4-0-1-1-1-1-0">The directory connects a colleague’s name with their role, department, and employment status.</p></div></div>
+          <div class="es-scenario-path" data-od-id="path-2-1-4-0-1-1-2"><p class="es-kicker" id="es-industry-flow-label" data-od-id="path-2-1-4-0-1-1-2-0">A representative workflow</p><ol class="es-industry-flow" id="es-industry-flow" aria-labelledby="es-industry-flow-label" data-od-id="path-2-1-4-0-1-1-2-1"><li><span class="es-path-number" aria-hidden="true">01</span><span class="es-path-text">Find a colleague</span></li><li><span class="es-path-number" aria-hidden="true">02</span><span class="es-path-text">Open their record</span></li><li><span class="es-path-number" aria-hidden="true">03</span><span class="es-path-text">Check availability</span></li></ol></div>
+        </div>
+        </div>
+        <p class="es-explanation">Illustrative uses of GSC ERP’s shared employee and operations capabilities. These scenarios do not imply specialized retail, clinical, or manufacturing systems.</p>
+      </div>
+    </section>
+    <!-- Seed layout 7, adapted to native configuration disclosures. -->
+    <section class="section es-configuration es-config-refined" id="configuration" data-od-id="control-configuration">
+      <div class="container" data-od-id="path-2-1-5-0">
+        <div class="es-config-heading"><p class="eyebrow">Your organization, your rules</p><h2 data-od-id="path-2-1-5-0-0-1">A system that reflects how your company operates.</h2><p class="lead">Give responsibilities, company policies, and operational routines a clear place in the system. Configure the parts that shape everyday work.</p></div>
+        <div class="es-config-grid">
+          <div class="es-access-card">
+            <p class="es-kicker">Shared context. Relevant access.</p>
+            <h3 data-od-id="path-2-1-5-0-1-0-1">Two views.<br>One connected workspace.</h3>
+            <div class="es-access-diagram" aria-label="Personal and Manage views connected through GSC ERP, with access determined by roles and permissions">
+              <div class="es-access-hub"><span class="es-access-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>GSC ERP</strong></div>
+              <div class="es-access-branches" aria-hidden="true"></div>
+              <div class="es-access-views">
+                <div><p class="es-kicker">Employee view</p><h4 data-od-id="path-2-1-5-0-1-0-2-2-0-1">Personal</h4><p>Employee information, requests, documents, and learning.</p></div>
+                <div><p class="es-kicker">Management view</p><h4 data-od-id="path-2-1-5-0-1-0-2-2-1-1">Manage</h4><p>Relevant approvals, operational oversight, and administration.</p></div>
+              </div>
+            </div>
+            <p class="es-access-note">Roles and permissions determine which areas a person can access and manage.</p>
+          </div>
+          <div class="es-settings-card">
+            <div class="es-settings-heading"><p class="es-kicker">Control &amp; configuration</p><h3 data-od-id="path-2-1-5-0-1-1-0-1">Shape the way work runs.</h3></div>
+            <div class="es-config-list">
+              <details name="erp-configuration" open=""><summary><span class="es-config-number" aria-hidden="true">01</span><span>Roles &amp; access control</span></summary><p>Manage users, roles, key permissions, and scope. Keep employee self-service and management responsibilities appropriate to each person’s access.</p></details>
+              <details name="erp-configuration"><summary><span class="es-config-number" aria-hidden="true">02</span><span>Leave &amp; approval rules</span></summary><p>Set leave types, quotas, accrual, and carry forward. Configure approval bands for the requests that use them.</p></details>
+              <details name="erp-configuration"><summary><span class="es-config-number" aria-hidden="true">03</span><span>Departments &amp; reporting</span></summary><p>Organize employee records by department and role, with reporting relationships visible through employee information and the organization structure.</p></details>
+              <details name="erp-configuration"><summary><span class="es-config-number" aria-hidden="true">04</span><span>Resources &amp; assignments</span></summary><p>Manage assets and asset types. Assign documents and courses, and review course verification through the relevant management view.</p></details>
+              <details name="erp-configuration"><summary><span class="es-config-number" aria-hidden="true">05</span><span>Payroll cycles &amp; components</span></summary><p>Configure pay cycles, pay dates, and salary components. Payroll runs provide views of draft, computed, approved, and paid stages.</p></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section es-faq" id="faq" data-od-id="erp-faq" aria-labelledby="erp-faq-title">
+      <div class="container es-faq-layout" data-od-id="path-2-1-6-0">
+        <div class="es-faq-intro">
+          <p class="eyebrow">Clear answers</p>
+          <h2 id="erp-faq-title" data-od-id="path-2-1-6-0-0-1">Before<br>you begin.</h2>
+          <p class="lead">What GSC ERP does, who it’s for, and how it fits the way your team works.</p>
+        </div>
+        <div class="es-faq-list">
+          <details><summary>What is GSC ERP?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>GSC ERP is a workspace for employee records, everyday requests, management approvals, payroll, and employee lifecycle processes. Personal and Manage views bring relevant information and responsibilities together.</p></details>
+          <details><summary>Who is GSC ERP designed for?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>Employees use Personal to access their information and raise requests. Managers and administrators use Manage for relevant approvals, employee operations, and configuration, according to their roles and permissions.</p></details>
+          <details><summary>Which requests can teams manage?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>The product includes leave, expense, procurement, and asset requests, with corresponding management views. <a href="#workflow" data-od-id="path-2-1-6-0-1-2-1-0">Follow a leave request</a> to explore the employee and approval screens.</p></details>
+          <details><summary>How do Personal and Manage work together?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>Personal gives employees access to their own information, requests, documents, and learning. Manage provides relevant approval queues, operational oversight, and administration. Roles and permissions determine which areas each person can access.</p></details>
+          <details><summary>Are the AI capabilities available today?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>No. The AI ideas on this page are proposed possibilities for future exploration. They are not current product features or a delivery commitment. Decisions and approvals remain with the responsible people.</p></details>
+          <details><summary>Can we configure the system for our company?<span class="es-faq-icon" aria-hidden="true"></span></summary><p>Available configuration includes users, roles and access, departments, leave rules, approval bands, assets, and payroll settings. <a href="#configuration" data-od-id="path-2-1-6-0-1-5-1-0">Explore the configuration options</a> to see how these support everyday operations.</p></details>
+          <details><summary>How can we get started?<span class="es-faq-icon" aria-hidden="true"></span></summary><p><a href="#demo" data-od-id="path-2-1-6-0-1-6-1-0">Request a demo</a> to discuss the workflows that matter to your team. The enquiry form prepares an email draft to GSC; you review and send it from your email app.</p></details>
+        </div>
+      </div>
+    </section>
+    <!-- Seed layout 6: one clear closing invitation. -->
+    <section class="section es-closing" id="demo" data-od-id="closing-demo">
+      <div class="container" data-od-id="path-2-1-7-0"><div class="es-closing-copy"><p class="eyebrow">Put the whole picture to work</p><h2 data-od-id="path-2-1-7-0-0-1">Bring your operations<br>into the same conversation.</h2><p class="lead">See how employee records, everyday requests, and management responsibilities come together in GSC ERP.</p></div><div class="es-closing-action"><span class="es-closing-symbol" aria-hidden="true">↗</span><button class="es-button es-button-primary" data-demo="" data-od-id="path-2-1-7-0-1-1">Request a demo <span aria-hidden="true">↗</span></button><p class="es-explanation">Explore the workflows that matter to your team.</p></div></div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container" data-od-id="path-3-0">
+      <div class="row-between">
+        <a class="brand" href="#home" data-od-id="path-3-0-0-0">GSC<span>ERP</span></a>
+        <div class="footer-links">
+          <a href="#product" data-od-id="path-3-0-0-1-0">Explore the product</a>
+          <a href="mailto:strategy@growthsupercharged.com" data-od-id="path-3-0-0-1-1">Contact GSC ↗</a>
+          <a href="#home" data-od-id="path-3-0-0-1-2">Back to top ↑</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 GSC. People and operations, connected.</span><span>Built around the work that keeps your company moving.</span></div>
+    </div>
+  </footer>
+
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title" data-od-id="path-4">
+    <div class="dialog-content" data-od-id="path-4-0">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">A closer look at GSC ERP</p><h2 id="demo-title" data-od-id="path-4-0-0-0-1">Let’s talk about<br>your operations.</h2></div>
+        <button class="close-dialog" data-close="" aria-label="Close demo enquiry" data-od-id="path-4-0-0-1">×</button>
+      </div>
+      <p class="dialog-intro">Tell us what you’d like to explore. We’ll prepare an email you can review and send to the GSC team.</p>
+      <form class="demo-form" id="demo-form" data-od-id="path-4-0-2">
+        <div class="grid-2" data-od-id="path-4-0-2-0">
+          <div class="field"><label for="demo-name">Your name</label><input class="input" id="demo-name" name="name" autocomplete="name" required="" maxlength="100" data-od-id="path-4-0-2-0-0-1"></div>
+          <div class="field"><label for="demo-email">Work email</label><input class="input" id="demo-email" name="email" type="email" autocomplete="email" required="" maxlength="160" data-od-id="path-4-0-2-0-1-1"></div>
+        </div>
+        <div class="field" data-od-id="path-4-0-2-1"><label for="demo-company">Company</label><input class="input" id="demo-company" name="company" autocomplete="organization" required="" maxlength="160" data-od-id="path-4-0-2-1-1"></div>
+        <div class="field" data-od-id="path-4-0-2-2">
+          <label for="demo-interest">What would you like to explore?</label>
+          <select class="input" id="demo-interest" name="interest" data-od-id="path-4-0-2-2-1">
+            <option>People and employee records</option>
+            <option>Requests and approvals</option>
+            <option>Payroll and operations</option>
+            <option>Performance and employee lifecycle</option>
+            <option>The complete workspace</option>
+          </select>
+        </div>
+        <div class="field" data-od-id="path-4-0-2-3"><label for="demo-message">A little context <span>(optional)</span></label><textarea class="textarea" id="demo-message" name="message" maxlength="1200" placeholder="Which workflow would you like to make clearer?" data-od-id="path-4-0-2-3-1"></textarea></div>
+        <button class="btn btn-primary" type="submit" data-od-id="path-4-0-2-4">Prepare demo enquiry <span aria-hidden="true">↗</span></button>
+        <p class="form-note">Opens your email app. Nothing is sent until you choose to send it.<br>To: strategy@growthsupercharged.com</p>
+        <div id="form-result" class="form-status" role="status" hidden="" data-od-id="path-4-0-2-6">
+          <p>Your enquiry is ready. Review and send it in your email app.</p>
+          <button type="button" class="copy-fallback" id="copy-enquiry" data-od-id="path-4-0-2-6-1">Copy enquiry instead</button>
+          <p id="copy-status" data-od-id="path-4-0-2-6-2"></p>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="screen-viewer" aria-labelledby="viewer-title" data-od-id="path-5">
+    <div class="viewer-bar" data-od-id="path-5-0">
+      <strong id="viewer-title" data-od-id="path-5-0-0">ERP product screen</strong>
+      <div class="viewer-actions">
+        <button class="zoom-toggle" id="zoom-toggle" aria-pressed="false" data-od-id="path-5-0-1-0">Actual size</button>
+        <button class="close-dialog" data-close="" aria-label="Close full-screen product view" data-od-id="path-5-0-1-1">×</button>
+      </div>
+    </div>
+    <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="Product image. Scroll to explore." data-od-id="path-5-1"><img id="viewer-image" width="1440" height="1724" alt="" data-od-id="path-5-1-0"></div>
+  </dialog>
+
+  <script src="assets/erp/erp-brand-colour.js"></script>
+  <script src="assets/erp/floating-carousel.js"></script>
+  <script src="assets/erp/operational-story.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+
+    const screens = {
+      'dashboard': {title:'Personal dashboard',height:1724,alt:'ERP personal dashboard: tasks, leave, learning, team activity and organisation metrics'},
+      'employees': {title:'Employee directory',height:1570,alt:'ERP employee directory with departments, roles and employment statuses'},
+      'employee-detail': {title:'Employee record',height:3500,alt:'ERP employee details, employment information, documents and access'},
+      'calendar': {title:'Company calendar',height:1087,alt:'ERP company calendar with holidays and employee events'},
+      'my-leave': {title:'My leave',height:1413,alt:'ERP My leave: balance, request form, history and reminder preferences'},
+      'leave-decisions': {title:'Leave decisions',height:1664,alt:'ERP leave approval queue with Approve and Reject actions and a rejection reason field'},
+      'leave-approvals': {title:'Leave approvals',height:1664,alt:'ERP Manage leave approvals, decision states and team availability'},
+      'payroll-runs': {title:'Payroll runs',height:1664,alt:'ERP payroll runs with draft, computed, approved and paid stages'},
+      'performance-insights': {title:'Performance insights',height:1664,alt:'ERP performance insights with pulse response and department information'},
+      'promotion-pipeline': {title:'Promotion pipeline',height:1664,alt:'ERP promotion pipeline with employee cases and approval stages'},
+      'offboarding-pipeline': {title:'Offboarding pipeline',height:1678,alt:'ERP offboarding pipeline with exit cases, clearance and progress'}
+    };
+
+    let lastFocus=null, enquiry='';
+    const imagePath = key => 'assets/erp/'+key+'.png';
+
+    function setImage(element,key){
+      element.src=imagePath(key);
+      element.alt=screens[key].alt;
+      element.width=1440;
+      element.height=screens[key].height;
+    }
+
+    function openDialog(dialog){
+      lastFocus=document.activeElement;
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+    }
+
+    function closeDialog(dialog){dialog.close();}
+
+    $$('dialog').forEach(dialog=>{
+      dialog.addEventListener('close',()=>{
+        document.body.classList.remove('modal-open');
+        lastFocus?.focus();
+      });
+      dialog.addEventListener('click',event=>{
+        if(event.target===dialog){
+          const r=dialog.getBoundingClientRect();
+          if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog(dialog);
+        }
+      });
+    });
+
+    $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeDialog(button.closest('dialog'))));
+
+    function viewScreen(key){
+      setImage($('#viewer-image'),key);
+      $('#viewer-title').textContent=screens[key].title+' · GSC ERP';
+      $('#viewer-scroll').classList.remove('actual-size');
+      $('#zoom-toggle').textContent='Actual size';
+      $('#zoom-toggle').setAttribute('aria-pressed','false');
+      openDialog($('#screen-viewer'));
+      $('#viewer-scroll').scrollTop=0;
+      $('#viewer-scroll').scrollLeft=0;
+    }
+
+    window.GscErpCarousel.init({screens, viewScreen});
+
+    $$('[data-view]').forEach(button=>button.addEventListener('click',()=>viewScreen(button.dataset.view)));
+    $('#zoom-toggle').addEventListener('click',()=>{
+      const actual=$('#viewer-scroll').classList.toggle('actual-size');
+      $('#zoom-toggle').setAttribute('aria-pressed',String(actual));
+      $('#zoom-toggle').textContent=actual?'Fit to width':'Actual size';
+    });
+    $$('[data-demo]').forEach(button=>button.addEventListener('click',()=>openDialog($('#demo-dialog'))));
+
+    const menu=$('.menu-toggle');
+    function closeMenu(){
+      menu.setAttribute('aria-expanded','false');
+      menu.setAttribute('aria-label','Open navigation');
+      $('#mobile-nav').hidden=true;
+    }
+    menu.addEventListener('click',()=>{
+      const open=menu.getAttribute('aria-expanded')!=='true';
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      $('#mobile-nav').hidden=!open;
+    });
+    $$('#mobile-nav a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+        closeMenu();
+        menu.focus();
+      }
+    });
+    document.addEventListener('click',event=>{
+      if(!event.target.closest('.topnav'))closeMenu();
+    });
+    window.matchMedia('(min-width:921px)').addEventListener('change',event=>{
+      if(event.matches)closeMenu();
+    });
+
+    window.GscErpStory.init({screens, viewScreen});
+
+    $('#demo-form').addEventListener('submit',event=>{
+      event.preventDefault();
+      const form=event.currentTarget;
+      ['name','email','company'].forEach(name=>{
+        const input=form.querySelector('[name="'+name+'"]');
+        input.value=input.value.trim();
+      });
+      if(!form.reportValidity())return;
+      const data=new FormData(form);
+      enquiry='Hello GSC team,\n\nI would like to explore GSC ERP.\n\nName: '
+        +data.get('name').trim()
+        +'\nWork email: '+data.get('email').trim()
+        +'\nCompany: '+data.get('company').trim()
+        +'\nInterested in: '+data.get('interest')
+        +'\n\n'+data.get('message').trim()
+        +'\n\nPlease get in touch to arrange a demo.';
+      $('#form-result').hidden=false;
+      $('#copy-status').textContent='';
+      window.location.href='mailto:strategy@growthsupercharged.com?subject='
+        +encodeURIComponent('GSC ERP demo enquiry — '+data.get('company').trim())
+        +'&body='+encodeURIComponent(enquiry);
+    });
+
+    $('#copy-enquiry').addEventListener('click',async()=>{
+      try{
+        if(navigator.clipboard&&window.isSecureContext){
+          await navigator.clipboard.writeText(enquiry);
+        }else{
+          const area=document.createElement('textarea');
+          area.value=enquiry;
+          $('#form-result').append(area);
+          area.select();
+          const copied=document.execCommand('copy');
+          area.remove();
+          if(!copied)throw new Error('Clipboard unavailable');
+        }
+        $('#copy-status').textContent='Copied. Paste into an email to strategy@growthsupercharged.com.';
+      }catch{
+        $('#copy-status').textContent='Copy is unavailable here. Your enquiry is shown below.';
+        let text=$('#enquiry-fallback');
+        if(!text){
+          text=document.createElement('textarea');
+          text.id='enquiry-fallback';
+          text.className='textarea';
+          text.readOnly=true;
+          text.setAttribute('aria-label','Prepared enquiry');
+          $('#form-result').append(text);
+        }
+        text.value=enquiry;
+        text.focus();
+        text.select();
+      }
+    });
+  })();
+  </script>
+
+
+<script data-od-snapshot-bridge>(function(){
+  var SNAPSHOT_STYLE_PROPS = [
+    'display','position','box-sizing','width','height','min-width','max-width','min-height','max-height',
+    'margin','margin-top','margin-right','margin-bottom','margin-left',
+    'padding','padding-top','padding-right','padding-bottom','padding-left',
+    'border','border-top','border-right','border-bottom','border-left','border-radius',
+    'font','font-family','font-size','font-weight','font-style','line-height','letter-spacing',
+    'color','background-color','opacity','transform','transform-origin','overflow','overflow-x','overflow-y',
+    'white-space','text-align','vertical-align','object-fit','object-position',
+    'flex','flex-direction','flex-wrap','flex-grow','flex-shrink','flex-basis',
+    'grid','grid-template-columns','grid-template-rows','grid-column','grid-row',
+    'gap','row-gap','column-gap','align-items','align-content','align-self',
+    'justify-items','justify-content','justify-self','inset','top','right','bottom','left',
+    'z-index','box-shadow','text-shadow'
+  ];
+  function copyComputedStyle(source, target){
+    if (!source || !target || source.nodeType !== 1 || target.nodeType !== 1) return;
+    var computed = window.getComputedStyle(source);
+    var style = target.getAttribute('style') || '';
+    for (var i = 0; i < SNAPSHOT_STYLE_PROPS.length; i++){
+      var prop = SNAPSHOT_STYLE_PROPS[i];
+      var value = computed.getPropertyValue(prop);
+      if (value) style += prop + ':' + value + ';';
+    }
+    target.setAttribute('style', style);
+  }
+  function syncElementState(source, target){
+    var tag = source.tagName ? source.tagName.toLowerCase() : '';
+    if (tag === 'img' && source.currentSrc) target.setAttribute('src', source.currentSrc);
+    if (tag === 'input' || tag === 'textarea') target.setAttribute('value', source.value || '');
+    if (tag === 'canvas') {
+      try {
+        var img = document.createElement('img');
+        img.setAttribute('src', source.toDataURL('image/png'));
+        img.setAttribute('style', target.getAttribute('style') || '');
+        target.parentNode && target.parentNode.replaceChild(img, target);
+      } catch (_) {}
+    }
+  }
+  function inlineSnapshotStyles(originalRoot, cloneRoot){
+    copyComputedStyle(originalRoot, cloneRoot);
+    syncElementState(originalRoot, cloneRoot);
+    var originals = originalRoot.querySelectorAll('*');
+    var clones = cloneRoot.querySelectorAll('*');
+    var count = Math.min(originals.length, clones.length, 3500);
+    for (var i = 0; i < count; i++){
+      copyComputedStyle(originals[i], clones[i]);
+      syncElementState(originals[i], clones[i]);
+    }
+    var scripts = cloneRoot.querySelectorAll('script');
+    for (var s = scripts.length - 1; s >= 0; s--) scripts[s].remove();
+    var links = cloneRoot.querySelectorAll('link[rel~="stylesheet"], link[rel~="preload"], link[rel~="preconnect"]');
+    for (var l = links.length - 1; l >= 0; l--) links[l].remove();
+    var styles = cloneRoot.querySelectorAll('style');
+    for (var st = 0; st < styles.length; st++) {
+      styles[st].textContent = (styles[st].textContent || '')
+        .replace(/@import[^;]+;/gi, '')
+        .replace(/@font-face\s*\{[^}]*\}/gi, '');
+    }
+  }
+  function pruneHiddenSnapshotNodes(originalRoot, cloneRoot){
+    var originals = originalRoot.querySelectorAll('*');
+    var clones = cloneRoot.querySelectorAll('*');
+    var count = Math.min(originals.length, clones.length);
+    var removals = [];
+    for (var i = 0; i < count; i++){
+      var original = originals[i];
+      var clone = clones[i];
+      if (!original || !clone || !clone.parentNode) continue;
+      var computed = window.getComputedStyle(original);
+      if (computed && (computed.display === 'none' || computed.visibility === 'hidden')) {
+        removals.push(clone);
+      }
+    }
+    for (var r = removals.length - 1; r >= 0; r--){
+      if (removals[r].parentNode) removals[r].parentNode.removeChild(removals[r]);
+    }
+  }
+  function waitForImages(){
+    var imgs = Array.prototype.slice.call(document.images || []);
+    return Promise.all(imgs.map(function(img){
+      if (img.complete) return Promise.resolve();
+      return new Promise(function(resolve){
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }));
+  }
+  function scrollOffset(){
+    var doc = document.documentElement;
+    var body = document.body;
+    return {
+      x: Math.max(window.scrollX || 0, doc ? doc.scrollLeft || 0 : 0, body ? body.scrollLeft || 0 : 0),
+      y: Math.max(window.scrollY || 0, doc ? doc.scrollTop || 0 : 0, body ? body.scrollTop || 0 : 0)
+    };
+  }
+  function escapeAttribute(value){
+    return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+  function snapshotBackgroundColor(){
+    try {
+      var probe = window.getComputedStyle(document.body || document.documentElement);
+      var bg = probe && probe.backgroundColor || '';
+      if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') return '#ffffff';
+      return bg;
+    } catch (_) { return '#ffffff'; }
+  }
+  // After painting, sample the canvas: a uniform (single-color) bitmap means
+  // the foreignObject rasterizer painted nothing — Chromium frequently refuses
+  // to paint <foreignObject> HTML loaded via <img>. Treating that as an honest
+  // 'empty-render' error (instead of shipping the background-only frame) lets
+  // the host fall back / surface a real failure rather than a silent black PNG.
+  function canvasLooksBlank(ctx, cw, ch){
+    try {
+      var data = ctx.getImageData(0, 0, cw, ch).data;
+      var step = Math.max(4, Math.floor((cw * ch) / 4096)) * 4;
+      var first = null, samples = 0;
+      for (var i = 0; i + 3 < data.length; i += step){
+        samples++;
+        if (!first){ first = [data[i], data[i+1], data[i+2], data[i+3]]; continue; }
+        if (Math.abs(data[i]-first[0]) > 6 || Math.abs(data[i+1]-first[1]) > 6 ||
+            Math.abs(data[i+2]-first[2]) > 6 || Math.abs(data[i+3]-first[3]) > 6) return false;
+      }
+      return samples > 8;
+    } catch (_) { return false; }
+  }
+  function renderSnapshot(id){
+    var w = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+    var h = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+    var dpr = window.devicePixelRatio || 1;
+    var bgColor = snapshotBackgroundColor();
+    var docW = Math.max(w, document.documentElement.scrollWidth || 0, document.body ? document.body.scrollWidth : 0);
+    var docH = Math.max(h, document.documentElement.scrollHeight || 0, document.body ? document.body.scrollHeight : 0);
+    var clone = document.documentElement.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    inlineSnapshotStyles(document.documentElement, clone);
+    pruneHiddenSnapshotNodes(document.documentElement, clone);
+    var scroll = scrollOffset();
+    var cloneBody = clone.querySelector('body');
+    var rootStyle = clone.getAttribute('style') || '';
+    var bodyStyle = cloneBody ? cloneBody.getAttribute('style') || '' : '';
+    var bodyContent = cloneBody ? cloneBody.innerHTML : clone.innerHTML;
+    var wrapperStyle = rootStyle + bodyStyle +
+      'margin:0;position:relative;left:' + (-scroll.x) + 'px;top:' + (-scroll.y) + 'px;' +
+      'width:' + docW + 'px;height:' + docH + 'px;overflow:visible;';
+    var html = '<div xmlns="http://www.w3.org/1999/xhtml" style="' + escapeAttribute(wrapperStyle) + '">' + bodyContent + '</div>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+      '<foreignObject x="0" y="0" width="' + docW + '" height="' + docH + '">' +
+      html +
+      '</foreignObject></svg>';
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        var ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('no 2d context');
+        ctx.scale(dpr, dpr);
+        // Opaque base so a transparent (un-painted) raster never flattens to
+        // pure black in clipboards / PNG viewers.
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        if (canvasLooksBlank(ctx, canvas.width, canvas.height)) {
+          window.parent.postMessage({ type: 'od:snapshot:result', id: id, error: 'empty-render' }, '*');
+          return;
+        }
+        window.parent.postMessage({ type: 'od:snapshot:result', id: id, dataUrl: canvas.toDataURL('image/png'), w: canvas.width, h: canvas.height }, '*');
+      } catch (err) {
+        window.parent.postMessage({ type: 'od:snapshot:result', id: id, error: String(err && err.message || err) }, '*');
+      }
+    };
+    function encodedSvgDataUrl(){
+      var encoded = encodeURIComponent(svg);
+      return 'data:image/svg+xml;charset=utf-8,' + encoded;
+    }
+    img.onerror = function(){
+      window.parent.postMessage({ type: 'od:snapshot:result', id: id, error: 'snapshot image failed' }, '*');
+    };
+    img.src = encodedSvgDataUrl();
+  }
+  window.addEventListener('message', function(ev){
+    var data = ev && ev.data;
+    if (!data || data.type !== 'od:snapshot' || !data.id) return;
+    waitForImages().then(function(){ renderSnapshot(String(data.id)); });
+  });
+})();</script><script data-od-srcdoc-transport-activation>(function(){
+  window.addEventListener('message', function(ev){
+    var data = ev && ev.data;
+    if (!data || data.type !== 'od:srcdoc-transport-activate' || typeof data.html !== 'string') return;
+    document.open();
+    document.write(data.html);
+    document.close();
+  });
+})();</script></body></html>

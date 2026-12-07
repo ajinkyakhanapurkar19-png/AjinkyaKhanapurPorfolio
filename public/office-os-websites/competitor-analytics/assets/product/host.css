@@ -1,0 +1,15 @@
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/archivo-400.ttf) format("truetype")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/archivo-600.ttf) format("truetype")}
+@font-face{font-family:"Cormorant";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/cormorant-600.ttf) format("truetype")}
+@font-face{font-family:"Cormorant";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/cormorant-700.ttf) format("truetype")}
+@font-face{font-family:"Inter";font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-style:normal;font-display:swap;src:url(../fonts/jetbrains.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;background:var(--surface);width:100%;font:13px/1.4 Inter,sans-serif}body{overflow:auto}.sample-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;gap:20px;padding:14px 24px;background:var(--paper);border-bottom:1px solid #ddd;color:var(--muted)}.sample-bar a{color:var(--primary);text-decoration:none}.embedded .sample-bar{display:none}.story-viewport{width:100%;overflow:auto;overscroll-behavior:contain}.story-canvas{transform-origin:top left;width:1440px}.ca-figma{position:relative}.ca-figma [data-caf-action]{touch-action:manipulation}.ca-figma [data-caf-action]:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.ca-figma .caf-preview-dialog{position:fixed;inset:24px;height:min(600px,85vh)}@media(max-width:600px){.sample-bar{font-size:12px;flex-wrap:wrap;padding:12px 16px}.story-viewport{min-height:80vh}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hero-embedded .story-viewport{height:100vh;min-height:0}.hero-embedded .story-canvas{min-height:0}
+/* One bounded scrolling surface; headers never steal iframe height. */
+html,body.product-story{height:100%;overflow:hidden}
+body.product-story{display:flex;flex-direction:column}
+.sample-bar{flex-shrink:0;position:relative}
+.story-viewport{flex:1;min-height:0;min-width:0;scrollbar-gutter:stable;overscroll-behavior:contain}
+.embedded .story-viewport,.hero-embedded .story-viewport{height:auto;min-height:0}
+@media(max-width:600px){.story-viewport{min-height:0}}

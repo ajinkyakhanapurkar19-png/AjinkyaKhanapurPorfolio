@@ -64,6 +64,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .project-stack-heading p{font-size:10px;margin:0 0 18px}
  .project-stack-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding:32px 0}
  .project-film-plane{height:auto;aspect-ratio:5/4;transform:none;pointer-events:auto}
+ /* The fifth project fills its own row on tablets. */
+ .project-layer:last-child:nth-child(odd){grid-column:1/-1}
+ .project-layer:last-child:nth-child(odd) .project-film-plane{aspect-ratio:5/2}
+ .project-suite-cover{inset:0 0 38px}
+ .project-suite-windows{width:min(60cqw,104cqh)}
+ .project-suite-glass strong br{display:none}
+ .project-suite-glass:nth-child(3){padding:7%}
  .project-caption{padding:16px 0 0;text-align:left;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
  .project-caption-line{display:none}
  .project-caption-index{font-size:11px;line-height:1.5;margin:4px 0 0}
@@ -127,7 +134,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(max-width:599px){
  .project-stack-deck{grid-template-columns:minmax(0,1fr);gap:36px}
- .project-film-plane{aspect-ratio:5/4}
+ .project-film-plane,.project-layer:last-child:nth-child(odd) .project-film-plane{aspect-ratio:5/4}
  .project-development>span:first-child{font-size:36px}
  .project-development small{font-size:14px}
  .project-stack-heading h2{font-size:32px}

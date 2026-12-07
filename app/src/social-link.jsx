@@ -10,7 +10,7 @@ const labels = { linkedin: 'LinkedIn', behance: 'Behance', instagram: 'Instagram
 
 export default function SocialLink({ network }) {
  const isEmail = network === 'email';
- return <a className="social-link" href={isEmail ? `mailto:${profile.email}` : profile.links[network]} target={isEmail ? undefined : '_blank'} rel={isEmail ? undefined : 'noopener noreferrer'} aria-label={isEmail ? `Email ${profile.email}` : `${labels[network]} — opens in a new tab`}>
+ return <a className="social-link" href={isEmail ? `mailto:${profile.email}` : profile.links[network]} target={isEmail ? undefined : '_blank'} rel={isEmail ? undefined : 'noopener noreferrer'} aria-label={isEmail ? `Email ${profile.email}` : `${labels[network]}, opens in a new tab`}>
   {isEmail && <svg className="social-logo" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="15" height="11" rx="1.5"/><path d="m2 4.5 7 5 7-5"/></svg>}
   {logos[network] && <svg className="social-logo" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d={logos[network]}/></svg>}
   <span>{labels[network]}</span><span aria-hidden="true">↗</span>

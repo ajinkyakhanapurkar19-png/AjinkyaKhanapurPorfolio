@@ -1,0 +1,59 @@
+{
+  "palette": {
+    "accent": "#0171E3",
+    "background": "#FFFFFF",
+    "surface": "#F5F5F7",
+    "text": "#1D1D1F",
+    "muted": "#86868B"
+  },
+  "screens": [
+    {
+      "file": "campaign-overview.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "campaigns"
+    },
+    {
+      "file": "campaign-workspace.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "workspace"
+    },
+    {
+      "file": "command-center.svg",
+      "width": 1440,
+      "height": 1391,
+      "source": "hero"
+    },
+    {
+      "file": "document-editor.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "docs"
+    },
+    {
+      "file": "calendar-month.svg",
+      "width": 1440,
+      "height": 1460,
+      "source": "calendar-month"
+    },
+    {
+      "file": "content-board.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "board"
+    },
+    {
+      "file": "review-inbox.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "reviews"
+    },
+    {
+      "file": "analytics.svg",
+      "width": 1440,
+      "height": 1024,
+      "source": "analytics"
+    }
+  ]
+}

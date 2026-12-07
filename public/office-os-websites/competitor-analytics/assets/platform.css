@@ -1,0 +1,47 @@
+/* Platform depth: charcoal section, original content and product destinations. */
+#platform-depth {
+  --fg: var(--hero-fg);
+  --muted: var(--hero-muted);
+  --border: color-mix(in srgb, var(--hero-fg) 18%, transparent);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  border-block: 1px solid var(--border);
+}
+#platform-depth .section-title { gap: clamp(28px, 4vw, 64px); }
+#platform-depth .section-title > div { min-width: 0; }
+#platform-depth .section-title > p { flex: 0 1 34ch; }
+#platform-depth .platform-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#platform-depth .platform-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-color: var(--border);
+}
+#platform-depth .platform-card .num { letter-spacing: .06em; }
+#platform-depth .platform-card ul { margin-top: auto; padding-top: 25px; }
+#platform-depth .platform-card button {
+  min-height: 48px;
+  align-items: center;
+  line-height: 1.5;
+  transition: color 160ms ease;
+}
+#platform-depth .platform-card button span { flex-shrink: 0; color: var(--hero-accent); }
+#platform-depth button:focus-visible { outline-color: var(--hero-accent); }
+@media (hover: hover) and (pointer: fine) {
+  #platform-depth .platform-card button:hover { color: var(--hero-accent); }
+}
+@media (max-width: 1000px) {
+  #platform-depth .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 32px; }
+  #platform-depth .section-title { display: block; }
+  #platform-depth .section-title > p { max-width: 58ch; margin-top: 24px; }
+}
+@media (max-width: 480px) {
+  #platform-depth .platform-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #platform-depth .platform-card h3 { font-size: 26px; }
+  #platform-depth .platform-card p,
+  #platform-depth .platform-card button { font-size: 14px; }
+  #platform-depth .platform-card ul { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #platform-depth button { transition: none; }
+}

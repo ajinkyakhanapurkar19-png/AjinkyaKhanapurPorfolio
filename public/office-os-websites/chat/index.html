@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GSC Chat brings team conversations, shared canvases, focus, and connected Office OS workflows into one workspace.">
+  <meta name="theme-color" content="white">
+  <title>GSC Chat: Conversations connected to the work</title>
+  <style>
+
+/* GSC Chat tokens. Recording-led composition; UI previews follow the optional palette editor. */
+:root{
+ /* Neutral palette controls stay readable while editing the page. */
+ --picker-ink:#182330;--picker-line:#dbe0e5;--picker-shadow-soft:#12202f18;--picker-swatch-line:#12202f26;--picker-swatch-light:#ffffff70;--picker-shadow:#12202f24;--picker-focus:#255cc7;--picker-muted:#54606b;--picker-caption:#65717d;--picker-rule:#edf0f3;--picker-text:#263441;--picker-field:#f8fafc;--picker-error:#b42318;--picker-hover:#f4f7fa;--picker-bg:#fff;
+
+ --bg:oklch(98% .006 250);--surface:oklch(100% 0 0);--fg:oklch(24% .035 250);--muted:oklch(48% .022 250);--border:oklch(90.5% .009 250);--accent:oklch(50.307% .177 261.873);
+ --accent-soft:color-mix(in srgb,var(--accent) 12%,var(--surface));--fg-soft:color-mix(in srgb,var(--fg) 6%,transparent);
+ --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;--font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;--font-mono:'SF Mono',ui-monospace,Menlo,monospace;
+ --fs-h1:clamp(38px,5.05vw,72px);--fs-h2:clamp(32px,3.3vw,48px);--container:1280px;--gutter:40px;--radius:10px;
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+/* Retained seed primitives and shared accessibility. */
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:94px;scrollbar-gutter:stable}
+body{margin:0;background:var(--surface);color:var(--fg);font:16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}img{height:auto}figure{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.5}[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--font-display);font-weight:550;letter-spacing:-.045em;text-wrap:balance;margin:0}h1{font-size:var(--fs-h1);line-height:1.08}h2{font-size:var(--fs-h2);line-height:1.08}h3{font-size:22px;line-height:1.25}p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}::selection{background:var(--accent);color:var(--surface)}
+*{scrollbar-width:thin;scrollbar-color:var(--muted) var(--bg)}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border:2px solid var(--bg);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:var(--muted)}::-webkit-scrollbar-thumb:active{background:var(--fg)}
+.site-shell{width:100%;margin:auto}.container{max-width:var(--container);padding-inline:var(--gutter);margin-inline:auto}.section{padding-block:100px}.hero-split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.lead{color:var(--muted);font-size:18px;line-height:1.55;max-width:54ch;margin:0}.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:0 0 20px}.num{font:12px var(--font-mono);font-variant-numeric:tabular-nums}.rule{border:0;border-top:1px solid var(--border)}
+.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 20px;background:var(--surface);transform:translateY(-160%)}.skip-link:focus{transform:none}
+/* Translucent navigation, matching the recording's wide 76px header. */
+.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--border) 35%,transparent)}
+.topnav-inner{max-width:1600px;height:76px;display:flex;align-items:center;gap:38px}.logo{display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:650;letter-spacing:-.05em;white-space:nowrap}.logo img{width:31px;height:31px}.topnav nav{display:flex;gap:30px;align-items:center;margin-right:auto}.topnav nav a{min-height:44px;display:flex;align-items:center;font-size:14px}.topnav nav a[aria-current]{text-decoration:underline;text-underline-offset:7px}.nav-cta{white-space:nowrap}.page-progress{display:none}.menu-button{display:none;place-items:center;width:44px;height:44px;border:0;background:transparent}.menu-button svg{width:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:13px 21px;border:1px solid transparent;border-radius:var(--radius);font-size:15px;font-weight:500;transition:background 160ms ease,color 160ms ease,transform 160ms var(--ease-out)}.btn svg{width:18px;height:18px}.btn-primary{background:var(--fg);color:var(--surface)}.btn-secondary{background:var(--surface);color:var(--fg);border-color:var(--border)}.btn:active{transform:scale(.98)}.text-button,.text-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 0;font-size:13px;font-weight:500;background:transparent;border:0}.text-link{text-decoration:underline;text-underline-offset:5px}.text-button svg,.text-link svg{width:16px;height:16px;flex:none}.product-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;margin:0 0 20px}.product-label svg{width:22px;height:22px;color:var(--accent)}
+/* 01 — Continuous blue field, with a soft white bloom at the showcase junction. */
+.hero{
+ margin:0 24px;padding:84px 0 0;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
+ border-radius:clamp(26px,3vw,36px);color:var(--surface);
+ background-color:var(--surface);
+ background-image:
+  linear-gradient(180deg,color-mix(in srgb,var(--accent) 65%,var(--fg)) 0%,color-mix(in srgb,var(--accent) 76%,var(--muted)) 48%,color-mix(in srgb,var(--accent) 65%,var(--fg)) 100%);
+}
+.hero::before{pointer-events:none;border-radius:inherit;z-index:0}
+.hero-center :focus-visible{outline-color:var(--surface)}
+.hero-stage{
+ position:relative;isolation:isolate;max-width:1200px;margin:56px auto 0;
+ padding:44px clamp(28px,6vw,100px) 14px;border-radius:36px;overflow:visible;
+ background:transparent;
+}
+/* A broad white bloom extends down beside the card. The vertical wash beneath
+   it gives the lower blue an even falloff across the full hero width. */
+.hero-stage::before{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ top:-120px;bottom:0;left:50%;width:100cqw;transform:translateX(-50%);
+ background-image:
+  radial-gradient(ellipse 105% 58% at 44% 34%,var(--surface) 0%,color-mix(in srgb,var(--surface) 94%,transparent) 22%,color-mix(in srgb,var(--surface) 48%,transparent) 52%,color-mix(in srgb,var(--surface) 12%,transparent) 76%,transparent 96%),
+  linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 45%,transparent) 22%,color-mix(in srgb,var(--surface) 82%,transparent) 36%,color-mix(in srgb,var(--surface) 70%,transparent) 48%,color-mix(in srgb,var(--surface) 38%,transparent) 64%,color-mix(in srgb,var(--surface) 12%,transparent) 80%,transparent 96%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 160px);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 160px);
+}
+.hero-atmosphere::before{display:none}
+.hero-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none}
+.hero::before,.hero-atmosphere::before{content:'';position:absolute;inset:0;opacity:.055;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0H180V180H0Z' filter='url(%23grain)' opacity='.9'/%3E%3C/svg%3E");background-size:180px 180px}
+.hero-atmosphere::after{content:'';position:absolute;inset:0;opacity:.42;background:radial-gradient(circle at 8% 23%,var(--surface) 0 1.5px,transparent 2.5px),radial-gradient(circle at 92% 37%,var(--surface) 0 1.5px,transparent 2.5px),radial-gradient(circle at 4% 67%,var(--surface) 0 2px,transparent 3px),radial-gradient(circle at 91% 78%,var(--surface) 0 1.5px,transparent 2.5px)}
+.hero-center{position:relative;z-index:1;max-width:1040px;margin:auto;padding-inline:24px;text-align:center}
+.hero-center .eyebrow{color:color-mix(in srgb,var(--surface) 82%,transparent);margin-bottom:24px}
+.hero h1{font-weight:500;margin-bottom:28px}
+.hero .lead{max-width:580px;color:color-mix(in srgb,var(--surface) 90%,transparent);margin:0 auto 30px;font-size:19px}
+.hero-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.hero .btn-primary{background:var(--surface);color:var(--accent)}
+.hero .btn-secondary{border-color:color-mix(in srgb,var(--surface) 55%,transparent);background:transparent;color:var(--surface)}
+.hero-selector,.hero-window,.carousel-bottom{position:relative;z-index:1}
+.hero-selector{display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.hero-tablist{display:flex;gap:9px}
+.hero-tab{position:relative;display:grid;place-items:center;width:56px;height:56px;padding:11px;border-radius:19px;background:color-mix(in srgb,var(--surface) 80%,var(--border));border:3px solid var(--surface);color:var(--muted);transition:background 180ms ease,color 180ms ease}
+.hero-tab svg{width:27px;height:27px}
+.hero-tab span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.hero-tab[aria-selected=true]{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:var(--accent)}
+.hero-window{background:var(--surface);color:var(--fg);border:0;border-radius:28px;padding:0;overflow:hidden;position:relative;box-shadow:0 18px 44px -34px color-mix(in srgb,var(--fg) 36%,transparent)}
+.hero-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);grid-template-areas:"copy screen";gap:clamp(28px,3vw,44px);align-items:center;min-height:430px;padding:42px 42px 54px;border-radius:inherit}
+.hero-card-copy{grid-area:copy;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.hero-card-copy h2{font-size:clamp(29px,2.6vw,38px);font-weight:600;line-height:1.12;letter-spacing:-.04em;max-width:18ch}
+.hero-card-copy>p:not(.product-label){font-size:16px;line-height:1.5;color:var(--muted);max-width:33ch;margin:18px 0 22px}
+.hero-card-copy .product-label{font-size:14px;font-weight:600;gap:8px;margin-bottom:20px}
+.hero-card-copy .product-label svg{width:24px;height:24px;padding:4px;flex:none;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
+.hero-card-copy .text-link{justify-content:flex-start;gap:10px;min-height:44px;padding:9px 0;border-bottom:1px solid var(--fg);font-size:14px;font-weight:550;text-decoration:none}
+.hero-card-copy .text-link svg{width:18px;height:18px}
+.hero-card-visual{grid-area:screen;position:relative;min-width:0;margin:0;padding:18px;background:var(--accent-soft);border-radius:19px}
+.screen-frame{border:1px solid var(--border);background:var(--surface);border-radius:10px;overflow:hidden;box-shadow:0 15px 30px -25px var(--fg)}.screen-frame img{width:100%;height:auto;display:block}
+.hero-screen-area{display:grid;align-items:center;aspect-ratio:16/10;min-width:0}
+/* Remove only the export surround; the actual sidebar and workspace remain intact. */
+.hero-screen-viewport{position:relative;width:100%;aspect-ratio:1416/876;overflow:hidden;border-radius:12px;box-shadow:0 8px 22px -16px color-mix(in srgb,var(--fg) 35%,transparent)}
+.hero-screen-viewport--tall{aspect-ratio:1416/1000;width:88.5%;justify-self:center}
+.hero-screen{position:absolute;display:block;width:101.6949152542%;max-width:none;height:auto;max-height:none;left:-.8474576271%;top:-1.3698630137%;border:0;border-radius:0;box-shadow:none}
+.hero-screen-viewport--tall .hero-screen{top:-1.2%}
+.hero-card-visual figcaption{position:absolute;right:0;bottom:-42px;display:flex;justify-content:flex-end;margin:0;min-height:44px}
+.hero-card-visual .text-button{font-size:12px;min-height:44px;gap:7px}
+.hero-window :focus-visible{outline-color:var(--accent)}
+.hero-window .hero-panel:focus-visible{outline-offset:-6px}
+.carousel-bottom{display:flex;justify-content:center;align-items:center;gap:16px;color:var(--surface);margin-top:12px;font-size:12px}
+.carousel-arrow{width:44px;height:44px;display:grid;place-items:center;color:inherit;font-size:27px;border:0;background:transparent;border-radius:10px}
+.carousel-bottom :focus-visible{outline-color:var(--surface);outline-offset:1px}
+.slide-position{font:11px var(--font-mono)}
+.carousel-track{width:100px;height:2px;background:color-mix(in srgb,var(--surface) 30%,transparent);overflow:hidden}
+.carousel-track span{display:block;background:var(--surface);height:100%;transform-origin:left;transform:scaleX(0)}
+.rotation-button{font-size:11px;background:none;border:0;min-height:44px;display:flex;gap:9px;align-items:center}
+/* 02 — Connected workflow. Selection expands the chosen step; previews use real UI. */
+.workflow{padding:105px 0 64px}.workflow>.container{padding-block:60px;background:var(--bg);border-radius:28px;max-width:calc(var(--container) - 16px)}.section-heading{text-align:center;max-width:680px;margin:0 auto 56px}.section-heading .lead{margin:22px auto 24px}.workflow-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}.workflow-grid[data-active="1"]{grid-template-columns:1fr 1.4fr 1fr 1fr}.workflow-grid[data-active="2"]{grid-template-columns:1fr 1fr 1.4fr 1fr}.workflow-grid[data-active="3"]{grid-template-columns:1fr 1fr 1fr 1.4fr}
+.workflow-card{position:relative;min-width:0;min-height:480px;padding:27px 25px 0;background:var(--surface);border-radius:24px;isolation:isolate;display:flex;flex-direction:column;transform-origin:top left}
+.workflow-card:not(:last-child)::after{content:'';position:absolute;top:60px;right:-21px;width:22px;height:14px;background:var(--surface);border-radius:7px}
+.workflow-trigger{width:100%;min-height:44px;border:0;padding:0;background:none;text-align:left}
+.workflow-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:25px;font-weight:550;letter-spacing:-.045em}
+.workflow-number{color:var(--muted);font-size:10px}
+.workflow-summary{display:block;margin-top:14px;font-size:14px;line-height:1.45;color:var(--muted);min-height:61px}
+.workflow-detail{position:relative;z-index:2}
+.workflow-detail ul{padding:0;margin:16px 0 0;list-style:none;font-size:12px;color:var(--muted)}
+.workflow-detail li{display:flex;gap:7px;margin:8px 0}
+.workflow-detail li::before{content:'✓';color:var(--accent)}
+.workflow-detail .text-button{font-size:11px}
+/* Cropped blue forms give every resting card the reference's visual weight. */
+/* Resting cards show source UI details; active cards reveal the complete original screen. */
+.workflow-art{position:relative;min-height:230px;flex:1;margin:18px -25px 0;padding:25px 18px;overflow:hidden;border-radius:0 0 24px 24px;background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent) 7%,var(--surface)));display:grid;place-items:center}
+.workflow-art::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,var(--surface),var(--accent-soft) 45%,color-mix(in srgb,var(--accent) 32%,var(--surface)));opacity:0;transition:opacity 200ms ease}
+.workflow-glimpse{grid-area:1/1;position:relative;width:100%;max-width:300px;align-self:center;border:1px solid color-mix(in srgb,var(--accent) 15%,var(--surface));border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 12px 30px -22px color-mix(in srgb,var(--accent) 65%,var(--fg));opacity:1;transform:none;transition:opacity 200ms ease,transform 240ms var(--ease-out);pointer-events:none}
+.workflow-glimpse-heading{display:flex;align-items:center;gap:8px;min-height:44px;padding:12px;color:var(--fg);font-size:12px;font-weight:600;letter-spacing:-.015em;border-bottom:1px solid var(--border)}
+.workflow-glimpse-heading img{width:20px;height:20px;flex:none}
+.workflow-glimpse-heading span{min-width:0;overflow-wrap:anywhere}
+.workflow-crop{position:relative;overflow:hidden;margin:12px;aspect-ratio:var(--crop-width)/var(--crop-height);border-radius:6px}
+.workflow-crop img{position:absolute;width:calc(1440 / var(--crop-width) * 100%);max-width:none;height:auto;left:calc(var(--crop-x) / var(--crop-width) * -100%);top:calc(var(--crop-y) / var(--crop-height) * -100%)}
+.workflow-glimpse-caption{margin:0;padding:0 12px 13px;color:var(--muted);font-size:11px;line-height:1.45}
+.workflow-screen{grid-area:1/1;align-self:center;position:relative;width:100%;border-radius:7px;overflow:hidden;border:1px solid var(--border);box-shadow:0 12px 25px -18px var(--fg);opacity:0;transform:translateY(12px);transition:opacity 200ms ease,transform 240ms var(--ease-out);pointer-events:none}
+.workflow-card.is-active .workflow-art::before{opacity:1}
+.workflow-card.is-active .workflow-glimpse{opacity:0;transform:translateY(-8px)}
+.workflow-card.is-active .workflow-screen{opacity:1;transform:none}
+.workflow-screen img{width:100%;height:auto}
+.workflow-card.keyboard-reveal *,.workflow-card.keyboard-reveal *::before,.workflow-card.keyboard-reveal *::after{transition:none!important}
+/* 03–05 — Alternating split chapters, ruled disclosures and intact source screens. */
+.product-story{padding-block:76px}.product-story .hero-split{min-height:540px}.story-copy{min-width:0}.story-copy h2{margin-bottom:20px}.story-copy>.lead{font-size:16px;max-width:43ch}/* Reference disclosure: quiet rows, one description and a compact view action. */
+.story-accordion{margin-top:32px}
+.story-item{position:relative;border-bottom:1px solid var(--border)}
+.story-trigger{display:flex;width:100%;min-height:80px;align-items:center;gap:14px;background:none;border:0;padding:24px 0;text-align:left;font-size:20px;font-weight:550;line-height:1.35;letter-spacing:-.02em;color:var(--muted);transition:color 160ms ease}
+.story-trigger>span{min-width:0;text-wrap:pretty}
+.story-trigger .story-icon{width:25px;height:25px;flex:0 0 25px}
+.story-item.is-active .story-trigger{color:var(--fg);padding-bottom:16px}
+.story-trigger:active{color:var(--fg)}
+.story-trigger:focus-visible{outline-offset:3px;border-radius:4px}
+.story-detail{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:22px;padding:0 0 28px}
+.story-detail p{min-width:0;font-size:16px;line-height:1.65;color:var(--muted);max-width:43ch;margin:0}
+.story-detail .story-open-view{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);transition:background 160ms ease,color 160ms ease,border-color 160ms ease}
+.story-open-view svg{width:19px;height:19px}
+.story-open-view:active{background:var(--accent-soft)}
+.story-progress{position:absolute;height:2px;bottom:-1px;left:0;width:14%;max-width:72px;min-width:48px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--ease-out)}
+.story-item.is-active .story-progress{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){.story-item .story-trigger:hover{color:var(--fg)}.story-detail .story-open-view:hover{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--border));text-decoration:none}}
+
+.story-visual{position:relative;min-width:0;min-height:510px;display:grid;align-items:center;padding:35px 26px 25px;border-radius:32px;isolation:isolate;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 82%,var(--surface)),color-mix(in srgb,var(--accent) 17%,var(--surface)) 48%,var(--accent) 100%)}.visual-focus{background:radial-gradient(ellipse at 50% 48%,var(--surface),transparent 64%),linear-gradient(180deg,color-mix(in srgb,var(--accent) 27%,var(--surface)),var(--accent) 90%)}.visual-intelligence{background:linear-gradient(155deg,var(--fg),var(--accent) 34%,color-mix(in srgb,var(--accent) 25%,var(--surface)) 74%,var(--bg))}.visual-lines{position:absolute;z-index:-1;left:0;right:0;top:44%;height:19%;opacity:.4;background:repeating-linear-gradient(0deg,transparent 0 8px,color-mix(in srgb,var(--surface) 85%,transparent) 9px 10px,transparent 11px 16px)}.visual-focus .visual-lines{height:90%;width:90%;top:5%;left:5%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 29px,color-mix(in srgb,var(--surface) 65%,transparent) 30px 31px,transparent 32px 57px)}.story-panel{min-width:0;position:relative}.story-panel .screen-frame{border:5px solid color-mix(in srgb,var(--surface) 72%,transparent);border-radius:12px}.story-panel figcaption{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:15px;font-size:11px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:10px}.story-panel figcaption .text-button{font-size:11px;white-space:nowrap}.reverse .story-copy{grid-column:2;grid-row:1}.reverse .story-visual{grid-column:1;grid-row:1}
+/* 06 — The reference's app grouping, within one viewport on typical desktops. */
+/* Office OS: one text selector and a single aligned product stage. */
+.integrations{margin:40px 24px 0;padding:48px 0;background:var(--bg);border-radius:32px}
+.integrations .container{width:100%;max-width:1200px}
+.ecosystem-intro{text-align:center;max-width:680px;margin:0 auto 26px}
+.ecosystem-intro .eyebrow{margin-bottom:12px}
+.ecosystem-intro h2{font-size:clamp(32px,3.1vw,40px)}
+.ecosystem-intro .lead{font-size:16px;margin:16px auto 0;max-width:66ch}
+.ecosystem-layout{min-width:0}
+.office-tabs-viewport{overflow-x:auto;padding:6px 6px 0;margin:0 -6px 22px;scroll-padding-inline:12px}
+.office-tabs{display:flex;justify-content:center;gap:clamp(16px,3.2vw,46px);width:max-content;min-width:100%;border-bottom:1px solid var(--border)}
+.office-tab{position:relative;flex:none;min-height:50px;padding:10px 4px 16px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;transition:color 160ms ease}
+.office-tab::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent);opacity:0;transform:scaleX(.7);transition:opacity 160ms ease,transform 160ms var(--ease-out)}
+.office-tab[aria-selected=true]{color:var(--fg)}
+.office-tab[aria-selected=true]::after{opacity:1;transform:scaleX(1)}
+.office-tab:focus-visible{outline-offset:2px;border-radius:3px}
+.office-tab:active{color:var(--accent)}
+.office-figure{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.office-panel{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.6fr);min-height:360px;border-radius:inherit}
+.office-description{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:32px}
+.office-description .office-app-name{margin:0 0 16px;font-size:12px;font-weight:600;color:var(--muted)}
+.office-description h3{font-size:clamp(25px,2.3vw,30px);line-height:1.15;letter-spacing:-.035em;max-width:17ch}
+.office-description p:not(.office-app-name){font-size:15px;line-height:1.6;color:var(--muted);margin:18px 0 0;max-width:31ch}
+.office-description .text-button{font-size:13px;min-height:44px;gap:9px;padding:8px 0;margin-top:22px;text-align:left;white-space:normal}
+.office-screen{grid-column:2;grid-row:1;min-width:0;min-height:0;height:clamp(360px,43svh,440px);display:flex;align-items:center;justify-content:center;padding:26px;border-left:1px solid var(--border);border-radius:0 21px 21px 0;background:radial-gradient(ellipse at 85% 15%,var(--surface),transparent 65%),linear-gradient(140deg,var(--accent-soft),color-mix(in srgb,var(--accent) 18%,var(--surface)))}
+.office-screen img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 12px 30px -14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.crm-context{width:100%;max-width:410px;padding:30px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.crm-context .eyebrow{font-size:10px;margin-bottom:14px}
+.crm-context h3{font-size:30px;line-height:1.15}
+.crm-context p:not(.eyebrow){font-size:14px;color:var(--muted)}
+.office-family{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding-top:16px}
+@media(hover:hover) and (pointer:fine){.office-tab:hover{color:var(--accent)}.office-tab:not([aria-selected=true]):hover::after{opacity:.25;transform:scaleX(1)}}
+/* Keep a typical desktop section within one screen, without clipping short windows. */
+@media(min-width:1024px) and (min-height:740px){.integrations{padding-block:30px}.ecosystem-intro{margin-bottom:20px}.office-tabs-viewport{margin-bottom:18px}.ecosystem-intro h2{font-size:36px}.ecosystem-intro .lead{font-size:15px}.office-screen{height:clamp(340px,42svh,420px)}.office-panel{min-height:340px}}
+@media(min-width:1600px){.integrations{max-width:1600px;margin-inline:auto}}
+@media(max-width:1100px){.office-description{padding:26px}.office-panel{grid-template-columns:minmax(240px,.8fr) minmax(0,1.45fr)}.office-screen{padding:22px}.office-tabs{gap:26px}}
+/* Tablet and phone: copy above the full UI, horizontally scrollable app names. */
+@media(max-width:920px){.office-panel{grid-template-columns:minmax(0,1fr);min-height:0}.office-description{grid-column:1;grid-row:1;padding:26px 28px;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}.office-description .office-app-name{grid-column:1/-1;margin-bottom:10px}.office-description h3{max-width:26ch;font-size:28px}.office-description p:not(.office-app-name){grid-column:1;max-width:52ch;margin-top:12px}.office-description .text-button{grid-column:2;grid-row:2/4;margin:0}.office-screen{grid-column:1;grid-row:2;height:auto;aspect-ratio:1440/1024;border-left:0;border-top:1px solid var(--border);border-radius:0 0 21px 21px;padding:24px}.office-tabs{gap:28px}.office-screen img{max-height:100%}.office-screen:has(.crm-context){aspect-ratio:auto}}
+@media(max-width:760px){.integrations{margin:30px 12px 0;padding-block:36px;border-radius:24px}.integrations .container{padding-inline:18px}.ecosystem-intro{margin-bottom:18px}.ecosystem-intro .lead{font-size:15px}.office-tabs-viewport{margin-bottom:18px}.office-tabs{justify-content:flex-start;gap:24px}.office-tab{font-size:14px;min-height:48px;padding-bottom:14px}.office-description{display:flex;padding:24px}.office-description h3{font-size:26px;max-width:23ch}.office-description p:not(.office-app-name){font-size:14px;margin-top:14px}.office-description .text-button{margin-top:14px}.office-screen{padding:14px}.office-screen img{border-radius:5px}.crm-context{padding:20px}.crm-context h3{font-size:24px}.crm-context p:not(.eyebrow){font-size:13px}.office-family{font-size:10px;gap:8px}}
+@media(forced-colors:active){.office-tab{border:0}.office-tab[aria-selected=true]::after{background:Highlight;forced-color-adjust:none}.office-screen{background:Canvas}}
+
+/* 07 — Centered closing promise, with no repeated logo. */
+.pagefoot{padding:40px 0 0;border-top:1px solid var(--border)}.footer-top{display:flex;gap:60px;justify-content:space-between}.footer-top h3{font-size:20px}.footer-top p{font-size:13px;color:var(--muted);max-width:46ch}.footer-watch{border:0;background:none;padding:0;min-height:44px;font-size:14px}.footer-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font-size:12px;color:var(--muted)}.footer-bottom{max-width:1200px;margin:36px auto 0;padding:22px 0;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+/* Existing native image and video dialogs. */
+body.modal-open{overflow:hidden}dialog{border:1px solid var(--border);border-radius:18px;padding:0;background:var(--surface);color:var(--fg);width:min(94vw,1480px);max-width:none;max-height:92dvh;box-shadow:0 30px 100px color-mix(in srgb,var(--fg) 30%,transparent)}dialog::backdrop{background:color-mix(in srgb,var(--fg) 70%,transparent)}.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 20px;border-bottom:1px solid var(--border)}.dialog-top h2{font-size:16px;letter-spacing:-.015em}.dialog-actions{display:flex;gap:20px;align-items:center}.icon-button{width:44px;height:44px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--border);border-radius:9px}.icon-button svg{width:20px;height:20px}.dialog-body{overflow:auto;max-height:calc(92dvh - 74px);padding:15px;background:var(--bg)}.dialog-body img{width:auto;height:auto;max-width:100%;max-height:calc(92dvh - 110px);margin:auto;object-fit:contain}.dialog-body.native img{max-width:none;max-height:none;width:1440px}.dialog-body.native{display:block}#walkthrough{width:min(94vw,1100px)}#walkthrough video{display:block;width:100%;max-height:calc(92dvh - 80px);background:var(--fg)}.video-error{padding:12px 20px;font-size:14px}.video-error a{text-decoration:underline}
+@media(hover:hover) and (pointer:fine){.topnav nav a:hover,.footer-links a:hover,.text-button:hover{color:var(--accent)}.text-button:hover{text-decoration:underline;text-underline-offset:4px}.btn-primary:hover{background:color-mix(in srgb,var(--fg) 80%,var(--accent))}.btn-secondary:hover{background:var(--bg)}.hero .btn-primary:hover{background:var(--accent-soft)}.hero .btn-secondary:hover{background:color-mix(in srgb,var(--surface) 12%,transparent)}.hero-tab:hover{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--fg)}.hero-tab[aria-selected=true]:hover{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:var(--accent)}.carousel-arrow:hover{background:color-mix(in srgb,var(--surface) 16%,transparent)}.workflow-trigger:hover .workflow-heading,.story-trigger:hover{color:var(--accent)}.icon-button:hover{background:var(--accent-soft)}.rotation-button:hover,.text-link:hover{text-decoration:underline}}
+/* Responsive reflow: edge reveal on desktop; complete direct screens on touch/tablet/mobile. */
+
+@media(min-width:1600px){.hero{max-width:1720px;margin-inline:auto}.hero-stage{max-width:1240px}}
+@media(max-width:1100px){.workflow-grid,.workflow-grid[data-active]{grid-template-columns:1fr 1fr;gap:16px}.workflow-card{min-height:420px}.workflow-card::after{display:none}:root{--gutter:30px}.topnav-inner{gap:24px}.topnav nav{gap:20px}.hero{padding:72px 0 0}.hero-stage{padding:32px 32px 12px}.hero-panel{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;min-height:400px;padding:32px 30px 50px}.hero-card-copy h2{font-size:30px}.hero-card-copy>p:not(.product-label){font-size:16px;margin:20px 0 24px}.hero-split{gap:42px}.story-visual{padding:25px 18px;min-height:450px}.workflow-card{padding-inline:18px}.workflow-art{margin-inline:-18px}.workflow-heading{font-size:22px}.footer-bottom{margin-inline:30px}}
+@media(max-width:920px){.hero-split{grid-template-columns:1fr;gap:32px}.reverse .story-copy,.reverse .story-visual{grid-column:auto;grid-row:auto}.story-copy{max-width:660px;width:100%}.story-visual{min-height:0;padding:40px 30px}.product-story{padding-block:52px}.story-panel{max-width:720px;margin:auto;width:100%}.workflow{padding-top:65px}.workflow>.container{margin-inline:24px;padding-block:40px}.workflow-grid,.workflow-grid[data-active]{grid-template-columns:1fr 1fr;gap:16px}.workflow-card{min-height:360px}.workflow-card::after{display:none}.workflow-summary{min-height:42px}.workflow-art{min-height:200px}.footer-top{gap:35px}.hero-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "screen";min-height:0;gap:28px;padding:32px 32px 58px}.hero-card-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}.hero-card-copy .product-label{grid-column:1/-1;margin-bottom:12px}.hero-card-copy>p:not(.product-label){margin:0}.hero-card-copy .text-link{grid-column:2;justify-self:start}.hero-card-copy h2{grid-column:1;grid-row:2/4}.hero-card-visual{width:100%;max-width:720px;margin:auto}.hero-card-copy .text-link{margin-top:20px}}
+@media(max-width:760px){.workflow-grid,.workflow-grid[data-active]{grid-template-columns:1fr}.workflow-card{min-height:0}.workflow-summary{min-height:0}.workflow-art{min-height:240px}.workflow-glimpse{max-width:320px}:root{--gutter:22px}.topnav-inner{height:68px;gap:14px}.logo{font-size:22px}.logo img{width:28px;height:28px}.nav-cta{margin-left:auto;min-height:44px;padding:11px 13px;font-size:12px}.menu-button{display:grid;flex:none}.topnav nav{display:none;position:absolute;inset:68px 12px auto;margin:0;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 15px 35px -20px var(--fg)}.topnav nav.is-open{display:grid;gap:4px}.topnav nav a{padding-inline:10px;font-size:15px}.hero{margin:0 12px;padding:56px 0 0}.hero-center{padding-inline:10px}.hero-center .eyebrow{font-size:9px}.hero h1{font-size:clamp(34px,6.5vw,48px)}.hero .lead{font-size:16px;max-width:40ch;margin-bottom:25px}.hero-stage{margin-top:36px;padding:24px 16px 10px;border-radius:26px}.hero-selector{gap:5px}.hero-tablist{gap:8px}.hero-tab{padding:9px;width:50px;height:50px;border-radius:17px}.hero-tab span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.hero-tab svg{width:23px;height:23px}.carousel-arrow{width:44px}.hero-window{border-radius:22px}.hero-panel{min-height:0;gap:24px;padding:28px 22px 54px}.hero-card-copy{display:block}.hero-card-copy h2{font-size:32px;max-width:19ch}.hero-card-copy>p:not(.product-label){font-size:16px;margin:18px 0 20px}.hero-card-copy .product-label{font-size:14px;margin-bottom:22px}.hero-card-copy .text-link{font-size:15px;margin-top:0}.hero-card-visual{padding:12px;border-radius:15px}.hero-card-visual figcaption{margin:0;bottom:-42px}.hero-card-visual .text-button{font-size:11px}.carousel-bottom{gap:10px}.carousel-track{width:65px}.workflow>.container{margin-inline:12px;padding-inline:20px;border-radius:24px}.section-heading{margin-bottom:30px}.section-heading .lead{font-size:16px}.section-heading h2{font-size:34px}.workflow-card{padding:20px 16px 0}.workflow-heading{font-size:23px}.workflow-number{display:none}.workflow-summary{font-size:13px;min-height:60px}.workflow-art{margin-inline:-16px;padding:20px 12px}.workflow-detail ul{font-size:11px}.workflow-grid{gap:12px}.story-copy h2{font-size:36px}.story-copy>.lead{font-size:16px}.story-accordion{margin-top:20px}.story-trigger{min-height:72px;padding-block:21px;font-size:18px;gap:12px}.story-trigger .story-icon{width:23px;height:23px;flex-basis:23px}.story-detail{gap:16px;padding-bottom:24px}.story-detail p{font-size:15px;line-height:1.6}.story-visual{padding:30px 18px 20px;border-radius:24px}.story-panel figcaption>span{display:none}.story-panel figcaption{justify-content:flex-end;background:transparent;border:0;margin:8px 0 0;padding:0}.story-panel figcaption .text-button{background:var(--surface);padding:8px 12px;border-radius:8px}.footer-top{display:grid;gap:18px}.footer-bottom{margin-inline:22px;flex-wrap:wrap}.footer-links{gap:17px}.dialog-top{padding:10px 12px;gap:8px}.dialog-top h2{font-size:13px;max-width:58%}.dialog-actions{gap:8px}.dialog-actions .text-button{font-size:11px}.dialog-body{padding:8px}.dialog-body.native img{width:1440px}}
+@media(max-width:430px){.hero-cta{display:grid;gap:10px}.hero-cta .btn{min-width:220px}.hero h1 br{display:none}.hero-stage{padding-inline:12px}.hero-panel{padding:24px 18px 52px}.hero-card-copy h2{font-size:30px}.hero-tablist{gap:7px}.hero-tab{width:48px;height:48px;padding:8px}.hero-selector{gap:0}.carousel-bottom{gap:8px}.carousel-track{width:36px}.workflow-grid,.workflow-grid[data-active]{grid-template-columns:1fr}.workflow-card{min-height:0;padding:23px 22px 0}.workflow-heading{font-size:25px}.workflow-summary{min-height:0;max-width:35ch}.workflow-art{margin:16px -22px 0;min-height:190px;padding:25px 30px}.workflow-card:not(.is-active) .workflow-art{min-height:190px}.workflow-number{display:block}.product-story{padding-block:42px}.story-panel .screen-frame{border-width:3px}}
+.keyboard-selection *{transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.workflow-screen,.workflow-glimpse,.hero-screen{transform:none!important}.hero-window{transform:none!important}.carousel-track{display:none}}
+@media(prefers-reduced-transparency:reduce){.topnav{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){*{scrollbar-color:auto}.hero,.story-visual{background:Canvas;color:CanvasText}.btn,.hero-tab{border:1px solid ButtonText}.hero-atmosphere,.hero-stage::before{display:none}.hero-card-visual{background:Canvas}.story-progress{background:Highlight}}
+
+/* Restored pre-recording split CTA; shared typography/actions scoped to this section. */
+.closing{font-size:15px;line-height:1.5;--fg:var(--page-fg,oklch(20% .025 255));--muted:var(--page-muted,oklch(48% .012 255))}
+.closing h2,.closing h3{font-weight:600;letter-spacing:-.04em;line-height:1.12}
+.closing .eyebrow{text-transform:none;letter-spacing:0;margin:0 0 17px}
+.closing .lead{line-height:1.5}
+.closing .btn{gap:8px;border-radius:999px;min-height:44px;padding:11px 20px;font-size:13px;font-weight:400;line-height:1.2;transition:transform 160ms var(--ease-out),background 160ms ease,border-color 160ms ease}
+.closing .text-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 0;background:transparent;border:0;color:inherit;white-space:nowrap}
+.closing{padding:66px 14px 0}
+.closing-layout{display:grid;grid-template-columns:.85fr 2.45fr;gap:12px;min-height:350px}
+.closing-aside{display:flex;flex-direction:column;align-items:flex-start;padding:27px 24px;border-radius:24px;background:var(--fg);color:var(--surface)}
+.closing-aside .eyebrow{color:var(--surface);font-family:var(--font-display);font-size:17px}
+.closing-aside h3{color:color-mix(in srgb,var(--accent) 38%,var(--surface));font-size:35px;max-width:12ch}
+.closing-aside p:last-of-type{margin-top:auto;max-width:24ch;color:color-mix(in srgb,var(--surface) 73%,var(--fg));font-size:12px}
+.closing-aside .text-button{align-self:flex-end;font-size:28px;width:44px;justify-content:center}
+.closing-panel{container-type:inline-size;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;border-radius:24px;padding:26px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 65%,var(--surface)),var(--accent) 55%,color-mix(in srgb,var(--accent) 65%,var(--fg)));color:var(--surface)}
+.closing-panel::before{content:'';position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,color-mix(in srgb,var(--surface) 19%,transparent) 28px,transparent 44px),radial-gradient(ellipse at 75% 10%,color-mix(in srgb,var(--surface) 65%,transparent),transparent 70%);opacity:.8}
+.closing-panel .eyebrow{font-family:var(--font-display);font-size:17px;color:var(--surface);margin-bottom:12px}
+.closing-panel h2{font-size:clamp(36px,3.8vw,56px);max-width:22ch}
+.closing-panel .lead{font-size:13px;color:var(--surface);max-width:38ch;margin:16px 0 25px}
+.closing-bottom{margin-top:auto;display:flex;width:100%;align-items:flex-end;justify-content:space-between;gap:18px}
+.closing-bottom .btn{background:var(--fg);color:var(--surface);border-color:var(--fg);flex-shrink:0}
+.closing-word{font-family:var(--font-display);font-size:clamp(64px,9.3vw,136px);line-height:.86;letter-spacing:-.05em;white-space:nowrap}
+@media(max-width:1100px){
+.closing-word{font-size:8.8vw}
+.closing-bottom{gap:12px}
+.closing-panel h2{font-size:42px}
+}
+@media(max-width:920px){
+.closing-layout{grid-template-columns:.8fr 1.7fr}
+.closing-bottom{align-items:flex-start;flex-direction:column-reverse;gap:25px}
+.closing-word{font-size:10vw}
+.closing-panel h2{font-size:38px}
+}
+@media(max-width:760px){
+.closing{padding:48px 10px 0}
+.closing-layout{grid-template-columns:1fr;gap:10px}
+.closing-aside{padding:24px;min-height:210px;display:grid;grid-template-columns:1fr auto}
+.closing-aside .eyebrow,.closing-aside h3{grid-column:1/3}
+.closing-aside h3{max-width:22ch;font-size:34px}
+.closing-aside p:last-of-type{margin:22px 0 0;max-width:29ch}
+.closing-aside .text-button{grid-column:2;grid-row:3;margin-top:auto}
+.closing-panel{padding:25px;min-height:340px}
+.closing-panel h2{font-size:40px}
+.closing-bottom{gap:20px}
+.closing-word{font-size:clamp(65px,13vw,99px)}
+}
+@media(max-width:580px){
+.closing-panel h2{font-size:36px}
+.closing-word{font-size:clamp(42px,19cqw,76px)}
+}
+.closing-aside{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--fg)}
+.closing-aside .eyebrow,.closing-aside h3{color:var(--accent)}
+.closing-aside p:last-of-type{color:var(--muted)}
+.closing-panel{background:linear-gradient(115deg,var(--accent),color-mix(in srgb,var(--accent) 74%,var(--fg)));min-width:0}
+.closing-panel::before{background:repeating-linear-gradient(90deg,transparent 0 18px,color-mix(in srgb,var(--surface) 10%,transparent) 28px,transparent 44px);opacity:.65}
+.closing-bottom{flex-wrap:wrap;align-items:center;gap:25px;margin-top:20px}
+.closing-bottom .btn{background:var(--surface);color:var(--accent);border-color:var(--surface)}
+.closing-word{font-size:clamp(42px,11cqw,94px);line-height:1.05;max-width:100%;white-space:normal}
+@media(max-width:760px){
+.closing-bottom{flex-direction:column;align-items:flex-start}
+.closing-word{font-size:clamp(38px,12cqw,70px)}
+}
+@media(max-width:600px){
+.closing-panel{padding:24px}
+.closing-word{font-size:clamp(37px,13cqw,60px)}
+}
+.closing-aside h3{font-size:27px;line-height:1.2;letter-spacing:-.03em}
+.closing-panel h2{font-size:clamp(30px,3.2vw,45px)}
+.closing-word{font-size:clamp(32px,6.5cqw,58px);font-weight:600;letter-spacing:-.045em}
+.closing-aside .eyebrow,.closing-panel .eyebrow{font-size:13px;font-weight:500}
+@media(max-width:760px){
+.closing-aside h3{font-size:25px}
+.closing-panel h2{font-size:32px}
+.closing-word{font-size:36px}
+}
+.closing-layout{max-width:1196px;margin-inline:auto}
+/* Requested page palette editor. Neutral controls remain readable for any palette. */
+.palette-editor{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;color:var(--picker-ink);font-family:var(--font-body);font-size:14px;line-height:1.5}
+.palette-editor :focus-visible{outline:2px solid var(--picker-focus);outline-offset:3px}
+.palette-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 15px;border:1px solid var(--picker-line);border-radius:999px;background:var(--picker-bg);color:var(--picker-ink);box-shadow:0 4px 20px var(--picker-shadow-soft);font-size:13px;font-weight:550;transition:transform 120ms var(--ease-out)}
+.palette-toggle:active,.palette-reset:active,.palette-close:active{transform:scale(.97)}
+.palette-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--picker-swatch-line);background:var(--accent);box-shadow:inset 0 0 0 2px var(--picker-swatch-light)}
+.palette-panel{position:absolute;right:0;bottom:56px;width:min(334px,calc(100vw - 36px));max-height:calc(100dvh - 110px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:20px;background:var(--picker-bg);border:1px solid var(--picker-line);border-radius:18px;box-shadow:0 12px 40px var(--picker-shadow)}
+.palette-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.palette-heading h2{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.025em;color:var(--picker-ink)}
+.palette-close{display:grid;place-items:center;width:44px;height:44px;flex:none;margin:-10px -10px -10px 0;padding:12px;background:transparent;color:var(--picker-muted);border:0;border-radius:10px}
+.palette-close svg{width:18px;height:18px}
+.palette-intro{font-size:12px;line-height:1.5;color:var(--picker-caption);margin:8px 0 14px}
+.palette-row{display:grid;grid-template-columns:minmax(0,1fr) 44px 88px;align-items:center;gap:9px;padding:10px 0;border-top:1px solid var(--picker-rule)}
+.palette-row>label{font-size:13px;font-weight:500;color:var(--picker-text)}
+.palette-color{display:block;width:44px;height:44px;min-width:0;padding:4px;border:1px solid var(--picker-line);border-radius:10px;background:var(--picker-bg);cursor:pointer;touch-action:manipulation}
+.palette-color::-webkit-color-swatch-wrapper{padding:0}
+.palette-color::-webkit-color-swatch{border:0;border-radius:6px}
+.palette-color::-moz-color-swatch{border:0;border-radius:6px}
+.palette-hex{width:100%;height:44px;padding:8px;border:1px solid var(--picker-line);border-radius:9px;background:var(--picker-field);color:var(--picker-text);font:12px var(--font-mono);text-transform:uppercase}
+.palette-hex[aria-invalid=true]{border-color:var(--picker-error);outline-color:var(--picker-error)}
+.palette-error{grid-column:1/-1;margin:0;font-size:12px;color:var(--picker-error)}
+.palette-more{border-top:1px solid var(--picker-rule)}
+.palette-more summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:12px;font-weight:500;list-style:none;color:var(--picker-muted)}
+.palette-more summary::-webkit-details-marker{display:none}
+.palette-more summary::after{content:'+';font-size:18px;font-weight:400}
+.palette-more[open] summary::after{content:'−'}
+.palette-actions{border-top:1px solid var(--picker-rule);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.palette-status{color:var(--picker-caption);font-size:11px;margin:0;max-width:150px}
+.palette-reset{min-height:44px;padding:9px 12px;border:1px solid var(--picker-line);border-radius:9px;background:var(--picker-bg);color:var(--picker-text);font-size:12px;white-space:nowrap}
+@media(hover:hover) and (pointer:fine){.palette-toggle:hover,.palette-close:hover,.palette-reset:hover{background:var(--picker-hover)}}
+@media(max-width:430px){.palette-editor{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.palette-panel{width:min(334px,calc(100vw - 24px));padding:18px}}
+@media print{.palette-editor{display:none!important}}
+/* Main UI: 70% in view at rest; hover, focus or tap reveals the whole screen. */
+.hero-peek{position:relative;z-index:2;width:min(1120px,calc(100% - 48px));margin:52px auto 0;container-type:inline-size}
+.hero-peek-toggle{display:block;width:100%;padding:0;border:0;background:transparent;border-radius:18px;cursor:pointer}
+.hero-peek-clip{display:block;position:relative;overflow:hidden;height:43.75cqw;border-radius:18px 18px 0 0;box-shadow:0 -1px 0 color-mix(in srgb,var(--surface) 45%,transparent),0 24px 60px -30px color-mix(in srgb,var(--fg) 65%,transparent);transition:height 700ms cubic-bezier(.22,1,.36,1),transform 700ms cubic-bezier(.22,1,.36,1),border-radius 700ms ease}
+.hero-peek-clip img{display:block;width:100%;height:auto}
+.hero-peek-clip::after{content:'';position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--accent) 72%,var(--fg)));opacity:.75;pointer-events:none;transition:opacity 400ms ease}
+.hero-peek-toggle:focus-visible{outline:2px solid var(--surface);outline-offset:6px}
+.hero-peek-toggle:focus-visible .hero-peek-clip,.hero-peek.is-open .hero-peek-clip{height:62.5cqw;border-radius:18px;transform:translateY(-10px)}
+.hero-peek-toggle:focus-visible .hero-peek-clip::after,.hero-peek.is-open .hero-peek-clip::after{opacity:0}
+@media(hover:hover) and (pointer:fine){.hero-peek:hover .hero-peek-clip{height:62.5cqw;border-radius:18px;transform:translateY(-10px)}.hero-peek:hover .hero-peek-clip::after{opacity:0}}
+@media(max-width:760px){.hero-peek{width:calc(100% - 24px);margin-top:36px}.hero-peek-toggle,.hero-peek-clip{border-radius:10px}.hero-peek-clip{border-radius:10px 10px 0 0}}
+.hero-peek{padding-bottom:72px}
+@media(max-width:760px){.hero-peek{padding-bottom:36px}}
+@media(forced-colors:active){.hero-peek-clip::after{display:none}}
+/* Response chapter */
+.visual-respond{background:linear-gradient(200deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),color-mix(in srgb,var(--accent) 55%,var(--surface)) 45%,var(--accent))}
+/* Phone app: selected screen in the centre, neighbours either side. */
+.mobile-app{padding-block:100px 60px}
+.mobile-app .container{width:100%;max-width:1200px}
+.phone-stage{--phone:272px;--near:280px;--far:520px;position:relative;height:calc(var(--phone)*2.164 + 92px);overflow:hidden;border-radius:32px;touch-action:pan-y;background:radial-gradient(ellipse 62% 70% at 50% 52%,var(--surface),color-mix(in srgb,var(--surface) 55%,transparent) 48%,transparent 78%),linear-gradient(180deg,color-mix(in srgb,var(--accent) 76%,var(--fg)),color-mix(in srgb,var(--accent) 62%,var(--surface)) 50%,color-mix(in srgb,var(--accent) 76%,var(--fg)))}
+.phone{--x:0px;--s:1;position:absolute;left:50%;top:50%;width:var(--phone);padding:8px;border-radius:42px;background:var(--fg);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--fg) 75%,transparent);transform:translate(calc(-50% + var(--x)),-50%) scale(var(--s));transition:transform 520ms var(--ease-out),opacity 260ms ease;cursor:pointer}
+.phone img{display:block;width:100%;height:auto;border-radius:34px;user-select:none}
+.phone[data-offset="0"]{z-index:3;cursor:default}
+.phone[data-offset="1"]{--x:var(--near);--s:.86;z-index:2}
+.phone[data-offset="-1"]{--x:calc(var(--near)*-1);--s:.86;z-index:2}
+.phone[data-offset="2"]{--x:var(--far);--s:.74;z-index:1}
+.phone[data-offset="-2"]{--x:calc(var(--far)*-1);--s:.74;z-index:1}
+.phone[data-offset="3"]{--s:.6;z-index:0;opacity:0;pointer-events:none}
+.phone-captions{min-height:112px;margin-top:28px;text-align:center}
+.phone-caption h3{font-size:clamp(23px,2.3vw,28px);line-height:1.2;letter-spacing:-.035em}
+.phone-caption p{margin:10px auto 0;max-width:52ch;font-size:16px;line-height:1.55;color:var(--muted)}
+@media(hover:hover) and (pointer:fine){.phone[data-offset="1"]:hover,.phone[data-offset="-1"]:hover{--s:.89}}
+@media(max-width:760px){.mobile-app{padding-block:64px 36px}.mobile-app .container{padding-inline:18px}.phone-stage{--phone:min(244px,64vw);--near:calc(var(--phone)*1.02);--far:calc(var(--phone)*1.9);height:calc(var(--phone)*2.164 + 56px);border-radius:24px}.phone{padding:7px;border-radius:38px}.phone img{border-radius:31px}.phone-captions{min-height:138px;margin-top:22px}.phone-caption p{font-size:15px}}
+@media(forced-colors:active){.phone-stage{background:Canvas}.phone{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<!-- Portfolio copy only: return to the project page. -->
+<style>a.portfolio-return{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.2);font:500 13px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0;text-decoration:none}a.portfolio-return:hover{background:#2b2b2b}a.portfolio-return:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(max-width:600px){a.portfolio-return{left:14px;width:44px;padding:0;justify-content:center}a.portfolio-return span{display:none}}@media print{a.portfolio-return{display:none}}</style>
+<a class="portfolio-return" aria-label="Back to project" href="../../office-os-websites.html#chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Back to project</span></a>
+
+<a class="skip-link" href="#content">Skip to content</a><div class="site-shell">
+<header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a href="#home" class="logo" aria-label="GSC Chat home"><img src="assets/chat-pf/pf-logo.svg" alt="" width="31" height="30">GSC Chat</a>
+      <nav id="main-nav" aria-label="Main navigation"><a href="#conversations">Overview</a><a href="#focus">Focus Mode</a><a href="#intelligence">Intelligence</a><a href="#office-os">Office OS</a><a href="#mobile">Mobile</a></nav>
+      <a class="btn btn-primary nav-cta" href="#conversations">Explore GSC Chat</a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <div class="page-progress" aria-hidden="true"></div>
+  </header>
+<main id="content">
+<!-- Seed layout 1: centered hero, with the recording's product carousel. -->
+<section class="section hero" id="home" data-od-id="hero">
+ 
+ <div class="hero-center"><p class="eyebrow">GSC Chat · Growth Supercharge Office OS</p><h1>Your team’s conversations.<br>Connected to the work.</h1><p class="lead">Team conversations, collaboration, focus, and connected Office OS workflows. Together in one workspace.</p><div class="hero-cta"><a class="btn btn-primary" href="#conversations">Explore GSC Chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="btn btn-secondary" type="button" data-video><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 3 21V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7Z"/><path d="M7 8h10M7 12h6"/></svg>See how it works</button></div></div>
+ <div class="hero-peek" data-od-id="hero-main-ui">
+  <button type="button" class="hero-peek-toggle" aria-expanded="false" aria-label="Show the full GSC Chat main screen">
+   <span class="hero-peek-clip"><img src="assets/chat-pf/conversations.png" width="1440" height="900" alt="GSC Chat main screen: sidebar, Town Square channel and message composer"></span>
+  </button>
+ </div>
+</section>
+<!-- Seed feature layout adapted to the four-step connected sequence. -->
+<section class="section workflow" id="connected-work" data-od-id="problem"><div class="container"><div class="section-heading"><p class="eyebrow">From conversation to connected work</p><h2>Good conversations<br>shouldn’t become lost work.</h2><p class="lead">The file, the decision, and the next step.<br>Keep them connected as the conversation moves on.</p><a class="btn btn-primary" href="#conversations">Explore the workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="workflow-grid" data-active="0"><article class="workflow-card is-active"><button class="workflow-trigger" type="button" aria-expanded="true" aria-controls="workflow-detail-0"><span class="workflow-heading"><span>Talk</span><span class="workflow-number num">01</span></span><span class="workflow-summary">Bring the right people into the conversation.</span></button><div id="workflow-detail-0" class="workflow-detail" ><ul><li>Channels for your teams</li><li>Direct messages when you need them</li></ul><button type="button" class="text-button" data-enlarge="conversations" data-title="Team conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Explore this step</button></div><div class="workflow-art" aria-hidden="true"><div class="workflow-glimpse"><div class="workflow-glimpse-heading"><img src="assets/chat-pf/pf-logo.svg" width="20" height="20" alt="" loading="lazy"><span>Town Square</span></div><div class="workflow-crop" style="--crop-x:348;--crop-y:427;--crop-width:430;--crop-height:196"><img src="assets/chat-pf/conversations.png" width="1440" height="900" alt="" loading="lazy"></div><p class="workflow-glimpse-caption">Messages and voice notes, together.</p></div><div class="workflow-screen"><img src="assets/chat-pf/conversations.png" width="1440" height="900" alt="" loading="lazy"></div></div></article><article class="workflow-card "><button class="workflow-trigger" type="button" aria-expanded="false" aria-controls="workflow-detail-1"><span class="workflow-heading"><span>Share</span><span class="workflow-number num">02</span></span><span class="workflow-summary">Keep the file and its context together.</span></button><div id="workflow-detail-1" class="workflow-detail" hidden><ul><li>Files beside the discussion</li><li>A shared canvas for the next step</li></ul><button type="button" class="text-button" data-enlarge="canvas-preview" data-title="Shared files and canvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Explore this step</button></div><div class="workflow-art" aria-hidden="true"><div class="workflow-glimpse"><div class="workflow-glimpse-heading"><img src="assets/chat-pf/pf-logo.svg" width="20" height="20" alt="" loading="lazy"><span>Shared canvas</span></div><div class="workflow-crop" style="--crop-x:833;--crop-y:221;--crop-width:550;--crop-height:248"><img src="assets/chat-pf/canvas-preview.png" width="1440" height="900" alt="" loading="lazy"></div><p class="workflow-glimpse-caption">The shared document stays in context.</p></div><div class="workflow-screen"><img src="assets/chat-pf/canvas-preview.png" width="1440" height="900" alt="" loading="lazy"></div></div></article><article class="workflow-card "><button class="workflow-trigger" type="button" aria-expanded="false" aria-controls="workflow-detail-2"><span class="workflow-heading"><span>Focus</span><span class="workflow-number num">03</span></span><span class="workflow-summary">Give important work your full attention.</span></button><div id="workflow-detail-2" class="workflow-detail" hidden><ul><li>Default or personalized modes</li><li>Control who and what can interrupt</li></ul><button type="button" class="text-button" data-enlarge="focus" data-title="Focus Mode settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Explore this step</button></div><div class="workflow-art" aria-hidden="true"><div class="workflow-glimpse"><div class="workflow-glimpse-heading"><img src="assets/chat-pf/pf-logo.svg" width="20" height="20" alt="" loading="lazy"><span>Focus mode</span></div><div class="workflow-crop" style="--crop-x:460;--crop-y:268;--crop-width:520;--crop-height:304"><img src="assets/chat-pf/focus.png" width="1440" height="900" alt="" loading="lazy"></div><p class="workflow-glimpse-caption">Your duration. Your notification preferences.</p></div><div class="workflow-screen"><img src="assets/chat-pf/focus.png" width="1440" height="900" alt="" loading="lazy"></div></div></article><article class="workflow-card "><button class="workflow-trigger" type="button" aria-expanded="false" aria-controls="workflow-detail-3"><span class="workflow-heading"><span>Move forward</span><span class="workflow-number num">04</span></span><span class="workflow-summary">Carry the discussion into connected work.</span></button><div id="workflow-detail-3" class="workflow-detail" hidden><ul><li>Revisit meeting decisions</li><li>Keep connected resources close</li></ul><button type="button" class="text-button" data-enlarge="meeting" data-title="Meeting summary and actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Explore this step</button></div><div class="workflow-art" aria-hidden="true"><div class="workflow-glimpse"><div class="workflow-glimpse-heading"><img src="assets/chat-pf/pf-logo.svg" width="20" height="20" alt="" loading="lazy"><span>Meeting decisions</span></div><div class="workflow-crop" style="--crop-x:1031;--crop-y:378;--crop-width:357;--crop-height:184"><img src="assets/chat-pf/meeting.png" width="1440" height="900" alt="" loading="lazy"></div><p class="workflow-glimpse-caption">Decisions linked to their source moments.</p></div><div class="workflow-screen"><img src="assets/chat-pf/meeting.png" width="1440" height="900" alt="" loading="lazy"></div></div></article></div></div></section>
+<!-- Seed split layout: alternating visual and expandable product explanation. -->
+<section class="section product-story " id="conversations" data-od-id="conversations" data-story><div class="container hero-split"><div class="story-copy"><p class="product-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 3 21V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7Z"/><path d="M7 8h10M7 12h6"/></svg>Conversations become work</p><h2>Everything your<br>conversations need.</h2><p class="lead">Channels, direct messages, files, and shared canvases. Keep the next step connected to the conversation.</p><div class="story-accordion"><div class="story-item is-active"><h3><button class="story-trigger" type="button" id="conversations-trigger-0" aria-expanded="true" aria-controls="conversations-detail-0" data-story-index="0"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/></svg><span>Channels & conversations</span></button></h3><div class="story-detail" id="conversations-detail-0" ><p>Bring people together around the work. Keep the whole conversation in one place.</p><button type="button" class="story-open-view" data-enlarge="conversations" data-title="Channels and team conversations" aria-label="View Channels and team conversations full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="conversations-trigger-1" aria-expanded="false" aria-controls="conversations-detail-1" data-story-index="1"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Files & shared context</span></button></h3><div class="story-detail" id="conversations-detail-1" hidden><p>Keep files and the channel canvas alongside the discussion they belong to.</p><button type="button" class="story-open-view" data-enlarge="canvas-preview" data-title="Files and shared context" aria-label="View Files and shared context full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="conversations-trigger-2" aria-expanded="false" aria-controls="conversations-detail-2" data-story-index="2"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M16 3l5 5M10 14l-1 4 4-1 9-9-4-4Z"/></svg><span>A space to build together</span></button></h3><div class="story-detail" id="conversations-detail-2" hidden><p>Write together, leave comments, and keep an activity checklist with the discussion.</p><button type="button" class="story-open-view" data-enlarge="editor" data-title="Shared canvas in GSC Chat" aria-label="View Shared canvas in GSC Chat full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="conversations-trigger-3" aria-expanded="false" aria-controls="conversations-detail-3" data-story-index="3"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/><path d="M7 10h10M7 14h6"/></svg><span>Direct conversations</span></button></h3><div class="story-detail" id="conversations-detail-3" hidden><p>Pick up a direct conversation without leaving the workspace your team shares.</p><button type="button" class="story-open-view" data-enlarge="dm" data-title="Direct messages in GSC Chat" aria-label="View Direct messages in GSC Chat full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div></div></div><div class="story-visual visual-conversations"><div class="visual-lines" aria-hidden="true"></div><figure class="story-panel" data-story-panel="0" role="region" aria-labelledby="conversations-trigger-0" ><div class="screen-frame"><img src="assets/chat-pf/conversations.png" width="1440" height="900" alt="Channels and team conversations" loading="lazy"></div><figcaption><span>Channels & conversations</span><button type="button" class="text-button" data-enlarge="conversations" data-title="Channels and team conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="1" role="region" aria-labelledby="conversations-trigger-1" hidden><div class="screen-frame"><img src="assets/chat-pf/canvas-preview.png" width="1440" height="900" alt="Files and shared context" loading="lazy"></div><figcaption><span>Files & shared context</span><button type="button" class="text-button" data-enlarge="canvas-preview" data-title="Files and shared context"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="2" role="region" aria-labelledby="conversations-trigger-2" hidden><div class="screen-frame"><img src="assets/chat-pf/editor.png" width="1440" height="900" alt="Shared canvas in GSC Chat" loading="lazy"></div><figcaption><span>A space to build together</span><button type="button" class="text-button" data-enlarge="editor" data-title="Shared canvas in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="3" role="region" aria-labelledby="conversations-trigger-3" hidden><div class="screen-frame"><img src="assets/chat-pf/dm.png" width="1440" height="900" alt="Direct messages in GSC Chat" loading="lazy"></div><figcaption><span>Direct conversations</span><button type="button" class="text-button" data-enlarge="dm" data-title="Direct messages in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure></div></div></section><!-- Seed split layout: alternating visual and expandable product explanation. -->
+<section class="section product-story reverse" id="focus" data-od-id="focus" data-story><div class="container hero-split"><div class="story-copy"><p class="product-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6M12 2v3"/></svg>Focus Mode</p><h2>A little less noise.<br>A lot more focus.</h2><p class="lead">Choose a default mode or make it your own. Keep the right people and tools in reach.</p><div class="story-accordion"><div class="story-item is-active"><h3><button class="story-trigger" type="button" id="focus-trigger-0" aria-expanded="true" aria-controls="focus-detail-0" data-story-index="0"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 2v3M12 9v5l3 2"/></svg><span>Default modes. Or your own.</span></button></h3><div class="story-detail" id="focus-detail-0" ><p>Start with Default focus or save a personalized copy. Set a duration and choose the modules you want to keep in view.</p><button type="button" class="story-open-view" data-enlarge="focus" data-title="Focus settings: default mode, Save as copy, duration, modules and direct-message access" aria-label="View Focus settings: default mode, Save as copy, duration, modules and direct-message access full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="focus-trigger-1" aria-expanded="false" aria-controls="focus-detail-1" data-story-index="1"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Choose who can reach you.</span></button></h3><div class="story-detail" id="focus-detail-1" hidden><p>Set direct-message accessibility and allow urgent exceptions. Choose the people and tools that can notify you.</p><button type="button" class="story-open-view" data-enlarge="notifications" data-title="Focus notification settings, allowed people and connected tool exceptions" aria-label="View Focus notification settings, allowed people and connected tool exceptions full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="focus-trigger-2" aria-expanded="false" aria-controls="focus-detail-2" data-story-index="2"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Stay in the flow.</span></button></h3><div class="story-detail" id="focus-detail-2" hidden><p>Your selected mode keeps the session in view. Return to your workspace when you are ready.</p><button type="button" class="story-open-view" data-enlarge="focus-active" data-title="An active focus session in GSC Chat" aria-label="View An active focus session in GSC Chat full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div></div></div><div class="story-visual visual-focus"><div class="visual-lines" aria-hidden="true"></div><figure class="story-panel" data-story-panel="0" role="region" aria-labelledby="focus-trigger-0" ><div class="screen-frame"><img src="assets/chat-pf/focus.png" width="1440" height="900" alt="Focus settings: default mode, Save as copy, duration, modules and direct-message access" loading="lazy"></div><figcaption><span>Default modes. Or your own.</span><button type="button" class="text-button" data-enlarge="focus" data-title="Focus settings: default mode, Save as copy, duration, modules and direct-message access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="1" role="region" aria-labelledby="focus-trigger-1" hidden><div class="screen-frame"><img src="assets/chat-pf/notifications.png" width="1440" height="900" alt="Focus notification settings, allowed people and connected tool exceptions" loading="lazy"></div><figcaption><span>Choose who can reach you.</span><button type="button" class="text-button" data-enlarge="notifications" data-title="Focus notification settings, allowed people and connected tool exceptions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="2" role="region" aria-labelledby="focus-trigger-2" hidden><div class="screen-frame"><img src="assets/chat-pf/focus-active.png" width="1440" height="900" alt="An active focus session in GSC Chat" loading="lazy"></div><figcaption><span>Stay in the flow.</span><button type="button" class="text-button" data-enlarge="focus-active" data-title="An active focus session in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure></div></div></section><!-- Seed split layout: alternating visual and expandable product explanation. -->
+<section class="section product-story " id="intelligence" data-od-id="intelligence" data-story><div class="container hero-split"><div class="story-copy"><p class="product-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z"/></svg>AI with context</p><h2>Find the answer.<br>Keep the evidence.</h2><p class="lead">Catch up on meeting discussions, ask about decisions, and follow answers back to the moments they came from.</p><div class="story-accordion"><div class="story-item is-active"><h3><button class="story-trigger" type="button" id="intelligence-trigger-0" aria-expanded="true" aria-controls="intelligence-detail-0" data-story-index="0"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/><path d="M9.5 8a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 15h.01"/></svg><span>Ask about the discussion.</span></button></h3><div class="story-detail" id="intelligence-detail-0" ><p>What decisions were made in my recent meetings? See an answer with linked sources and clear evidence limits.</p><button type="button" class="story-open-view" data-enlarge="answer" data-title="Meeting Assistant answers with linked sources" aria-label="View Meeting Assistant answers with linked sources full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="intelligence-trigger-1" aria-expanded="false" aria-controls="intelligence-detail-1" data-story-index="1"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/></svg><span>Revisit the meeting context.</span></button></h3><div class="story-detail" id="intelligence-detail-1" hidden><p>Keep the recording, summary, decisions, action items, and transcript together.</p><button type="button" class="story-open-view" data-enlarge="meeting" data-title="Meeting summary and decisions" aria-label="View Meeting summary and decisions full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="intelligence-trigger-2" aria-expanded="false" aria-controls="intelligence-detail-2" data-story-index="2"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Start the day with a brief.</span></button></h3><div class="story-detail" id="intelligence-detail-2" hidden><p>See your tasks, meetings, approvals, and mentions together when you first open GSC Chat each day.</p><button type="button" class="story-open-view" data-enlarge="daily-brief" data-title="Daily brief in GSC Chat" aria-label="View Daily brief in GSC Chat full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div></div></div><div class="story-visual visual-intelligence"><div class="visual-lines" aria-hidden="true"></div><figure class="story-panel" data-story-panel="0" role="region" aria-labelledby="intelligence-trigger-0" ><div class="screen-frame"><img src="assets/chat-pf/answer.png" width="1440" height="900" alt="Meeting Assistant answers with linked sources" loading="lazy"></div><figcaption><span>Ask about the discussion.</span><button type="button" class="text-button" data-enlarge="answer" data-title="Meeting Assistant answers with linked sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="1" role="region" aria-labelledby="intelligence-trigger-1" hidden><div class="screen-frame"><img src="assets/chat-pf/meeting.png" width="1440" height="900" alt="Meeting summary and decisions" loading="lazy"></div><figcaption><span>Revisit the meeting context.</span><button type="button" class="text-button" data-enlarge="meeting" data-title="Meeting summary and decisions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="2" role="region" aria-labelledby="intelligence-trigger-2" hidden><div class="screen-frame"><img src="assets/chat-pf/daily-brief.png" width="1440" height="900" alt="Daily brief in GSC Chat" loading="lazy"></div><figcaption><span>Start the day with a brief.</span><button type="button" class="text-button" data-enlarge="daily-brief" data-title="Daily brief in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure></div></div></section>
+<section class="section product-story reverse" id="respond" data-od-id="respond" data-story><div class="container hero-split"><div class="story-copy"><p class="product-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17 20 6"/></svg>More than messages</p><h2>Ask once.<br>Hear back.</h2><p class="lead">Voice notes, urgent messages, and surveys help your team respond in the same conversation.</p><div class="story-accordion"><div class="story-item is-active"><h3><button class="story-trigger" type="button" id="respond-trigger-0" aria-expanded="true" aria-controls="respond-detail-0" data-story-index="0"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Say it. Read it later.</span></button></h3><div class="story-detail" id="respond-detail-0" ><p>Record a voice note hands-free. Each note can be played back or read as a transcript.</p><button type="button" class="story-open-view" data-enlarge="voice-notes" data-title="Voice notes with a transcript" aria-label="View Voice notes with a transcript full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="respond-trigger-1" aria-expanded="false" aria-controls="respond-detail-1" data-story-index="1"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Know the urgent message landed.</span></button></h3><div class="story-detail" id="respond-detail-1" hidden><p>Mark a message as urgent, ask for an acknowledgement, and see how many people have confirmed.</p><button type="button" class="story-open-view" data-enlarge="urgent-message" data-title="Urgent messages with acknowledgements" aria-label="View Urgent messages with acknowledgements full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="respond-trigger-2" aria-expanded="false" aria-controls="respond-detail-2" data-story-index="2"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><span>Ask the whole team.</span></button></h3><div class="story-detail" id="respond-detail-2" hidden><p>Post a survey in the channel. People answer from the chat and can stay anonymous.</p><button type="button" class="story-open-view" data-enlarge="survey" data-title="A survey posted in a channel" aria-label="View A survey posted in a channel full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div><div class="story-item "><h3><button class="story-trigger" type="button" id="respond-trigger-3" aria-expanded="false" aria-controls="respond-detail-3" data-story-index="3"><svg class="story-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>See what they said.</span></button></h3><div class="story-detail" id="respond-detail-3" hidden><p>Follow responses as they come in, remind people who have not answered, and share the results.</p><button type="button" class="story-open-view" data-enlarge="survey-results" data-title="Survey results" aria-label="View Survey results full screen" title="View full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div><span class="story-progress" aria-hidden="true"></span></div></div></div><div class="story-visual visual-respond"><div class="visual-lines" aria-hidden="true"></div><figure class="story-panel" data-story-panel="0" role="region" aria-labelledby="respond-trigger-0" ><div class="screen-frame"><img src="assets/chat-pf/voice-notes.png" width="1440" height="900" alt="Voice notes with a transcript" loading="lazy"></div><figcaption><span>Say it. Read it later.</span><button type="button" class="text-button" data-enlarge="voice-notes" data-title="Voice notes with a transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="1" role="region" aria-labelledby="respond-trigger-1" hidden><div class="screen-frame"><img src="assets/chat-pf/urgent-message.png" width="1440" height="900" alt="Urgent messages with acknowledgements" loading="lazy"></div><figcaption><span>Know the urgent message landed.</span><button type="button" class="text-button" data-enlarge="urgent-message" data-title="Urgent messages with acknowledgements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="2" role="region" aria-labelledby="respond-trigger-2" hidden><div class="screen-frame"><img src="assets/chat-pf/survey.png" width="1440" height="900" alt="A survey posted in a channel" loading="lazy"></div><figcaption><span>Ask the whole team.</span><button type="button" class="text-button" data-enlarge="survey" data-title="A survey posted in a channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure><figure class="story-panel" data-story-panel="3" role="region" aria-labelledby="respond-trigger-3" hidden><div class="screen-frame"><img src="assets/chat-pf/survey-results.png" width="1440" height="900" alt="Survey results" loading="lazy"></div><figcaption><span>See what they said.</span><button type="button" class="text-button" data-enlarge="survey-results" data-title="Survey results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>View full screen</button></figcaption></figure></div></div></section>
+<section class="section integrations" id="office-os" data-od-id="office-os">
+      <div class="container gallery" data-gallery="office">
+        <div class="ecosystem-intro"><p class="eyebrow">One connected Office OS</p><h2>One workspace.<br>A more connected team.</h2><p class="lead">Office OS bots bring approvals, reviews, tickets, and meeting notes into GSC Chat, so you can act on them in the conversation.</p></div>
+        <div class="ecosystem-layout"><div class="office-tabs-viewport"><div class="office-tabs" role="tablist" aria-label="Explore Office OS" aria-orientation="horizontal">
+            <button type="button" class="office-tab" role="tab" id="tab-office-bots" aria-controls="panel-office-bots" aria-selected="true" tabindex="0">All bots</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-erp" aria-controls="panel-office-erp" aria-selected="false" tabindex="-1">ERP</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-hiring" aria-controls="panel-office-hiring" aria-selected="false" tabindex="-1">Hiring Portal</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-crm" aria-controls="panel-office-crm" aria-selected="false" tabindex="-1">CRM</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-content" aria-controls="panel-office-content" aria-selected="false" tabindex="-1">Content Hub</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-meetings" aria-controls="panel-office-meetings" aria-selected="false" tabindex="-1">Meeting Assistant</button>
+            <button type="button" class="office-tab" role="tab" id="tab-office-calendar" aria-controls="panel-office-calendar" aria-selected="false" tabindex="-1">Calendar</button>
+          </div>
+          </div>
+          <div class="office-figure"><div role="tabpanel" class="office-panel" id="panel-office-bots" aria-labelledby="tab-office-bots" tabindex="0"><div class="office-description"><p class="office-app-name">All bots</p><h3>Every app. One list.</h3><p>See which Office OS apps need you, open the conversation, or mute the ones that can wait.</p><button class="text-button" type="button" data-enlarge="bots-home" data-title="All bots in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bots-home.png" width="1440" height="900" loading="lazy" alt="All bots in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-erp" aria-labelledby="tab-office-erp" tabindex="0" hidden><div class="office-description"><p class="office-app-name">ERP bot</p><h3>Approve it where you read it.</h3><p>Leave and expense requests arrive with the details you need, ready to approve or reject.</p><button class="text-button" type="button" data-enlarge="bot-erp" data-title="ERP in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-erp.png" width="1440" height="900" loading="lazy" alt="ERP in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-hiring" aria-labelledby="tab-office-hiring" tabindex="0" hidden><div class="office-description"><p class="office-app-name">Hiring Portal bot</p><h3>Keep candidates moving.</h3><p>See who is waiting, reply to a candidate, and move them to the next stage from the chat.</p><button class="text-button" type="button" data-enlarge="bot-hiring" data-title="Hiring Portal in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-hiring.png" width="1440" height="900" loading="lazy" alt="Hiring Portal in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-crm" aria-labelledby="tab-office-crm" tabindex="0" hidden><div class="office-description"><p class="office-app-name">CRM bot</p><h3>Pick up the customer’s side.</h3><p>Take a ticket and open the customer’s WhatsApp chat beside the conversation.</p><button class="text-button" type="button" data-enlarge="bot-crm" data-title="CRM in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-crm.png" width="1440" height="900" loading="lazy" alt="CRM in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-content" aria-labelledby="tab-office-content" tabindex="0" hidden><div class="office-description"><p class="office-app-name">Content Hub bot</p><h3>Review without the back-and-forth.</h3><p>See what changed since the last version, then approve it or request changes.</p><button class="text-button" type="button" data-enlarge="bot-content-hub" data-title="Content Hub in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-content-hub.png" width="1440" height="900" loading="lazy" alt="Content Hub in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-meetings" aria-labelledby="tab-office-meetings" tabindex="0" hidden><div class="office-description"><p class="office-app-name">Meeting Assistant bot</p><h3>Carry the meeting forward.</h3><p>Get the summary, decisions, and chapters in chat once the meeting is over.</p><button class="text-button" type="button" data-enlarge="bot-meeting" data-title="Meeting Assistant in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-meeting.png" width="1440" height="900" loading="lazy" alt="Meeting Assistant in the GSC Chat workspace"></div></div>
+          <div role="tabpanel" class="office-panel" id="panel-office-calendar" aria-labelledby="tab-office-calendar" tabindex="0" hidden><div class="office-description"><p class="office-app-name">Calendar bot</p><h3>Know what your day looks like.</h3><p>Start with today’s agenda, join a meeting, and answer invitations with clashes pointed out.</p><button class="text-button" type="button" data-enlarge="bot-calendar" data-title="Calendar in GSC Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> View full screen</button></div><div class="office-screen"><img src="assets/chat-pf/bot-calendar.png" width="1440" height="900" loading="lazy" alt="Calendar in the GSC Chat workspace"></div></div></div>
+        </div>
+      </div>
+    </section>
+<!-- 07, Phone app. The tabs, the side phones and a swipe all select the same screen. -->
+<section class="section mobile-app" id="mobile" data-od-id="mobile-app"><div class="container gallery" data-gallery="phone">
+ <div class="ecosystem-intro"><p class="eyebrow">GSC Chat on your phone</p><h2>Step away from the desk.<br>Stay in the conversation.</h2><p class="lead">The same channels, bots, meetings, and focus settings, designed for a smaller screen.</p></div>
+ <div class="office-tabs-viewport"><div class="office-tabs" role="tablist" aria-label="Explore GSC Chat on your phone" aria-orientation="horizontal"><button type="button" class="office-tab" role="tab" id="tab-phone-messages" aria-controls="panel-phone-messages" aria-selected="true" tabindex="0">Messages</button><button type="button" class="office-tab" role="tab" id="tab-phone-bots" aria-controls="panel-phone-bots" aria-selected="false" tabindex="-1">Bots</button><button type="button" class="office-tab" role="tab" id="tab-phone-voice" aria-controls="panel-phone-voice" aria-selected="false" tabindex="-1">Voice notes</button><button type="button" class="office-tab" role="tab" id="tab-phone-calendar" aria-controls="panel-phone-calendar" aria-selected="false" tabindex="-1">Calendar</button><button type="button" class="office-tab" role="tab" id="tab-phone-tasks" aria-controls="panel-phone-tasks" aria-selected="false" tabindex="-1">Tasks</button><button type="button" class="office-tab" role="tab" id="tab-phone-focus" aria-controls="panel-phone-focus" aria-selected="false" tabindex="-1">Focus Mode</button></div></div>
+ <div class="phone-stage"><div class="phone" data-offset="0"><img src="assets/chat-pf/phone-messages.png" width="780" height="1688" loading="lazy" draggable="false" alt="GSC Chat messages on a phone"></div><div class="phone" data-offset="1" aria-hidden="true"><img src="assets/chat-pf/phone-bots.png" width="780" height="1688" loading="lazy" draggable="false" alt="Office OS bots on a phone"></div><div class="phone" data-offset="2" aria-hidden="true"><img src="assets/chat-pf/phone-voice.png" width="780" height="1688" loading="lazy" draggable="false" alt="A voice note with its transcript on a phone"></div><div class="phone" data-offset="3" aria-hidden="true"><img src="assets/chat-pf/phone-calendar.png" width="780" height="1688" loading="lazy" draggable="false" alt="The weekly agenda on a phone"></div><div class="phone" data-offset="-2" aria-hidden="true"><img src="assets/chat-pf/phone-tasks.png" width="780" height="1688" loading="lazy" draggable="false" alt="My tasks on a phone"></div><div class="phone" data-offset="-1" aria-hidden="true"><img src="assets/chat-pf/phone-focus.png" width="780" height="1688" loading="lazy" draggable="false" alt="Focus Mode settings on a phone"></div></div>
+ <div class="phone-captions"><div role="tabpanel" class="phone-caption" id="panel-phone-messages" aria-labelledby="tab-phone-messages" tabindex="0"><h3>Your conversations, in your pocket.</h3><p>Channels, direct messages, unread chats, and threads, with the latest message in view.</p></div><div role="tabpanel" class="phone-caption" id="panel-phone-bots" aria-labelledby="tab-phone-bots" tabindex="0" hidden><h3>See what needs you first.</h3><p>Office OS updates come sorted by what is waiting for you.</p></div><div role="tabpanel" class="phone-caption" id="panel-phone-voice" aria-labelledby="tab-phone-voice" tabindex="0" hidden><h3>Listen, or just read it.</h3><p>Open the transcript when you can’t play the note out loud.</p></div><div role="tabpanel" class="phone-caption" id="panel-phone-calendar" aria-labelledby="tab-phone-calendar" tabindex="0" hidden><h3>Join from the agenda.</h3><p>Check the week ahead and step into your next meeting.</p></div><div role="tabpanel" class="phone-caption" id="panel-phone-tasks" aria-labelledby="tab-phone-tasks" tabindex="0" hidden><h3>Know what’s due next.</h3><p>Overdue, today, and this week, each with its project and priority.</p></div><div role="tabpanel" class="phone-caption" id="panel-phone-focus" aria-labelledby="tab-phone-focus" tabindex="0" hidden><h3>Quiet time, wherever you are.</h3><p>Set how long you need, what stays visible, and whether direct messages can reach you.</p></div></div>
+</div></section>
+<!-- Restored pre-recording split closing banner. -->
+<section class="section closing" id="explore" data-od-id="closing-cta"><div class="closing-layout"><aside class="closing-aside"><p class="eyebrow">Explore GSC Chat</p><h3>Conversations.<br>Connected work.</h3><p>A shared place to talk, find clarity, and keep the next step close.</p><a class="text-button" href="#conversations" aria-label="Explore GSC Chat conversations">↗</a></aside><div class="closing-panel"><p class="eyebrow">Your team. Together.</p><h2>Let’s move work forward, together.</h2><p class="lead">Bring your conversations, focus, and everyday work into one connected workspace.</p><div class="closing-bottom"><a class="btn" href="#conversations">Explore GSC Chat <span aria-hidden="true">↗</span></a><span class="closing-word">Stay connected.</span></div></div></div></section>
+</main>
+<footer class="pagefoot" data-od-id="footer"><div class="container"><div class="footer-top"><div><h3>Every conversation. A little more connected.</h3><p>Team conversations, collaboration, focus, and connected Office OS workflows. Together in one workspace.</p></div><div class="footer-action"><button type="button" class="footer-watch" data-video>See how it works ↗</button><nav class="footer-links" aria-label="Footer navigation"><a href="#conversations">Conversations</a><a href="#focus">Focus Mode</a><a href="#intelligence">Intelligence</a><a href="#office-os">Office OS</a><a href="#mobile">Mobile</a></nav></div></div></div><div class="footer-bottom"><span>GSC Chat · Growth Supercharge Office OS</span><a href="#home">Back to top ↑</a></div></footer>
+</div>
+  <dialog id="image-viewer" aria-labelledby="viewer-title"><div class="dialog-top"><h2 id="viewer-title">GSC Chat</h2><div class="dialog-actions"><button class="text-button" type="button" id="actual-size" aria-pressed="false">Actual size</button><button class="icon-button" type="button" data-close aria-label="Close full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></div><div class="dialog-body" id="viewer-body" tabindex="0" role="region" aria-label="Product screen. Scroll to inspect at actual size."><img id="viewer-image" alt="" width="1440" height="900"></div></dialog>
+  <dialog id="walkthrough" aria-labelledby="walkthrough-title"><div class="dialog-top"><h2 id="walkthrough-title">See how GSC Chat works</h2><button class="icon-button" type="button" data-close aria-label="Close walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><video id="walkthrough-video" controls playsinline preload="none" poster="assets/chat-pf/conversations.png" aria-label="GSC Chat product walkthrough"><source src="assets/chat-pf/walkthrough.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/chat-pf/walkthrough.mp4">Open the walkthrough</a>.</video><p class="video-error" hidden>The video couldn’t load. <a href="assets/chat-pf/walkthrough.mp4">Open the walkthrough directly</a>.</p></dialog>
+
+<!-- Palette editor themes the page and rendered UI; source exports stay original. -->
+<div class="palette-editor" id="palette-editor" hidden>
+ <button class="palette-toggle" id="palette-toggle" type="button" aria-expanded="false" aria-controls="palette-panel"><span class="palette-dot" aria-hidden="true"></span>Colours</button>
+ <div class="palette-panel" id="palette-panel" role="region" aria-labelledby="palette-title" hidden>
+  <div class="palette-heading"><h2 id="palette-title">Page & UI colours</h2><button class="palette-close" id="palette-close" type="button" aria-label="Close colour picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <p class="palette-intro">Change page and product UI colours together. The recorded walkthrough keeps its original colours.</p>
+  <form id="palette-form" novalidate>
+<div class="palette-row" data-palette-row="accent"><label for="palette-accent">Accent</label><input class="palette-color" type="color" id="palette-accent" data-palette-color="accent" value="#255CC7"><input class="palette-hex" type="text" data-palette-hex="accent" value="#255CC7" aria-label="Accent HEX colour" aria-describedby="palette-error-accent" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-accent" hidden>Use a HEX colour, such as #255CC7.</p></div>
+<div class="palette-row" data-palette-row="surface"><label for="palette-surface">Light surface</label><input class="palette-color" type="color" id="palette-surface" data-palette-color="surface" value="#FFFFFF"><input class="palette-hex" type="text" data-palette-hex="surface" value="#FFFFFF" aria-label="Light surface HEX colour" aria-describedby="palette-error-surface" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-surface" hidden>Use a HEX colour, such as #255CC7.</p></div>
+<div class="palette-row" data-palette-row="fg"><label for="palette-fg">Dark tone</label><input class="palette-color" type="color" id="palette-fg" data-palette-color="fg" value="#12202F"><input class="palette-hex" type="text" data-palette-hex="fg" value="#12202F" aria-label="Dark tone HEX colour" aria-describedby="palette-error-fg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-fg" hidden>Use a HEX colour, such as #255CC7.</p></div>
+   <details class="palette-more"><summary>More colours</summary>
+<div class="palette-row" data-palette-row="bg"><label for="palette-bg">Soft background</label><input class="palette-color" type="color" id="palette-bg" data-palette-color="bg" value="#F5F9FC"><input class="palette-hex" type="text" data-palette-hex="bg" value="#F5F9FC" aria-label="Soft background HEX colour" aria-describedby="palette-error-bg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-bg" hidden>Use a HEX colour, such as #255CC7.</p></div>
+<div class="palette-row" data-palette-row="muted"><label for="palette-muted">Secondary text</label><input class="palette-color" type="color" id="palette-muted" data-palette-color="muted" value="#545F6A"><input class="palette-hex" type="text" data-palette-hex="muted" value="#545F6A" aria-label="Secondary text HEX colour" aria-describedby="palette-error-muted" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-muted" hidden>Use a HEX colour, such as #255CC7.</p></div>
+<div class="palette-row" data-palette-row="border"><label for="palette-border">Borders</label><input class="palette-color" type="color" id="palette-border" data-palette-color="border" value="#DBE0E5"><input class="palette-hex" type="text" data-palette-hex="border" value="#DBE0E5" aria-label="Borders HEX colour" aria-describedby="palette-error-border" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"><p class="palette-error" id="palette-error-border" hidden>Use a HEX colour, such as #255CC7.</p></div>
+   </details>
+   <div class="palette-actions"><p class="palette-status" id="palette-status" role="status" aria-live="polite">Changes save automatically.</p><button class="palette-reset" id="palette-reset" type="button">Reset colours</button></div>
+  </form>
+ </div>
+</div>
+
+<script>
+
+(() => {
+ 'use strict';
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('click',event=>document.documentElement.classList.toggle('keyboard-selection',event.detail===0),true);
+ const easeOut=getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
+ const panelAnimations=new WeakMap();
+ function enterPanel(panel,instant=false){
+  if(!panel) return;
+  panelAnimations.get(panel)?.cancel();
+  if(instant || reduceMotion.matches || !panel.animate) return;
+  panelAnimations.set(panel,panel.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:easeOut}));
+ }
+      const menu = document.querySelector('.menu-button');
+      const nav = document.querySelector('#main-nav');
+      function closeMenu() { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Open menu'); }
+      menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; nav.classList.toggle('is-open',open); menu.setAttribute('aria-expanded',String(open)); menu.setAttribute('aria-label',open ? 'Close menu' : 'Open menu'); });
+      document.addEventListener('keydown',e => { if(e.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); menu.focus(); } });
+      document.addEventListener('click',e => { if(!e.target.closest('.topnav')) closeMenu(); });
+      window.matchMedia('(min-width: 761px)').addEventListener('change',e => { if(e.matches) closeMenu(); });
+      document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault(); closeMenu();
+        window.scrollTo({ top: Math.max(0,target.getBoundingClientRect().top + window.scrollY - 86), behavior: reduceMotion.matches || e.detail===0 ? 'instant' : 'smooth' });
+        if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+        target.focus({preventScroll:true});
+        try { history.replaceState(null,'',link.getAttribute('href')); } catch (_) {}
+      }));
+
+ // Gallery selection for Office OS and the phone app.
+ const galleryControllers=new Map();
+ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
+  const tabs=[...gallery.querySelectorAll('[role="tab"]')],panels=[...gallery.querySelectorAll('[role="tabpanel"]')];
+  function activate(index,focus=false,instant=false){
+   index=(index+tabs.length)%tabs.length;
+   const tab=tabs[index];
+   if(tab.getAttribute('aria-selected')==='true') return;
+   tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1});
+   panels.forEach(panel=>{panelAnimations.get(panel)?.cancel();panel.hidden=panel.id!==tab.getAttribute('aria-controls')});
+   enterPanel(document.getElementById(tab.getAttribute('aria-controls')),instant);
+   const counter=gallery.querySelector('.slide-position');if(counter) counter.textContent=String(index+1).padStart(2,'0')+' / 04';
+   gallery.dispatchEvent(new CustomEvent('gallery-change',{detail:index}));
+   if(focus) tab.focus({preventScroll:true});
+  }
+  const selected=()=>tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+  galleryControllers.set(gallery,{activate,selected,tabs});
+  tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',event=>{activate(i,false,event.detail===0);gallery.dispatchEvent(new Event('manual-selection'))});
+   tab.addEventListener('keydown',event=>{
+    const vertical=tab.parentElement.getAttribute('aria-orientation')==='vertical';
+    let next;
+    if(event.key==='Home') next=0;else if(event.key==='End') next=tabs.length-1;
+    else if(event.key===(vertical?'ArrowDown':'ArrowRight')) next=i+1;
+    else if(event.key===(vertical?'ArrowUp':'ArrowLeft')) next=i-1;
+    else return;
+    event.preventDefault();activate(next,true,true);gallery.dispatchEvent(new Event('manual-selection'));
+   });
+  });
+  gallery.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',event=>{
+   activate(selected()+Number(button.dataset.step),false,event.detail===0);gallery.dispatchEvent(new Event('manual-selection'));
+  }));
+ });
+ // Keep the current tab name visible inside the scrolling selector without moving the page.
+ function showTab(tab){
+  const viewport=tab?.closest('.office-tabs-viewport');if(!viewport)return;
+  const edge=viewport.getBoundingClientRect(),item=tab.getBoundingClientRect();
+  if(item.left<edge.left+6)viewport.scrollLeft+=item.left-edge.left-6;
+  else if(item.right>edge.right-6)viewport.scrollLeft+=item.right-edge.right+6;
+ }
+ document.querySelectorAll('.office-tabs').forEach(tabs=>tabs.addEventListener('focusin',event=>showTab(event.target.closest('[role="tab"]'))));
+ // Phone app: offsets wrap, so there is always a screen on both sides.
+ const phoneGallery=document.querySelector('[data-gallery="phone"]');
+ if(phoneGallery){
+  const {activate,selected,tabs}=galleryControllers.get(phoneGallery);
+  const stage=phoneGallery.querySelector('.phone-stage'),phones=[...stage.querySelectorAll('.phone')],count=phones.length;
+  phoneGallery.addEventListener('gallery-change',event=>{
+   phones.forEach((phone,i)=>{
+    let offset=(i-event.detail+count)%count;if(offset>count/2)offset-=count;
+    phone.dataset.offset=offset;
+    if(offset)phone.setAttribute('aria-hidden','true');else phone.removeAttribute('aria-hidden');
+   });
+   showTab(tabs[event.detail]);
+  });
+  let startX=null,startY=0,swiped=false;
+  stage.addEventListener('pointerdown',event=>{startX=event.clientX;startY=event.clientY;swiped=false});
+  stage.addEventListener('pointerup',event=>{
+   if(startX===null)return;
+   const x=event.clientX-startX,y=event.clientY-startY;startX=null;
+   if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)){swiped=true;activate(selected()+(x<0?1:-1))}
+  });
+  stage.addEventListener('pointercancel',()=>{startX=null});
+  phones.forEach((phone,i)=>phone.addEventListener('click',()=>{if(!swiped)activate(i)}));
+ }
+ // Workflow previews open on hover, keyboard focus, or a touch tap.
+ const workflow=document.querySelector('.workflow-grid');
+ const cards=[...workflow.querySelectorAll('.workflow-card')];
+ const workflowHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+ function selectWorkflow(index,instant=false){
+  if(workflow.dataset.active===String(index))return;
+  // Capture the current animated position before interrupting a previous hover.
+  const before=cards.map(card=>card.getBoundingClientRect());
+  cards.forEach(card=>{panelAnimations.get(card)?.cancel();card.classList.toggle('keyboard-reveal',instant)});
+  workflow.dataset.active=String(index);
+  cards.forEach((card,i)=>{
+   const active=i===index;
+   card.classList.toggle('is-active',active);
+   card.querySelector('.workflow-trigger').setAttribute('aria-expanded',String(active));
+   card.querySelector('.workflow-detail').hidden=!active;
+  });
+  if(!instant&&!reduceMotion.matches&&window.innerWidth>1100){
+   cards.forEach((card,i)=>{
+    const after=card.getBoundingClientRect();
+    if(card.animate&&after.width)panelAnimations.set(card,card.animate([
+     {transform:`translateX(${before[i].left-after.left}px) scaleX(${before[i].width/after.width})`},
+     {transform:'none'}
+    ],{duration:240,easing:easeOut}));
+   });
+  }
+  enterPanel(cards[index].querySelector('.workflow-detail'),instant);
+ }
+ cards.forEach((card,index)=>{
+  card.addEventListener('pointerenter',event=>{
+   if(event.pointerType!=='mouse'||!workflowHover.matches)return;
+   // Don't hide a keyboard-focused action when a pointer crosses another card.
+   const focusedCard=document.activeElement?.closest('.workflow-card');
+   if(focusedCard&&focusedCard!==card&&document.activeElement.matches(':focus-visible'))return;
+   document.documentElement.classList.remove('keyboard-selection');
+   selectWorkflow(index);
+  });
+  card.addEventListener('focusin',()=>selectWorkflow(index,true));
+  // Touch users may tap anywhere; explicit actions retain their original behavior.
+  card.addEventListener('click',event=>{
+   if(event.target.closest('[data-enlarge]'))return;
+   if(!workflowHover.matches||event.detail===0)selectWorkflow(index,event.detail===0);
+  });
+ });
+ // Exclusive disclosures switch their source screenshot. No auto-changing reading content.
+ document.querySelectorAll('[data-story]').forEach(story=>{
+  const buttons=[...story.querySelectorAll('.story-trigger')],panels=[...story.querySelectorAll('[data-story-panel]')];
+  buttons.forEach((button,index)=>{
+   button.addEventListener('click',event=>{
+    const wasOpen=button.getAttribute('aria-expanded')==='true';
+    buttons.forEach((b,i)=>{
+     const active=i===index&&!wasOpen;b.setAttribute('aria-expanded',String(active));
+     b.closest('.story-item').classList.toggle('is-active',active);
+     document.getElementById(b.getAttribute('aria-controls')).hidden=!active;
+    });
+    if(!wasOpen){panels.forEach((panel,i)=>{panelAnimations.get(panel)?.cancel();panel.hidden=i!==index});enterPanel(panels[index],event.detail===0)}
+   });
+   button.addEventListener('keydown',event=>{
+    let indexNext;if(event.key==='ArrowDown')indexNext=(index+1)%buttons.length;else if(event.key==='ArrowUp')indexNext=(index-1+buttons.length)%buttons.length;else if(event.key==='Home')indexNext=0;else if(event.key==='End')indexNext=buttons.length-1;else return;
+    event.preventDefault();buttons[indexNext].focus();
+   });
+  });
+ });
+      // Native modal dialogs supply focus trapping and an inert background.
+      const viewer = document.querySelector('#image-viewer');
+      const viewerImage = document.querySelector('#viewer-image');
+      const viewerBody = document.querySelector('#viewer-body');
+      const sizeButton = document.querySelector('#actual-size');
+      const walkthrough = document.querySelector('#walkthrough');
+      const video = document.querySelector('#walkthrough-video');
+      let returnFocus = null;
+      function openDialog(dialog,trigger,instant) {
+        returnFocus=trigger; dialog.showModal(); document.body.classList.add('modal-open'); dialog.querySelector('[data-close]').focus();
+        enterPanel(dialog,instant);
+      }
+      document.querySelectorAll('[data-enlarge]').forEach(button => button.addEventListener('click',event => {
+        const title = button.dataset.title;
+        document.querySelector('#viewer-title').textContent=title;
+        viewerImage.alt=title;
+        viewerImage.src='assets/chat-pf/'+button.dataset.enlarge+'.png';
+        viewerImage.height=button.dataset.enlarge === 'content-hub' ? 1024 : 900;
+        viewerBody.classList.remove('native'); sizeButton.setAttribute('aria-pressed','false'); sizeButton.textContent='Actual size';
+        viewerBody.scrollTop=0; viewerBody.scrollLeft=0;
+        openDialog(viewer,button,event.detail===0);
+      }));
+      sizeButton.addEventListener('click',() => { const native=viewerBody.classList.toggle('native'); sizeButton.setAttribute('aria-pressed',String(native)); sizeButton.textContent=native ? 'Fit to screen' : 'Actual size'; });
+      document.querySelectorAll('[data-video]').forEach(button => button.addEventListener('click',event => { openDialog(walkthrough,button,event.detail===0); video.play().catch(() => {}); }));
+      video.addEventListener('error',() => { document.querySelector('.video-error').hidden=false; });
+      video.querySelector('source').addEventListener('error',() => { document.querySelector('.video-error').hidden=false; });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('[data-close]').addEventListener('click',() => dialog.close());
+        dialog.addEventListener('click',e => { const r=dialog.getBoundingClientRect(); if(e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) dialog.close(); });
+        dialog.addEventListener('close',() => { video.pause(); document.body.classList.remove('modal-open'); if(returnFocus) returnFocus.focus({preventScroll:true}); });
+      });
+
+
+ // Single-entry reveals: product frames stay flat, readable and fully visible.
+ if('IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;reveal.unobserve(entry.target);
+   if(!reduceMotion.matches&&entry.target.animate)entry.target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:easeOut});
+  }),{threshold:.12,rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.section-heading,.story-copy,.ecosystem-intro,.closing-layout').forEach(el=>reveal.observe(el));
+  const chapters=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   nav.querySelectorAll('a').forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+  }),{rootMargin:'-15% 0px -65% 0px'});
+  document.querySelectorAll('main>section').forEach(section=>chapters.observe(section));
+ }
+ reduceMotion.addEventListener('change',()=>{
+  if(reduceMotion.matches)document.getAnimations().forEach(a=>a.cancel());
+ });
+})();
+</script>
+<script id="page-palette-script">
+/* Runtime UI theme. Original PNGs stay immutable; only rendered copies change. */
+function createUIPalette(defaults,onError){
+ const sources=new Map(),images=[...document.querySelectorAll('img')];
+ let version=0,overrides={},timer,worker,workerURL;
+ const isSource=value=>/^assets\/chat-pf\/[\w-]+\.png$/.test(value||'');
+ // Shared by the worker and the fallback. Non-blue status/avatar colours stay intact.
+ function renderPixels(input,palette){
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+  function hsl(r,g,b){
+   r/=255;g/=255;b/=255;const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,l=(hi+lo)/2;
+   let h=0;if(d)h=(hi===r?(g-b)/d+(g<b?6:0):hi===g?(b-r)/d+2:(r-g)/d+4)/6;
+   return [h,d?d/(1-Math.abs(2*l-1)):0,l];
+  }
+  function fromHSL(h,s,l){
+   const a=s*Math.min(l,1-l);
+   return [0,8,4].map(n=>{const k=(n+h*12)%12;return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))});
+  }
+  const anchors=[['fg',[24,44,67]],['muted',[86,108,139]],['border',[202,214,231]],['bg',[238,242,247]],['surface',[255,255,255]]].map(([key,c])=>({color:c,level:(c[0]+c[1]+c[2])/3,delta:palette[key]?rgb(palette[key]).map((v,i)=>v-c[i]):[0,0,0]}));
+  const base=hsl(37,92,199),accent=palette.accent?hsl(...rgb(palette.accent)):null;
+  const surface=anchors[4].delta,cache=new Map(),output=new Uint8ClampedArray(input);
+  for(let i=0;i<input.length;i+=4){
+   const r=input[i],g=input[i+1],b=input[i+2],key=(r<<16)|(g<<8)|b;
+   let result=cache.get(key);
+   if(!result){
+    const hi=Math.max(r,g,b),lo=Math.min(r,g,b),chroma=hi-lo,level=(r+g+b)/3;
+    const original=[r,g,b],tone=hsl(r,g,b),hue=tone[0]*360;
+    const blue=smooth((hue-195)/12)*smooth((245-hue)/12);
+    const anchorDistance=Math.sqrt(Math.min(...anchors.map(a=>(r-a.color[0])**2+(g-a.color[1])**2+(b-a.color[2])**2)));
+    const accentWeight=blue*smooth((chroma-20)/28)*smooth((hi-85)/35)*smooth((anchorDistance-3)/22);
+    const neutralWeight=(1-accentWeight)*Math.max(blue,1-smooth((chroma-8)/22));
+    let lower=anchors[0],upper=lower;
+    for(let j=1;j<anchors.length;j++){upper=anchors[j];if(level<=upper.level)break;lower=upper;}
+    const t=upper.level===lower.level?0:clamp((level-lower.level)/(upper.level-lower.level));
+    let colored=original;
+    if(accent){
+     const light=tone[2]<=base[2]?tone[2]/base[2]*accent[2]:1-(1-tone[2])/(1-base[2])*(1-accent[2]);
+     colored=fromHSL((tone[0]+accent[0]-base[0]+1)%1,clamp(tone[1]*accent[1]/base[1]),clamp(light));
+    }
+    const tint=clamp((tone[2]-base[2])/(1-base[2]));
+    result=original.map((v,j)=>Math.round(Math.max(0,Math.min(255,v+neutralWeight*(lower.delta[j]*(1-t)+upper.delta[j]*t)+accentWeight*(colored[j]-v+surface[j]*tint)))));
+    cache.set(key,result);
+   }
+   output[i]=result[0];output[i+1]=result[1];output[i+2]=result[2];
+  }
+  return output;
+ }
+ function workerMain(){
+  const originals=new Map();let palette={},version=0,queue=[],scheduled=false;
+  function schedule(){if(scheduled)return;scheduled=true;setTimeout(()=>{
+   scheduled=false;const source=queue.shift();if(!source)return;
+   const image=originals.get(source),data=renderPixels(image.data,palette);
+   self.postMessage({source,version,width:image.width,height:image.height,data},[data.buffer]);
+   if(queue.length)schedule();
+  },0)}
+  self.onmessage=({data:message})=>{
+   if(message.type==='theme'){palette=message.palette;version=message.version;queue=Object.keys(palette).length?[...originals.keys()]:[];}
+   else {originals.set(message.source,message);if(Object.keys(palette).length&&!queue.includes(message.source))queue.push(message.source);}
+   if(queue.length)schedule();
+  };
+ }
+ function targets(source){return images.filter(img=>img.dataset.uiSource===source)}
+ function setImage(img,url){if(img.getAttribute('src')!==url)img.setAttribute('src',url)}
+ function publish(message){
+  if(message.version!==version||!Object.keys(overrides).length)return;
+  const entry=sources.get(message.source);if(!entry)return;
+  const canvas=document.createElement('canvas');canvas.width=message.width;canvas.height=message.height;
+  const ctx=canvas.getContext('2d');if(!ctx)return onError();
+  const pixels=ctx.createImageData(canvas.width,canvas.height);pixels.data.set(message.data);ctx.putImageData(pixels,0,0);
+  canvas.toBlob(blob=>{
+   if(!blob||message.version!==version||!Object.keys(overrides).length)return;
+   const old=entry.url;entry.url=URL.createObjectURL(blob);entry.version=version;
+   targets(message.source).forEach(img=>setImage(img,entry.url));
+   if(old)URL.revokeObjectURL(old);
+  },'image/png');
+ }
+ function fallback(entry){
+  const current=version;
+  setTimeout(()=>{if(current===version&&Object.keys(overrides).length)publish({source:entry.source,version:current,width:entry.width,height:entry.height,data:renderPixels(entry.data,overrides)})},0);
+ }
+ function send(entry){
+  if(worker){const data=new Uint8ClampedArray(entry.data);worker.postMessage({type:'image',source:entry.source,width:entry.width,height:entry.height,data},[data.buffer]);}
+  else fallback(entry);
+ }
+ try{
+  workerURL=URL.createObjectURL(new Blob(['const renderPixels='+renderPixels.toString()+';('+workerMain.toString()+')();'],{type:'text/javascript'}));
+  worker=new Worker(workerURL);worker.onmessage=event=>publish(event.data);
+  worker.onerror=event=>{event.preventDefault();worker.terminate();worker=null;sources.forEach(entry=>{if(entry.data)fallback(entry)})};
+ }catch(_){worker=null;}
+ function ensure(source){
+  if(sources.has(source))return;
+  const entry={source};sources.set(source,entry);
+  const image=new Image();image.decoding='async';
+  image.onload=()=>{
+   try{
+    const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+    Object.assign(entry,{width:canvas.width,height:canvas.height,data:ctx.getImageData(0,0,canvas.width,canvas.height).data});
+    send(entry);
+   }catch(_){onError();}
+  };
+  image.onerror=onError;image.src=source;
+ }
+ function register(img){
+  const source=img.getAttribute('src');if(!isSource(source))return;
+  img.dataset.uiSource=source;
+  if(!Object.keys(overrides).length)return;
+  const entry=sources.get(source);
+  if(entry?.version===version&&entry.url)setImage(img,entry.url);
+  else ensure(source);
+ }
+ images.forEach(register);
+ const observer=new MutationObserver(records=>records.forEach(record=>register(record.target)));
+ images.forEach(img=>observer.observe(img,{attributes:true,attributeFilter:['src']}));
+ window.addEventListener('pagehide',event=>{if(event.persisted)return;worker?.terminate();if(workerURL)URL.revokeObjectURL(workerURL);sources.forEach(entry=>{if(entry.url)URL.revokeObjectURL(entry.url)})});
+ return {update(values){
+  clearTimeout(timer);version++;
+  overrides=Object.fromEntries(Object.entries(values).filter(([key,value])=>value!==defaults[key]));
+  // Stop stale worker jobs immediately, including callbacks arriving after Reset.
+  worker?.postMessage({type:'theme',palette:{},version});
+  if(!Object.keys(overrides).length){
+   images.forEach(img=>{if(img.dataset.uiSource)setImage(img,img.dataset.uiSource)});
+   sources.forEach(entry=>{if(entry.url)URL.revokeObjectURL(entry.url);entry.url=null;entry.version=-1});return;
+  }
+  timer=setTimeout(()=>{
+   if(worker)worker.postMessage({type:'theme',palette:overrides,version});
+   else sources.forEach(entry=>{if(entry.data)fallback(entry)});
+   images.forEach(img=>{if(img.dataset.uiSource)ensure(img.dataset.uiSource)});
+  },60);
+ }};
+}
+
+/* Shared controls update page tokens and rendered product previews. */
+(() => {
+ 'use strict';
+ const defaults = /*EDITMODE-BEGIN*/{
+  accent:'#255CC7',surface:'#FFFFFF',fg:'#12202F',bg:'#F5F9FC',muted:'#545F6A',border:'#DBE0E5'
+ }/*EDITMODE-END*/;
+ const root=document.documentElement;
+ const editor=document.getElementById('palette-editor');
+ const toggle=document.getElementById('palette-toggle');
+ const panel=document.getElementById('palette-panel');
+ const form=document.getElementById('palette-form');
+ const status=document.getElementById('palette-status');
+ const storageKey='chat-pf:page-palette:v1:'+location.pathname;
+ const keys=Object.keys(defaults);
+ const fields=Object.fromEntries(keys.map(key=>[key,{
+  color:editor.querySelector('[data-palette-color="'+key+'"]'),
+  hex:editor.querySelector('[data-palette-hex="'+key+'"]'),
+  error:document.getElementById('palette-error-'+key)
+ }]));
+ let overrides={},saveTimer,announcementTimer;
+ const uiPalette=createUIPalette(defaults,()=>announce('Page updated. A UI preview could not be recoloured.'));
+ function normalize(value){
+  let hex=String(value||'').trim().replace(/^#/,'');
+  if(/^[0-9a-f]{3}$/i.test(hex))hex=[...hex].map(c=>c+c).join('');
+  return /^[0-9a-f]{6}$/i.test(hex)?'#'+hex.toUpperCase():null;
+ }
+ function announce(message){
+  clearTimeout(announcementTimer);
+  announcementTimer=setTimeout(()=>{status.textContent=message},250);
+ }
+ function paint(key,value){
+  root.style.setProperty('--'+key,value);
+  if(key==='fg'||key==='muted')root.style.setProperty('--page-'+key,value);
+ }
+ function persist(){
+  clearTimeout(saveTimer);
+  try{
+   if(Object.keys(overrides).length)localStorage.setItem(storageKey,JSON.stringify(overrides));
+   else localStorage.removeItem(storageKey);
+   announce(Object.keys(overrides).length?'Saved on this browser.':'Original colours restored.');
+  }catch(_){announce('Applied for this visit.');}
+ }
+ function apply(key,value){
+  overrides[key]=value;
+  paint(key,value);
+  uiPalette.update(overrides);
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(persist,180);
+ }
+ function invalid(key,isInvalid){
+  fields[key].hex.setAttribute('aria-invalid',String(isInvalid));
+  fields[key].error.hidden=!isInvalid;
+ }
+ function commitHex(key){
+  const value=normalize(fields[key].hex.value);
+  invalid(key,!value);
+  if(!value)return false;
+  fields[key].hex.value=value;
+  fields[key].color.value=value;
+  apply(key,value);
+  return true;
+ }
+ function setOpen(open,restoreFocus=false){
+  panel.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  if(open)fields.accent.color.focus({preventScroll:true});
+  else if(restoreFocus)toggle.focus({preventScroll:true});
+ }
+ // Store only valid, explicitly edited colours so Reset restores the exact CSS originals.
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
+   keys.forEach(key=>{
+    if(!Object.prototype.hasOwnProperty.call(saved,key))return;
+    const value=normalize(saved[key]);
+    if(value){overrides[key]=value;paint(key,value);fields[key].color.value=value;fields[key].hex.value=value;}
+   });
+  }
+  if(Object.keys(overrides).length)status.textContent='Your saved colours are applied.';
+ }catch(_){/* Storage restrictions or stale data must not prevent editing. */}
+ uiPalette.update(overrides);
+ keys.forEach(key=>{
+  fields[key].color.addEventListener('input',()=>{
+   const value=normalize(fields[key].color.value);
+   if(!value)return;
+   fields[key].hex.value=value;invalid(key,false);apply(key,value);
+  });
+  fields[key].color.addEventListener('change',persist);
+  fields[key].hex.addEventListener('input',()=>{
+   const value=normalize(fields[key].hex.value);
+   invalid(key,false);
+   if(value){fields[key].color.value=value;apply(key,value);}
+  });
+  fields[key].hex.addEventListener('blur',()=>commitHex(key));
+ });
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const active=document.activeElement;
+  if(active?.matches('[data-palette-hex]')&&commitHex(active.dataset.paletteHex))persist();
+ });
+ toggle.addEventListener('click',()=>setOpen(panel.hidden,!panel.hidden));
+ document.getElementById('palette-close').addEventListener('click',()=>setOpen(false,true));
+ editor.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!panel.hidden){event.preventDefault();event.stopPropagation();setOpen(false,true);}
+ });
+ document.addEventListener('pointerdown',event=>{
+  if(!panel.hidden&&!editor.contains(event.target))setOpen(false);
+ });
+ document.getElementById('palette-reset').addEventListener('click',()=>{
+  clearTimeout(saveTimer);overrides={};
+  keys.forEach(key=>{
+   root.style.removeProperty('--'+key);
+   root.style.removeProperty('--page-'+key);
+   fields[key].color.value=defaults[key];fields[key].hex.value=defaults[key];invalid(key,false);
+  });
+  uiPalette.update(overrides);
+  persist();
+ });
+ window.addEventListener('pagehide',()=>{if(Object.keys(overrides).length)persist()});
+ editor.hidden=false;
+})();
+</script>
+<script>
+/* Main UI peek: click or tap toggles the full view where hover is unavailable. */
+(()=>{const peek=document.querySelector('.hero-peek');if(!peek)return;const toggle=peek.querySelector('.hero-peek-toggle');
+ const set=open=>{peek.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open))};
+ toggle.addEventListener('click',()=>set(!peek.classList.contains('is-open')));
+ toggle.addEventListener('keydown',event=>{if(event.key==='Escape'){set(false);toggle.blur()}});
+})();
+</script>
+</body>
+</html>

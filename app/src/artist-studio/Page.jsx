@@ -64,7 +64,7 @@ export default function Page() {
    <div className="ex-cover-backdrop" style={{backgroundImage:`url(${images.AS_PAINTING_MONO.src})`}}/>
    <div className="ex-cover-paper">
     <nav className="ex-cover-nav" aria-label="Project navigation"><PortfolioBackLink/><JumpLink id="concept">The story ↓</JumpLink></nav>
-    <header className="ex-cover-title"><p className="ex-kicker">Pristine Forests <span>—</span> Immersive artist portfolio</p><h2>Artist Studio<span className="ex-title-period">.</span></h2><p>A portfolio you can step inside.</p></header>
+    <header className="ex-cover-title"><p className="ex-kicker">Pristine Forests <span>/</span> Immersive artist portfolio</p><h2>Artist Studio<span className="ex-title-period">.</span></h2><p>A portfolio you can step inside.</p></header>
     <div className="ex-cover-gallery">
      <div className="ex-cover-art ex-cover-art-left"><img src={images.AS_PAINTING_SEPIA.src} width={images.AS_PAINTING_SEPIA.width} height={images.AS_PAINTING_SEPIA.height} alt="Sepia Village by Pankaj Saroj"/><span>Art, in context.</span></div>
      <Picture name="AS_HERO_RENDER" hero className="ex-cover-main"/>
@@ -95,7 +95,7 @@ export default function Page() {
   <Chapter id="production" label="Space around the art" className="ex-section ex-container" source="artist-studio">
    <StoryHeader number="03" label="The work comes first" title="Give each painting room to breathe."><p>Viewing distance, light and space shape how the portfolio is encountered. Off-white walls offer a quiet setting; curved sightlines carry attention from one work to the next.</p></StoryHeader>
    <div className="ex-art-hang">{works.map((name,i)=><figure key={name} className={`ex-art-piece ex-art-piece-${i}`}><Evidence name={name} images={images} enlarge={false}/><figcaption><span>{images[name].label}</span><small>{images[name].category} · Pankaj Saroj</small></figcaption></figure>)}</div>
-   <div className="ex-gallery-diptych"><Picture name="AS_ARTWORK_COMPOSITION" caption="The work in its setting — collection labels, light and spacing create a shared rhythm."/><Picture name="AS_CONCEPT_BOARD" caption="Open sightlines connect the paintings, the artist display and the visitor’s route."/></div>
+   <div className="ex-gallery-diptych"><Picture name="AS_ARTWORK_COMPOSITION" caption="The work in its setting: collection labels, light and spacing create a shared rhythm."/><Picture name="AS_CONCEPT_BOARD" caption="Open sightlines connect the paintings, the artist display and the visitor’s route."/></div>
   </Chapter>
 
   <Chapter id="exploration" label="The visitor’s journey" className="ex-section ex-journey-section" source="artist-studio">

@@ -1,0 +1,211 @@
+/* Phone and small-tablet composition. Desktop/source product screens stay intact. */
+.mobile-switcher,.mobile-preview-action,.mobile-hero-preview{display:none}
+.mobile-disclosure{display:contents}
+.mobile-disclosure>summary{display:none}
+.ai-journey-copy>.mobile-disclosure>.ai-journey-key{max-width:36ch;font-size:14px}
+@media(max-width:820px){
+  html{scroll-padding-top:76px}
+  body{--gutter:20px}
+  .topnav-inner{min-height:64px;gap:8px;padding-top:env(safe-area-inset-top,0px)}
+  .topnav .wordmark{gap:7px;font-size:19px;letter-spacing:-.045em}
+  .topnav .brand-mark{width:24px;height:24px}
+  .topnav .nav-actions{gap:0}
+  .topnav .nav-login,.topnav .nav-actions .icon{display:none}
+  .topnav .nav-actions .btn{min-height:44px;padding:10px 12px;font-size:12px}
+  .menu-toggle{flex-shrink:0}
+  .topnav .nav-links{padding:12px 20px 20px;max-height:calc(100dvh - 64px - env(safe-area-inset-top,0px));overscroll-behavior:contain}
+  .nav-links .nav-disclosure summary{min-height:48px}
+  .nav-dropdown a,.nav-dropdown button{min-height:44px}
+
+  /* A short device-only scroll stage; the copy follows outside the sticky scene. */
+  .hero.section{height:auto;min-height:0;padding:0;overflow:clip}
+  .hero .mobile-hero-scene{height:calc(min(75vw,480px) + clamp(96px,18svh,150px));width:100%;position:relative}
+  .hero .hero-sticky{position:sticky;top:var(--mobile-hero-top,64px);height:min(75vw,480px);display:grid;place-items:start center;overflow:hidden;perspective:800px;perspective-origin:50% 48%}
+  .hero .device-message{position:relative;inset:auto;z-index:7;width:min(100%,620px);margin:0 auto;padding:22px 20px 28px;display:flex;align-items:center;text-align:center}
+  .hero .device-proof{margin:0 0 14px;padding:0;border:0;border-radius:0;background:none;font-size:11px;line-height:1.5;letter-spacing:.03em}
+  .hero .device-message h1{font-size:clamp(32px,8.9vw,48px);line-height:1.06;letter-spacing:-.045em;max-width:18ch}
+  .hero .device-message h1 br{display:none}
+  .hero .device-message .lead{font-size:15px;line-height:1.5;max-width:38ch;margin:14px 0 0}
+  .hero .device-cta{display:grid;grid-template-columns:1fr;gap:6px;width:100%;max-width:360px;margin-top:18px}
+  .hero .device-cta .btn{min-height:46px;padding:10px 14px;font-size:13px;line-height:1.4;border-radius:12px;gap:8px}
+  .hero .device-cta .btn-secondary{min-height:44px;background:transparent;border-color:transparent}
+  .hero .device-cta .icon{width:16px;height:16px}
+  .hero .hero-device{flex:none;width:min(100%,640px);max-width:100%;aspect-ratio:4/3;margin:0 auto;transform:none;will-change:transform;transform-style:preserve-3d}
+  .hero .hero-backdrop-word{width:100%;font-size:clamp(40px,15.2vw,98px);height:13.5%;line-height:.8;letter-spacing:-.085em}
+  .hero .device-nav{display:none}
+  .hero .hero-dashboard-frame{border-radius:0;animation:none}
+  .hero .hero-dashboard-image{object-fit:contain;animation:none}
+  .mobile-hero-preview{display:inline-flex;position:relative;align-items:center;justify-content:center;min-height:44px;margin:12px auto 0;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--fg);font-size:12px;white-space:nowrap}
+
+  /* One consistent vertical rhythm; no nested desktop-width columns or tab strips. */
+  .story-page.bento-page{--bento-gap:12px;--bento-radius:18px}
+  .story-page.bento-page .container{width:calc(100% - 40px);max-width:640px;padding:0}
+  .story-page.bento-page .story-section{padding-block:38px}
+  .story-page.bento-page #features,.story-page.bento-page #why-content-hub{padding-top:30px}
+  .story-page.bento-page .story-kicker,.story-page.bento-page .cu-rule-label{margin-bottom:10px;font-size:10px;line-height:1.5;letter-spacing:.08em}
+  .story-page.bento-page .story-display,.story-page.bento-page .story-heading-row h2,.story-page.bento-page .comparison-title h2,.story-page.bento-page .workflow-stage-intro h2,.story-page.bento-page .ai-journey-intro h2,#verticals .channel-intro h2,.bento-page .faq-title h2{font-size:clamp(28px,7.7vw,40px);line-height:1.1;letter-spacing:-.035em;max-width:none;margin-inline:0;text-align:left}
+  .story-page.bento-page .cu-center,.bento-page #why-content-hub .comparison-title{text-align:left}
+  .story-page.bento-page .story-lead{font-size:15px;line-height:1.55;max-width:60ch;justify-self:start}
+  .story-page.bento-page .cu-center .story-lead,.bento-page #workflow .workflow-stage-intro>.story-lead,.bento-page #why-content-hub .story-lead{margin:12px 0 0}
+  .story-page.bento-page .story-heading-row,.bento-page .ai-journey-intro,#verticals .channel-intro{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
+  .story-page.bento-page .workflow-stage-intro{margin-bottom:20px}
+  .story-page.bento-page .story-section :is(.tool-suite-card,.ai-journey-stage,.workspace-stage,.comparison,.faq-grid){grid-template-columns:minmax(0,1fr)}
+  .story-page.bento-page .mobile-enhanced{display:none!important}
+  .mobile-switcher{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;margin:0 0 14px;text-align:left}
+  .mobile-switcher label{font-size:11px;font-weight:550;line-height:1.5;color:var(--muted);letter-spacing:.02em}
+  .mobile-switcher select{display:block;width:100%;max-width:100%;min-height:48px;padding:10px 36px 10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.4;text-overflow:ellipsis}
+  #features .mobile-switcher{margin-top:20px}
+  #workflow .mobile-switcher{width:calc(100% - 40px);max-width:640px;margin:0 auto}
+  .mobile-disclosure{display:block;min-width:0;border-top:1px solid var(--border);margin-top:14px}
+  .mobile-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;list-style:none;color:inherit;font-size:13px;font-weight:550;cursor:pointer}
+  .mobile-disclosure>summary::-webkit-details-marker{display:none}
+  .mobile-disclosure>summary::after{content:'+';font-size:20px;font-weight:400;line-height:1}
+  .mobile-disclosure[open]>summary::after{content:'−'}
+  .mobile-preview-action{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);font-size:12px;font-weight:550;letter-spacing:.02em}
+
+  /* All three cards and all three full screenshots remain visible. */
+  #problem .bento-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+  #problem .bento-connected{grid-column:auto;grid-row:auto}
+  #problem .bento-card-copy,#problem .bento-connected .bento-card-copy{padding:16px 18px}
+  #problem .bento-card-top,#problem .bento-connected .bento-card-top{margin-bottom:8px}
+  #problem .bento-card h3,#problem .bento-connected h3{font-size:26px;line-height:1.12}
+  #problem .bento-card h3 br{display:none}
+  #problem .bento-card p{font-size:14px;line-height:1.5;margin-top:10px;max-width:55ch}
+  #problem .bento-context{margin-top:12px;gap:7px;font-size:11px;flex-wrap:wrap}
+  #problem .bento-context span:not([aria-hidden]){padding:5px 9px}
+  #problem .bento-screen,#problem .bento-connected .bento-screen{width:calc(100% - 32px);height:auto;max-height:none;margin:0 16px 16px;aspect-ratio:auto;transform:none}
+  #problem .bento-screen img{width:100%;height:auto;object-fit:contain}
+  #problem .bento-card-footer{flex-direction:row;align-items:center;padding:6px 18px;gap:12px;font-size:11px}
+  #problem .bento-card-footer button{font-size:11px;flex-shrink:0}
+
+  /* Replace the tall orbit with a compact, readable app list plus the shared workspace. */
+  .bento-page .tool-suite-card{margin-top:0;gap:12px}
+  .bento-page .tool-suite-copy{padding:18px}
+  .bento-page .tool-suite-copy h3{max-width:none;font-size:27px;line-height:1.12}
+  .bento-page .tool-suite-copy>.tool-suite-description{font-size:14px;line-height:1.5;margin-top:12px}
+  .bento-page .tool-suite-copy .mobile-disclosure{width:100%}
+  .bento-page .tool-outcomes-label{display:none}
+  .bento-page .tool-outcomes{margin:0}
+  .bento-page .tool-outcomes li{font-size:13px;padding:9px 0}
+  .bento-page .tool-network{display:flex;flex-direction:column;height:auto;min-height:0;padding:14px;gap:12px}
+  .bento-page .tool-network-topline{position:static;order:0;font-size:10px;gap:8px;flex-wrap:wrap}
+  .bento-page .tool-network-lines{display:none}
+  .bento-page .tool-logo-cloud{position:static;order:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bento-page .tool-app,.bento-page .tool-app:nth-child(n){position:static;width:auto;max-width:none;min-width:0;min-height:62px;flex-direction:row;gap:7px;padding:9px;text-align:left;box-shadow:none}
+  .bento-page .tool-app-mark{width:30px;height:30px;border-radius:8px}
+  .bento-page .tool-app-mark img{width:20px;height:20px}
+  .bento-page .tool-app strong{font-size:11px;line-height:1.3}
+  .bento-page .tool-app small{font-size:10px;line-height:1.4;margin-top:3px}
+  .bento-page .tool-hub-core{position:static;order:2;width:100%;min-height:0;transform:none;margin:0;padding:14px 12px;box-shadow:none;border-radius:12px}
+  .bento-page .tool-hub-core small{margin-bottom:5px}
+  .bento-page .tool-hub-core strong{font-size:23px}
+  .bento-page .tool-hub-core span{margin-top:6px;font-size:11px}
+
+  .story-page.bento-page .workflow-shell{gap:14px;margin-top:0}
+  .bento-page .workflow-carousel{width:calc(100% - 40px);max-width:640px;grid-template-columns:minmax(0,1fr);margin-inline:auto;transform:none}
+  .bento-page .workflow-peek{display:none}
+  .bento-page .workflow-card{padding:14px}
+  .story-page.bento-page .workflow-story{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 14px}
+  .bento-page .workflow-card-icon{display:none}
+  .story-page.bento-page .workflow-story h3{font-size:24px;line-height:1.15}
+  .story-page.bento-page .workflow-story p{font-size:13px;line-height:1.5}
+  .bento-page .workflow-card-copy .eyebrow{margin-bottom:7px;font-size:10px}
+  .bento-page .workflow-stage-progress{grid-column:auto;text-align:left;padding:0;min-width:0}
+  .bento-page .workflow-stage-progress strong,.bento-page .workflow-stage-progress span{display:inline;margin-right:7px;font-size:11px}
+  .story-page.bento-page .workflow-product .figma-ui-frame{height:auto;min-height:0;aspect-ratio:1440/1024;overflow:hidden;scrollbar-gutter:auto}
+  .story-page.bento-page .workflow-product .figma-ui-frame img{height:100%;min-height:0;object-fit:contain}
+  .story-page.bento-page .workflow-product .demo-bar{min-height:0;padding:9px 10px;gap:8px;flex-wrap:wrap;font-size:10px}
+  .story-page.bento-page .workflow-product .figma-ui figcaption{padding:10px;font-size:11px;line-height:1.5}
+  .bento-page .workflow-detail-row{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+  .bento-page .workflow-detail-row>div{padding:10px 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none}
+  .bento-page .workflow-detail-row small{margin:0}
+
+  .bento-page .ai-journey-shell{margin-top:18px;display:flex;flex-direction:column}
+  .bento-page .ai-journey-shell>.mobile-switcher{order:-1}
+  .bento-page .ai-journey-toolbar,.bento-page .ai-journey-progress{display:none}
+  .bento-page .ai-journey-stage{padding:0;gap:12px}
+  .bento-page .ai-journey-copy{padding:18px}
+  .bento-page .ai-journey-copy h3{font-size:26px;line-height:1.12;max-width:none;margin-top:10px}
+  .bento-page .ai-journey-copy>p{font-size:14px;line-height:1.5;margin-top:10px}
+  .bento-page .ai-journey-points{margin-top:0;border:0}
+  .bento-page .ai-journey-points li{padding:9px 0;font-size:13px}
+  .bento-page .ai-journey-copy .ai-journey-key{font-size:13px;padding-top:12px;margin-top:0!important}
+  .bento-page .ai-journey-demo{padding:10px}
+  .bento-page .ai-demo-heading{padding:4px 4px 12px}
+  .bento-page .ai-demo-heading strong{font-size:15px}
+  .bento-page .ai-demo-heading span{display:none}
+  .bento-page .ai-demo-caption{font-size:12px;line-height:1.5;padding-top:10px}
+  .bento-page .ai-journey-takeaway{display:block;margin-top:18px;padding-top:16px}
+  .bento-page .ai-journey-takeaway h3{font-size:21px;max-width:none}
+  .bento-page .ai-journey-takeaway p{font-size:13px;line-height:1.5;margin-top:10px}
+  .bento-page #insights .insights-grid{padding:6px;border-radius:14px}
+  .bento-page .example-note{font-size:11px;margin-top:12px}
+
+  .story-page.bento-page .workspace-stage{gap:0}
+  .story-page.bento-page .workspace-panel{padding:8px;border-radius:14px}
+  #workspace .demo-bar{padding:10px;gap:10px}
+  #workspace .feature-preview-actions{width:100%}
+  #workspace .feature-preview-actions button{font-size:12px;flex:1;padding:9px}
+  #workspace .workspace-description{font-size:12px;line-height:1.5;margin:10px 4px 2px}
+  #verticals .channel-explorer{padding:10px;border-radius:16px}
+  #verticals .channel-panel-head{padding:12px;gap:10px;align-items:stretch;flex-direction:column}
+  #verticals .channel-panel-head h3{font-size:16px}
+  #verticals .channel-panel-head p{font-size:12px;line-height:1.5;margin-top:5px}
+  #verticals .channel-open{width:100%;font-size:12px}
+  #verticals .channel-caption{padding-top:12px;flex-direction:column;gap:4px;font-size:11px}
+  #channel-dialog .channel-dialog-actions{width:100%;gap:8px}
+  #channel-dialog .channel-dialog-actions button{flex:1;font-size:12px}
+  #workspace #workspace-dialog[data-expanded=true],#verticals #channel-dialog[data-expanded=true]{width:calc(100vw - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:none}
+  #bento-preview{width:calc(100% - 12px);max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:14px}
+  .bento-preview-head{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .bento-preview-head h2{flex:1;min-width:100px;font-size:14px}
+  .bento-preview-actions button{min-height:44px;font-size:12px}
+  .bento-preview-scroll{max-height:calc(100dvh - 140px);overscroll-behavior:contain}
+  .story-page.bento-page .comparison>div{padding:18px}
+  .bento-page #why-content-hub .comparison-title{margin-bottom:20px}
+  .story-page.bento-page .comparison h3{font-size:17px}
+  .story-page.bento-page .comparison li{min-height:44px;padding:9px 0;font-size:13px}
+  .story-page.bento-page #get-started{padding-block:24px}
+  .bento-page .faq-grid{gap:18px}
+  .bento-page .faq-title>p:last-child{font-size:14px;line-height:1.5;margin-top:12px}
+  .bento-page .faq-list{gap:8px}
+  .bento-page .faq-list summary{min-height:48px;padding:14px;font-size:13px;line-height:1.5}
+  .bento-page .faq-list details p{padding:0 14px 14px;font-size:13px;line-height:1.55}
+  .footer-statement{grid-template-columns:minmax(0,1fr);gap:16px;padding:30px 0}
+  .footer-statement .wordmark{font-size:30px}
+  .footer-statement p{font-size:14px;line-height:1.55}
+  .footer-statement .btn{margin-top:16px;min-height:46px}
+  .pagefoot .footer-grid{display:block;padding:0;gap:0}
+  .pagefoot .footer-col{padding:0}
+  .pagefoot .footer-col h4{display:none}
+  .pagefoot .mobile-disclosure{margin:0}
+  .pagefoot .mobile-disclosure>summary{font-size:14px;min-height:48px}
+  .pagefoot .footer-col a,.pagefoot .footer-col button{min-height:44px;margin:0;display:flex;align-items:center;font-size:13px}
+  .pagefoot .footer-bottom{margin-top:20px;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));gap:10px;font-size:11px}
+  .pagefoot .footer-bottom button{min-height:44px}
+  #hub-dialog{max-height:calc(100dvh - 24px);max-width:calc(100% - 24px)}
+  .dialog-head,.dialog-body{padding:18px}
+  .dialog-head h2{font-size:25px}
+  .close-btn{min-width:44px;min-height:44px}
+  input,select,textarea,.input,.textarea{font-size:16px}
+  .toast{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){
+  .topnav-inner{padding-inline:14px;gap:4px}
+  .topnav .wordmark{font-size:18px}
+  .topnav .nav-actions .btn{padding-inline:10px}
+  .hero .device-message{padding-inline:18px}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){
+  .hero .mobile-hero-scene{height:min(75vw,480px)}
+  .hero .hero-sticky{position:relative;top:auto;perspective:none}
+  .hero .hero-device{transform:none!important;will-change:auto}
+}
+@media(hover:none) and (pointer:coarse){
+  button,a,summary{-webkit-tap-highlight-color:transparent}
+  button,summary{-webkit-user-select:none;user-select:none}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-secondary:hover{border-color:var(--border)}
+  .tool-app:hover,.bento-expand:hover{transform:none}
+  .mobile-preview-action:active,.mobile-switcher select:active{background:var(--surface)}
+}

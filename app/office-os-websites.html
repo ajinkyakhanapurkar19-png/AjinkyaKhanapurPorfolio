@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<meta name="description" content="Seven standalone product websites for the Office OS tools, designed by Ajinkya Khanapurkar.">
+<title>Office OS product websites · Ajinkya Khanapurkar</title>
+<style>
+:root{--bg:oklch(100% 0 0);--surface:oklch(96.5% 0 0);--fg:oklch(14% 0 0);--muted:oklch(46% 0 0);--border:oklch(89% 0 0);--accent:var(--fg);
+ --font-display:'Helvetica Neue',Helvetica,-apple-system,BlinkMacSystemFont,sans-serif;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+ --gutter:clamp(20px,4.2vw,80px);--ease:cubic-bezier(.23,1,.32,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}figure,p,h1,h2,dl,dd{margin:0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:var(--fg);color:var(--bg);padding:14px 18px}.skip:focus{top:16px}
+h1,h2,.closing p{font-family:var(--font-display);font-weight:500;text-wrap:balance}
+/* Portfolio navigation */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding-inline:var(--gutter);font-size:14px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}.nav nav{display:flex;gap:clamp(18px,2.4vw,34px)}
+.nav a.back-portfolio{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:9px;min-height:44px;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;color:inherit;font-size:12px;font-weight:500;line-height:1.25;letter-spacing:0;white-space:nowrap;text-decoration:none;transition:background-color 180ms ease}@media(hover:hover){a.back-portfolio:hover{background:color-mix(in srgb,currentColor 8%,transparent);text-decoration:none}}
+/* Opening */
+.intro{padding:clamp(48px,8vw,130px) var(--gutter) clamp(44px,5vw,80px)}
+.intro h1{font-size:clamp(52px,9.6vw,172px);line-height:.94;letter-spacing:-.062em}
+.intro-foot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 8%;margin-top:clamp(36px,5vw,76px);align-items:end}
+.intro-foot>p{font-size:clamp(18px,1.6vw,25px);line-height:1.5;max-width:44ch;text-wrap:pretty}
+.facts{display:grid;gap:12px;font-size:14px}.facts div{display:grid;grid-template-columns:90px 1fr;gap:16px}.facts dt{color:var(--muted)}
+/* Index: each band is the colour of the website it leads to */
+.index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.index a{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(150px,15vw,250px);padding:18px clamp(12px,1.2vw,22px);background:var(--site);color:var(--ink);font:500 clamp(14px,1.25vw,20px)/1.15 var(--font-display);letter-spacing:-.025em}
+.index a:focus-visible{outline-offset:-6px}
+/* One website */
+.index+.site{padding-top:clamp(72px,9vw,150px)}
+.site-panel{background:var(--site);color:var(--ink);padding:clamp(48px,6.4vw,112px) var(--gutter) 0;overflow:clip}
+.site-head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px 8%;align-items:end}
+.site-name{grid-column:1/-1;font-size:16px;font-weight:500}
+.site-head h2{font-size:clamp(36px,5vw,88px);line-height:1;letter-spacing:-.052em}
+.site-copy p{font-size:16px;line-height:1.65;max-width:46ch;text-wrap:pretty}
+.open{display:inline-flex;align-items:center;gap:14px;min-height:48px;margin-top:22px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--site);font-size:15px;font-weight:500;transition:transform 160ms var(--ease)}.open:active{transform:scale(.97)}
+.site-stage{position:relative;margin-top:clamp(36px,4.6vw,76px);padding-right:15%}
+.browser{display:block;overflow:hidden;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px oklch(0% 0 0/.12),0 24px 70px oklch(0% 0 0/.2)}.browser img{width:100%}
+.handset{position:absolute;right:0;bottom:-3%;width:20.5%;overflow:hidden;border:clamp(4px,.55vw,9px) solid oklch(16% 0 0);border-radius:clamp(18px,2.4vw,40px);box-shadow:0 24px 60px oklch(0% 0 0/.3)}.handset img{width:100%}
+/* Closing */
+.closing{padding:clamp(90px,12vw,200px) var(--gutter) clamp(70px,8vw,130px)}
+.closing p{font-size:clamp(28px,3.9vw,68px);line-height:1.12;letter-spacing:-.045em;max-width:27ch}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-inline:var(--gutter);padding:34px 0;border-top:1px solid var(--border);font:500 clamp(26px,3vw,46px)/1.15 var(--font-display);letter-spacing:-.04em}.next small{display:block;margin-bottom:8px;font:400 14px/1.4 var(--font-body);letter-spacing:0;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:20px var(--gutter) calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}.foot a{min-height:44px;display:inline-flex;align-items:center}
+@media(hover:hover) and (pointer:fine){.nav a:hover,.foot a:hover,.next:hover strong{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.open:hover{opacity:.86}.index span:last-child{transition:transform 200ms var(--ease)}.index a:hover span:last-child{transform:translateY(5px)}}
+.next strong{font-weight:500}
+@media(max-width:900px){
+ .intro-foot,.site-head{grid-template-columns:minmax(0,1fr)}.site-head{gap:16px}.site-copy{margin-top:8px}
+ .index{grid-template-columns:minmax(0,1fr)}.index a{flex-direction:row;align-items:center;min-height:58px;padding:0 var(--gutter);font-size:18px}
+}
+@media(max-width:600px){
+ .nav{min-height:72px;font-size:13px}.nav nav{gap:14px}
+ .site-stage{padding-right:0;padding-bottom:0}.browser{margin-right:calc(var(--gutter)*-1);border-radius:10px 0 0 0}.browser img{width:100%}
+ .handset{width:25%;right:0;bottom:-8%;border-width:4px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#crm">Skip to the websites</a>
+<header class="nav"><a class="back-portfolio" data-portfolio-home="true" href="./index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to portfolio</a><nav aria-label="Main navigation"><a href="./index.html#about">About</a><a href="./index.html#contact">Contact</a></nav></header>
+<main>
+<section class="intro" data-od-id="intro">
+ <h1>Seven tools.<br>Seven websites.</h1>
+ <div class="intro-foot"><p>Office OS is a family of workplace tools by Growth Supercharged. I designed a standalone website for seven of them, so each product could explain itself in its own voice.</p>
+ <dl class="facts"><div><dt>Role</dt><dd>Website design, UI and UX</dd></div><div><dt>Client</dt><dd>Growth Supercharged</dd></div><div><dt>Screens</dt><dd>Desktop and mobile</dd></div></dl></div>
+</section>
+<nav class="index" aria-label="Websites in this project" data-od-id="website-index"><a href="#crm" style="--site:oklch(55% .165 41);--ink:oklch(99% 0 0)"><span>GSC CRM</span><span aria-hidden="true">↓</span></a><a href="#content-hub" style="--site:oklch(93% .003 250);--ink:oklch(20% .02 256)"><span>Content Hub</span><span aria-hidden="true">↓</span></a><a href="#erp" style="--site:oklch(83% .16 121);--ink:oklch(20% .03 121)"><span>GSC ERP</span><span aria-hidden="true">↓</span></a><a href="#competitor-analytics" style="--site:oklch(24% .035 5);--ink:oklch(98% .005 5)"><span>Competitor Analytics</span><span aria-hidden="true">↓</span></a><a href="#hiring-portal" style="--site:oklch(31% .05 165);--ink:oklch(98% .006 120)"><span>Hiring Portal</span><span aria-hidden="true">↓</span></a><a href="#seo-intelligence" style="--site:oklch(76% .09 247);--ink:oklch(18% .05 250)"><span>SEO Intelligence</span><span aria-hidden="true">↓</span></a><a href="#chat" style="--site:oklch(44% .15 262);--ink:oklch(99% 0 0)"><span>GSC Chat</span><span aria-hidden="true">↓</span></a></nav>
+
+<section class="site" id="crm" data-od-id="site-crm" style="--site:oklch(55% .165 41);--ink:oklch(99% 0 0)" aria-labelledby="crm-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">GSC CRM</p>
+   <h2 id="crm-title">Your CRM should connect the dots, not create more work.</h2>
+   <div class="site-copy"><p>The page follows one customer instead of a feature list. Orders, messages, deals and support history start apart, then come together as a single view.</p><a class="open" href="./office-os-websites/crm/index.html" aria-label="Open the GSC CRM website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/crm/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/crm-hero.webp" width="1900" height="1188" alt="" loading="eager" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/crm-phone.webp" width="720" height="1558" alt="GSC CRM website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="content-hub" data-od-id="site-content-hub" style="--site:oklch(93% .003 250);--ink:oklch(20% .02 256)" aria-labelledby="content-hub-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">Content Hub</p>
+   <h2 id="content-hub-title">Great content shouldn’t get lost in the process.</h2>
+   <div class="site-copy"><p>Content work is usually spread over many apps, so the story begins there. A stack of familiar tools gathers into one workspace, then the page walks from campaign planning to reporting.</p><a class="open" href="./office-os-websites/content-hub/index.html" aria-label="Open the Content Hub website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/content-hub/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/content-hub-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/content-hub-phone.webp" width="720" height="1558" alt="Content Hub website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="erp" data-od-id="site-erp" style="--site:oklch(83% .16 121);--ink:oklch(20% .03 121)" aria-labelledby="erp-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">GSC ERP</p>
+   <h2 id="erp-title">Give every operation a clear next step.</h2>
+   <div class="site-copy"><p>An ERP can feel heavy before anyone has used it. I kept the page light and open, and organised it around people, requests and approvals.</p><a class="open" href="./office-os-websites/erp/index.html" aria-label="Open the GSC ERP website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/erp/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/erp-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/erp-phone.webp" width="720" height="1558" alt="GSC ERP website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="competitor-analytics" data-od-id="site-competitor-analytics" style="--site:oklch(24% .035 5);--ink:oklch(98% .005 5)" aria-labelledby="competitor-analytics-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">Competitor Analytics</p>
+   <h2 id="competitor-analytics-title">See your competitors’ next move. Make a better one.</h2>
+   <div class="site-copy"><p>A darker, quieter page for a research tool. It moves from noticing a change, to understanding it, to deciding what to do about it.</p><a class="open" href="./office-os-websites/competitor-analytics/index.html" aria-label="Open the Competitor Analytics website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/competitor-analytics/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/competitor-analytics-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/competitor-analytics-phone.webp" width="720" height="1558" alt="Competitor Analytics website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="hiring-portal" data-od-id="site-hiring-portal" style="--site:oklch(31% .05 165);--ink:oklch(98% .006 120)" aria-labelledby="hiring-portal-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">Hiring Portal</p>
+   <h2 id="hiring-portal-title">Make every hiring decision count.</h2>
+   <div class="site-copy"><p>Hiring has two sides, the team and the candidate. The website follows one application from the first click to the first day and shows what each side sees.</p><a class="open" href="./office-os-websites/hiring-portal/index.html" aria-label="Open the Hiring Portal website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/hiring-portal/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/hiring-portal-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/hiring-portal-phone.webp" width="720" height="1558" alt="Hiring Portal website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="seo-intelligence" data-od-id="site-seo-intelligence" style="--site:oklch(76% .09 247);--ink:oklch(18% .05 250)" aria-labelledby="seo-intelligence-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">SEO Intelligence</p>
+   <h2 id="seo-intelligence-title">Turn search signals into shared action.</h2>
+   <div class="site-copy"><p>Search data gets dense quickly. Three plain questions hold the page together: what is happening, what is worth doing, and who takes it forward.</p><a class="open" href="./office-os-websites/seo-intelligence/index.html" aria-label="Open the SEO Intelligence website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/seo-intelligence/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/seo-intelligence-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/seo-intelligence-phone.webp" width="720" height="1558" alt="SEO Intelligence website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="site" id="chat" data-od-id="site-chat" style="--site:oklch(44% .15 262);--ink:oklch(99% 0 0)" aria-labelledby="chat-title">
+ <div class="site-panel">
+  <header class="site-head">
+   <p class="site-name">GSC Chat</p>
+   <h2 id="chat-title">Your team’s conversations. Connected to the work.</h2>
+   <div class="site-copy"><p>The product is about keeping a conversation close to the work it starts. Each chapter shows a real chat screen and the next step that comes out of it.</p><a class="open" href="./office-os-websites/chat/index.html" aria-label="Open the GSC Chat website">Open the website <span aria-hidden="true">→</span></a></div>
+  </header>
+  <div class="site-stage"><a class="browser" href="./office-os-websites/chat/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/office-os/chat-hero.webp" width="1900" height="1188" alt="" loading="lazy" decoding="async"></a>
+  <figure class="handset"><img src="./assets/office-os/chat-phone.webp" width="720" height="1558" alt="GSC Chat website on a phone" loading="lazy" decoding="async"></figure></div>
+ </div>
+</section>
+<section class="closing" data-od-id="closing"><p>Every site begins with a promise, then proves it with the real product. The colour, the pace and the story belong to each tool.</p></section>
+</main>
+<a class="next" data-next-project="true" href="./pristine-forests-case-study.html"><span><small>Next project</small><strong>Pristine Forests</strong></span><span aria-hidden="true">→</span></a>
+<footer class="foot"><span>Product screens use sample data.</span><span>Ajinkya Khanapurkar</span></footer>
+</body>
+</html>
